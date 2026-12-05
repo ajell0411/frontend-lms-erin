@@ -13,6 +13,78 @@
 @media(max-width:520px){.notifPopup{position:fixed;top:66px;right:8px;width:min(360px,calc(100vw - 16px))}}
 @media(prefers-reduced-motion:reduce){.skeleton,.notifPopup{animation:none}}
 
+:global(html[data-theme="dark"]) .card,
+:global(html[data-theme="dark"]) .classCard,
+:global(html[data-theme="dark"]) .assessmentCard,
+:global(html[data-theme="dark"]) .taskCard,
+:global(html[data-theme="dark"]) .materialCard,
+:global(html[data-theme="dark"]) .feedCard,
+:global(html[data-theme="dark"]) .detailHead,
+:global(html[data-theme="dark"]) .tableWrap,
+:global(html[data-theme="dark"]) .modal,
+:global(html[data-theme="dark"]) .feed,
+:global(html[data-theme="dark"]) .materiCard,
+:global(html[data-theme="dark"]) .hariCard,
+:global(html[data-theme="dark"]) .toolbar {
+  border-color: var(--siswa-border);
+  background: var(--siswa-surface) !important;
+  color: var(--siswa-text);
+}
+
+:global(html[data-theme="dark"]) .empty,
+:global(html[data-theme="dark"]) .searchBox,
+:global(html[data-theme="dark"]) .table th,
+:global(html[data-theme="dark"]) .modalHead,
+:global(html[data-theme="dark"]) .modalFoot,
+:global(html[data-theme="dark"]) .drop,
+:global(html[data-theme="dark"]) .fileNow,
+:global(html[data-theme="dark"]) .previewBody,
+:global(html[data-theme="dark"]) .jadwalItem,
+:global(html[data-theme="dark"]) .feedItem:hover {
+  background: #3b4937 !important;
+  color: var(--siswa-text);
+}
+
+:global(html[data-theme="dark"]) .input,
+:global(html[data-theme="dark"]) .select,
+:global(html[data-theme="dark"]) .textarea,
+:global(html[data-theme="dark"]) .toolbar select,
+:global(html[data-theme="dark"]) .tab,
+:global(html[data-theme="dark"]) .btnGhost,
+:global(html[data-theme="dark"]) .btnOutline,
+:global(html[data-theme="dark"]) .btnDanger {
+  border-color: var(--siswa-border);
+  background: #354232;
+  color: var(--siswa-text);
+}
+
+:global(html[data-theme="dark"]) .table td,
+:global(html[data-theme="dark"]) .field label,
+:global(html[data-theme="dark"]) .confirmText,
+:global(html[data-theme="dark"]) .feedText p {
+  color: var(--siswa-text);
+}
+
+:global(html[data-theme="dark"]) .table td,
+:global(html[data-theme="dark"]) .modalHead,
+:global(html[data-theme="dark"]) .feedItem {
+  border-color: var(--siswa-border);
+}
+
+:global(html[data-theme="dark"]) .table tbody tr:hover td,
+:global(html[data-theme="dark"]) .dropActive,
+:global(html[data-theme="dark"]) .tab:hover {
+  background: #465440 !important;
+}
+
+:global(html[data-theme="dark"]) .avatarStack .avatar {
+  border-color: var(--siswa-surface);
+}
+
+:global(html[data-theme="dark"]) .previewBody iframe {
+  background: #354232;
+}
+
 /* bell-v2 */
 .bellButton{position:relative;display:grid;place-items:center;width:38px;height:38px;padding:0;border:0;border-radius:50%;background:transparent;color:#68715b;cursor:pointer}
 .bellButton:hover,.bellButton[aria-expanded=true]{background:var(--siswa-primary-soft);color:var(--siswa-primary)}

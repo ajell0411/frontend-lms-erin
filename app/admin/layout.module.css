@@ -874,6 +874,298 @@
   border-bottom: 1px solid #c1cbaa;
   box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
 }
+
+.header {
+  justify-content: space-between;
+  gap: 14px;
+  padding: 0 24px;
+}
+
+.headerLeft {
+  display: flex;
+  flex: 0 1 auto;
+  align-items: center;
+  gap: 12px;
+  min-width: 0;
+}
+
+.pageTitle {
+  flex: 0 1 auto;
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  overflow: hidden;
+  color: var(--text);
+  font-size: 17px;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.headerRight {
+  flex: 0 0 auto;
+  gap: 12px;
+  margin-left: 0;
+  padding: 0;
+}
+
+.pageTitle {
+  max-width: 280px;
+}
+
+.searchEmpty {
+  margin: 12px 8px;
+  color: var(--muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.sidebar .nav {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.sidebar > .profileCard {
+  flex: 0 0 auto;
+  margin: 12px 0 12px;
+}
+
+.brand {
+  align-items: center;
+}
+
+.sideToggle {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+  border-radius: 10px;
+  background: transparent;
+  box-shadow: none;
+}
+
+.sideToggle:hover {
+  background: var(--primary-soft);
+  border-color: var(--border);
+  color: var(--primary);
+}
+
+.logout {
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--primary);
+}
+
+.logout:hover {
+  background: var(--primary-soft);
+  color: var(--primary);
+}
+
+.sidebarMini .brand {
+  justify-content: center;
+  padding: 0;
+}
+
+.sidebarMini .brandLogo {
+  width: 36px;
+  height: 36px;
+}
+
+@media (max-width: 860px) {
+  .header {
+    gap: 8px;
+    padding: 0 14px;
+  }
+
+  .headerLeft {
+    gap: 6px;
+  }
+
+}
+
+@media (max-width: 560px) {
+  .header {
+    gap: 5px;
+    padding: 0 8px;
+  }
+
+  .pageTitle {
+    max-width: 140px;
+    font-size: 13px;
+  }
+
+  .sideToggle {
+    flex-basis: 30px;
+    width: 30px;
+    height: 30px;
+  }
+
+  .headerRight {
+    gap: 4px;
+  }
+}
+
+:global(html[data-theme="dark"]) .wrapper {
+  --primary: #d3e0c3;
+  --primary-2: #b8c8a9;
+  --primary-soft: #4b5c45;
+  --text: #f4f6ef;
+  --muted: #cbd6c2;
+  --border: #74816a;
+  --bg: #252e27;
+  background:
+    radial-gradient(circle at 92% 0%, rgb(193 208 173 / 13%), transparent 40%),
+    radial-gradient(circle at 4% 100%, rgb(129 145 109 / 12%), transparent 40%),
+    #252e27;
+  color: var(--text);
+}
+
+:global(html[data-theme="dark"]) .header {
+  background: linear-gradient(110deg, #3b4a3d, #344334);
+  box-shadow: 0 4px 18px rgb(0 0 0 / 16%);
+  border-color: var(--border);
+}
+
+:global(html[data-theme="dark"]) .sidebar {
+  background:
+    radial-gradient(circle at 100% 0%, rgb(193 208 173 / 10%), transparent 38%),
+    linear-gradient(165deg, #2c392e, #273229);
+  border-color: var(--border);
+}
+
+:global(html[data-theme="dark"]) .profileCard,
+:global(html[data-theme="dark"]) .topProfile,
+:global(html[data-theme="dark"]) .notificationPopover,
+:global(html[data-theme="dark"]) .accountMenu,
+:global(html[data-theme="dark"]) .logoutModal {
+  background: #3a493b;
+  border-color: var(--border);
+  color: var(--text);
+}
+
+:global(html[data-theme="dark"]) .accountMenuArrow,
+:global(html[data-theme="dark"]) .notificationArrow {
+  background: #3a493b;
+  border-color: var(--border);
+}
+
+:global(html[data-theme="dark"]) .topProfileText strong,
+:global(html[data-theme="dark"]) .profileName,
+:global(html[data-theme="dark"]) .notificationPopover h2,
+:global(html[data-theme="dark"]) .notificationItem strong,
+:global(html[data-theme="dark"]) .logoutTitle {
+  color: var(--text);
+}
+
+:global(html[data-theme="dark"]) .navActive,
+:global(html[data-theme="dark"]) .navParentActive {
+  background: linear-gradient(120deg, #81916d, #627652);
+  color: #ffffff;
+}
+
+:global(html[data-theme="dark"]) .navItem,
+:global(html[data-theme="dark"]) .subItem,
+:global(html[data-theme="dark"]) .notificationItem,
+:global(html[data-theme="dark"]) .logoutText {
+  color: var(--text);
+}
+
+:global(html[data-theme="dark"]) .notificationItem,
+:global(html[data-theme="dark"]) .notificationList,
+:global(html[data-theme="dark"]) .notificationAll {
+  border-color: var(--border);
+}
+
+:global(html[data-theme="dark"]) .notificationItem:hover,
+:global(html[data-theme="dark"]) .accountMenu a:hover,
+:global(html[data-theme="dark"]) .accountMenu button:hover {
+  background: #465440;
+}
+
+:global(html[data-theme="dark"]) .btnBatal {
+  background: #3b4937;
+  color: var(--text);
+}
+
+:global(html[data-theme="dark"]) .sideToggle {
+  border-color: var(--border);
+  background: #3a493b;
+  color: var(--text);
+}
+
+:global(html[data-theme="dark"]) .logout {
+  border-color: var(--border);
+  background: transparent;
+  color: var(--primary);
+}
+
+:global(html[data-theme="dark"]) .logout:hover {
+  background: var(--primary-soft);
+}
+
+:global(html[data-theme="dark"]) .searchEmpty {
+  color: var(--muted);
+}
+
+:global(html[data-theme="dark"]) .content {
+  color: var(--text);
+}
+
+:global(html[data-theme="dark"]) .content :is(input, select, textarea) {
+  border-color: var(--border);
+  background-color: #354232;
+  color: var(--text);
+}
+
+:global(html[data-theme="dark"]) .content :is(table, thead, tbody, tr, th, td) {
+  border-color: var(--border);
+  color: var(--text);
+  background-color: #303b31;
+}
+
+:global(html[data-theme="dark"]) .content :is(div[class*="card"], section[class*="card"], article[class*="card"], div[class*="Card"], section[class*="Card"], article[class*="Card"], div[class*="panel"], section[class*="panel"], article[class*="panel"], div[class*="Panel"], section[class*="Panel"], article[class*="Panel"], div[class*="modal"], div[class*="Modal"]) {
+  border-color: var(--border);
+  background: #354232;
+  color: var(--text);
+}
+
+:global(html[data-theme="dark"]) .content :is(
+  div[class*="box"], section[class*="box"], article[class*="box"],
+  div[class*="Box"], section[class*="Box"], article[class*="Box"],
+  div[class*="toolbar"], section[class*="toolbar"], article[class*="toolbar"],
+  div[class*="Toolbar"], section[class*="Toolbar"], article[class*="Toolbar"],
+  div[class*="filter"], section[class*="filter"], article[class*="filter"],
+  div[class*="Filter"], section[class*="Filter"], article[class*="Filter"],
+  div[class*="search"], section[class*="search"], article[class*="search"],
+  div[class*="Search"], section[class*="Search"], article[class*="Search"],
+  div[class*="tableWrap"], section[class*="tableWrap"], article[class*="tableWrap"],
+  div[class*="TableWrap"], section[class*="TableWrap"], article[class*="TableWrap"],
+  div[class*="tableScroll"], section[class*="tableScroll"], article[class*="tableScroll"],
+  div[class*="TableScroll"], section[class*="TableScroll"], article[class*="TableScroll"],
+  div[class*="empty"], section[class*="empty"], article[class*="empty"],
+  div[class*="Empty"], section[class*="Empty"], article[class*="Empty"]
+) {
+  border-color: var(--border);
+  background: linear-gradient(145deg, #3b493b, #303b31) !important;
+  color: var(--text);
+}
+
+:global(html[data-theme="dark"]) .content :is(th, thead) {
+  background-color: #3b493b;
+}
+
+:global(html[data-theme="dark"]) .content tr:hover td {
+  background-color: #465744;
+}
+
+:global(html[data-theme="dark"]) .content :is(h1, h2, h3, h4, p, label, th, td) {
+  color: var(--text);
+}
+
+:global(html[data-theme="dark"]) .content :is([class*="muted"], [class*="Muted"], [class*="sub"], [class*="Sub"], [class*="empty"], [class*="Empty"]) {
+  color: var(--muted);
+}
 /* garis-biru-semua: judul halaman + subjudul di /admin dan /pemantau */
 .content :is(header, div):has(> h1 + p){position:relative;padding-left:14px}
 .content :is(header, div):has(> h1 + p)::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:4px;border-radius:4px;background:linear-gradient(180deg,#6d7958,#6d7958)}

@@ -5,6 +5,22 @@
   --foreground: #171717;
   --font-sans: "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --font-mono: "SFMono-Regular", "Consolas", "Liberation Mono", monospace;
+  --theme-control: #ffffff;
+  --theme-border: #c1cbaa;
+  --theme-text: #596349;
+  --theme-accent: #6d7958;
+  --theme-hover: #dce3ce;
+}
+
+html[data-theme="dark"] {
+  color-scheme: dark;
+  --background: #263126;
+  --foreground: #f1f5ea;
+  --theme-control: #354232;
+  --theme-border: #65735b;
+  --theme-text: #e1e9d8;
+  --theme-accent: #c1d0ad;
+  --theme-hover: #465440;
 }
 
 @theme inline {
@@ -22,6 +38,46 @@ body {
   background: var(--background);
   color: var(--foreground);
   font-family: var(--font-sans);
+}
+
+html[data-theme="dark"] .site-footer {
+  border-top-color: #65735b;
+  background: linear-gradient(180deg, #354232 0%, #3b4937 100%);
+  color: #f1f5ea;
+}
+
+html[data-theme="dark"] .password-input-toggle {
+  color: #c1ceb5;
+}
+
+html[data-theme="dark"] .password-input-toggle:hover:not(:disabled),
+html[data-theme="dark"] .searchable-select-option:hover,
+html[data-theme="dark"] .searchable-select-option[data-active="true"] {
+  background: #465440;
+  color: #e1e9d8;
+}
+
+html[data-theme="dark"] .searchable-select > input,
+html[data-theme="dark"] .searchable-select-options {
+  border-color: #65735b;
+  background: #354232;
+  color: #f1f5ea;
+}
+
+html[data-theme="dark"] .searchable-select > input:disabled {
+  background: #3b4937;
+  color: #c1ceb5;
+}
+
+html[data-theme="dark"] header.form-modal-header {
+  border-bottom-color: #65735b;
+  background: linear-gradient(115deg, #354232 0%, #3b4937 58%, #465440 100%);
+  color: #f1f5ea;
+}
+
+html[data-theme="dark"] header.form-modal-header h2,
+html[data-theme="dark"] header.form-modal-header p {
+  color: #f1f5ea;
 }
 
 img[src*="lo.png"] {

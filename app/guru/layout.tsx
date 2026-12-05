@@ -1,5 +1,7 @@
 "use client";
 import { GuruNotif } from "@/components/notif/GuruNotif";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { MenuSearch } from "@/components/MenuSearch";
 
 import "../siswa/siswa.tokens.css";
 import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
@@ -27,6 +29,7 @@ const menus: { label: string; href: string; icon: MenuIcon }[] = [
   { label: "Pengumuman", href: "/guru/pengumuman", icon: "pengumuman" },
   { label: "Profil", href: "/guru/profile", icon: "profile" },
 ];
+const searchItems = menus.map(({ label, href }) => ({ label, href }));
 
 function Icon({ name }: { name: MenuIcon }) {
   const props = {
@@ -175,6 +178,7 @@ export default function GuruLayout({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [mini, setMini] = useState(false);
+  const [menuSearch, setMenuSearch] = useState("");
   const [confirmOut, setConfirmOut] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const accountMenuRef = useRef<HTMLDivElement>(null);
@@ -249,6 +253,8 @@ export default function GuruLayout({ children }: { children: ReactNode }) {
     (href: string) => pathname === href || pathname.startsWith(href + "/"),
     [pathname]
   );
+  const filteredMenus = menus.filter((menu) => menu.label.toLowerCase().includes(menuSearch.trim().toLowerCase()));
+  const pageTitle = `${menus.find((menu) => isActive(menu.href))?.label ?? "Dashboard"} bagian Guru`;
 
   function toggleSide() {
     if (window.matchMedia("(max-width: 1023px)").matches) setDrawerOpen(false);
@@ -266,37 +272,19 @@ export default function GuruLayout({ children }: { children: ReactNode }) {
     <ToastProvider>
       <div className={[styles.shell, mini ? styles.shellMini : ""].join(" ")}>
         <aside className={[styles.sidebar, drawerOpen ? styles.sidebarOpen : ""].join(" ")}>
-          <Link className={styles.brand} href="/guru/dashboard" aria-label="E-CLASS dashboard guru">
-            <Image src="/lo.png" alt="" width={48} height={48} className={styles.brandLogo} priority />
-            <span className={styles.brandText}>
-              <strong>E-CLASS</strong>
-              <small>Learning Management System</small>
-            </span>
-          </Link>
-
-          <div className={styles.profileRow}>
-            <button
-              type="button"
-              className={styles.dotsBtn}
-              aria-label="Perkecil atau perbesar menu"
-              aria-expanded={!mini}
-              onClick={toggleSide}
-            >
-              <Icon name="dots" />
-            </button>
-            <div className={styles.profileCard}>
-              <span className={styles.avatar}>
-                {photo ? <Image src={photo} alt="" width={40} height={40} unoptimized /> : initials(name)}
+          <div className={styles.brandRow}>
+            <Link className={styles.brand} href="/guru/dashboard" aria-label="E-CLASS dashboard guru">
+              <Image src="/lo.png" alt="" width={48} height={48} className={styles.brandLogo} priority />
+              <span className={styles.brandText}>
+                <strong>E-CLASS</strong>
+                <small>Learning Management System</small>
               </span>
-              <span className={styles.profileInfo}>
-                <strong title={name}>{name}</strong>
-                <small>Guru</small>
-              </span>
-            </div>
+            </Link>
           </div>
 
           <nav className={[styles.nav, guruStyles.nav].join(" ")} aria-label="Navigasi guru">
-            {menus.map((menu) => (
+            {filteredMenus.length === 0 && <p className={styles.searchEmpty}>Menu tidak ditemukan.</p>}
+            {filteredMenus.map((menu) => (
               <Link
                 key={menu.href}
                 href={menu.href}
@@ -309,6 +297,16 @@ export default function GuruLayout({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
+
+          <div className={styles.profileCard}>
+            <span className={styles.avatar}>
+              {photo ? <Image src={photo} alt="" width={40} height={40} unoptimized /> : initials(name)}
+            </span>
+            <span className={styles.profileInfo}>
+              <strong title={name}>{name}</strong>
+              <small>Guru</small>
+            </span>
+          </div>
 
           <button type="button" className={styles.logout} onClick={() => setConfirmOut(true)}>
             <Icon name="logout" />
@@ -331,7 +329,19 @@ export default function GuruLayout({ children }: { children: ReactNode }) {
             >
               <Icon name="menu" />
             </button>
+            <button
+              type="button"
+              className={styles.dotsBtn}
+              aria-label="Perkecil atau perbesar menu"
+              aria-expanded={!mini}
+              onClick={toggleSide}
+            >
+              <Icon name="dots" />
+            </button>
+            <h1 className={styles.pageTitle}>{pageTitle}</h1>
+            <MenuSearch items={searchItems} value={menuSearch} onChange={setMenuSearch} />
             <div className={styles.topbarRight}>
+              <ThemeToggle />
               <GuruNotif />
               <div className={menuStyles.wrap} ref={accountMenuRef}>
                 <button type="button" className={styles.userChip + " " + menuStyles.chipBtn} aria-label="Menu akun" aria-haspopup="menu" aria-expanded={accountMenuOpen} onClick={() => setAccountMenuOpen((open) => !open)}>

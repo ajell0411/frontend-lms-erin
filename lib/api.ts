@@ -25,7 +25,14 @@ export type LoginResult = {
 };
 
 export type AdminRole = "admin" | "admin_kurikulum" | "kepala_sekolah";
-export type AccountForPasswordReset = { id: number; nama: string; username?: string | null; email: string; role: UserRole };
+export type AccountForPasswordReset = {
+  id: number;
+  nama: string;
+  username?: string | null;
+  email: string;
+  role: UserRole;
+};
+
 export type GuruKelasAssignment = {
   id: number;
   guru_id: number;
@@ -36,6 +43,7 @@ export type GuruKelasAssignment = {
   pelajaran_id: number;
   pelajaran_nama: string;
 };
+
 export type AdminJadwal = {
   id: number;
   guru_kelas_id: number;
@@ -50,12 +58,14 @@ export type AdminJadwal = {
   jam_selesai: string;
   ruangan: string;
 };
+
 export type AdminJadwalInput = {
   guru_kelas_id: number;
   hari: string;
   jam_mulai: string;
   jam_selesai: string;
 };
+
 
 export type AdminAccount = {
   id: number | string;
@@ -200,7 +210,13 @@ export type KelasInput = {
   wali_kelas_id: number | null;
 };
 export type PelajaranGuru = Pick<GuruAccount, "id" | "nama" | "email" | "nip" | "status" | "foto_url">;
-export type PelajaranRecord = { id: number; nama: string; kode: string; guru_ids: number[]; guru: PelajaranGuru[] };
+export type PelajaranRecord = {
+  id: number;
+  nama: string;
+  kode: string;
+  guru_ids: number[];
+  guru: PelajaranGuru[];
+};
 export type PelajaranInput = { nama: string; kode: string; guru_ids: number[] };
 export type AktivitasRecord = {
   id: number;
@@ -243,16 +259,10 @@ export function getToken(): string | null {
 }
 
 export function getUser(): UserData | null {
-  const storedLocally = localStorage.getItem("user") !== null;
-  const raw = storedLocally ? localStorage.getItem("user") : sessionStorage.getItem("user");
+  const raw = localStorage.getItem("user") ?? sessionStorage.getItem("user");
   if (!raw) return null;
   try {
-    const user = JSON.parse(raw) as UserData;
-    if (user.nama === "Super Admin") {
-      user.nama = "Admin";
-      (storedLocally ? localStorage : sessionStorage).setItem("user", JSON.stringify(user));
-    }
-    return user;
+    return JSON.parse(raw) as UserData;
   } catch {
     return null;
   }
@@ -265,19 +275,19 @@ export function clearSession() {
   sessionStorage.removeItem("user");
 }
 
-// Role di backend: admin | admin_kurikulum | kepala_sekolah | guru | siswa
+// Role di backend: super_admin | admin | admin_kurikulum | kepala_sekolah | guru | siswa
 export function dashboardPath(role: string): string {
   switch (role) {
     case "super_admin":
     case "admin":
-    return "/admin/dashboard";
-    case "admin_kurikulum":
-    case "kepala_sekolah":
-      return "/pemantau/dashboard";
+      return "/admin/dashboard";
     case "guru":
       return "/guru/dashboard";
     case "siswa":
       return "/siswa/dashboard";
+    case "admin_kurikulum":
+    case "kepala_sekolah":
+      return "/pemantau/dashboard";
     default:
       return "/admin/dashboard";
   }
@@ -301,7 +311,7 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
   // Token kedaluwarsa atau tidak valid: bersihkan sesi dan kembali ke login
   if (res.status === 401) {
     clearSession();
-    if (typeof window !== "undefined") window.location.assign(new URL("/login", window.location.origin));
+    if (typeof window !== "undefined") window.location.href = "/login";
     throw new Error(responseMessage(data, "Sesi berakhir, silakan login lagi"));
   }
 
@@ -344,12 +354,19 @@ export function listAdminGuruKelas(kelasId?: number): Promise<GuruKelasAssignmen
   return adminData<GuruKelasAssignment[]>(`/admin/guru-kelas${query}`);
 }
 
-export function tambahAdminGuruKelas(input: Pick<GuruKelasAssignment, "guru_id" | "kelas_id" | "pelajaran_id">): Promise<GuruKelasAssignment> {
-  return adminData<GuruKelasAssignment>("/admin/guru-kelas", { method: "POST", body: JSON.stringify(input) });
+export function tambahAdminGuruKelas(
+  input: Pick<GuruKelasAssignment, "guru_id" | "kelas_id" | "pelajaran_id">,
+): Promise<GuruKelasAssignment> {
+  return adminData<GuruKelasAssignment>("/admin/guru-kelas", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
 }
 
 export async function hapusAdminGuruKelas(id: number): Promise<void> {
-  await adminRequest<unknown>(`/admin/guru-kelas/${encodeURIComponent(String(id))}`, { method: "DELETE" });
+  await adminRequest<unknown>(`/admin/guru-kelas/${encodeURIComponent(String(id))}`, {
+    method: "DELETE",
+  });
 }
 
 export function listAdminJadwal(): Promise<AdminJadwal[]> {
@@ -357,15 +374,23 @@ export function listAdminJadwal(): Promise<AdminJadwal[]> {
 }
 
 export function tambahAdminJadwal(input: AdminJadwalInput): Promise<AdminJadwal> {
-  return adminData<AdminJadwal>("/admin/jadwal", { method: "POST", body: JSON.stringify(input) });
+  return adminData<AdminJadwal>("/admin/jadwal", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
 }
 
 export function ubahAdminJadwal(id: number, input: AdminJadwalInput): Promise<AdminJadwal> {
-  return adminData<AdminJadwal>(`/admin/jadwal/${encodeURIComponent(String(id))}`, { method: "PUT", body: JSON.stringify(input) });
+  return adminData<AdminJadwal>(`/admin/jadwal/${encodeURIComponent(String(id))}`, {
+    method: "PUT",
+    body: JSON.stringify(input),
+  });
 }
 
 export async function hapusAdminJadwal(id: number): Promise<void> {
-  await adminRequest<unknown>(`/admin/jadwal/${encodeURIComponent(String(id))}`, { method: "DELETE" });
+  await adminRequest<unknown>(`/admin/jadwal/${encodeURIComponent(String(id))}`, {
+    method: "DELETE",
+  });
 }
 
 const ADMIN_ENDPOINT: Record<AdminRole, string> = {
@@ -515,11 +540,17 @@ export function getJurusan(id: number): Promise<JurusanRecord> {
 }
 
 export function createJurusan(input: JurusanInput): Promise<JurusanRecord> {
-  return apiFetch<JurusanRecord>("/jurusan", { method: "POST", body: JSON.stringify(input) });
+  return apiFetch<JurusanRecord>("/jurusan", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
 }
 
 export function updateJurusan(id: number, input: Partial<JurusanInput>): Promise<JurusanRecord> {
-  return apiFetch<JurusanRecord>(`/jurusan/${id}`, { method: "PUT", body: JSON.stringify(input) });
+  return apiFetch<JurusanRecord>(`/jurusan/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(input),
+  });
 }
 
 export function deleteJurusan(id: number): Promise<{ message: string }> {
@@ -535,11 +566,17 @@ export function getKelas(id: number): Promise<KelasRecord> {
 }
 
 export function createKelas(input: KelasInput): Promise<KelasRecord> {
-  return apiFetch<KelasRecord>("/kelas", { method: "POST", body: JSON.stringify(input) });
+  return apiFetch<KelasRecord>("/kelas", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
 }
 
 export function updateKelas(id: number, input: Partial<KelasInput>): Promise<KelasRecord> {
-  return apiFetch<KelasRecord>(`/kelas/${id}`, { method: "PUT", body: JSON.stringify(input) });
+  return apiFetch<KelasRecord>(`/kelas/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(input),
+  });
 }
 
 export function deleteKelas(id: number): Promise<{ message: string }> {
@@ -555,11 +592,17 @@ export function getPelajaran(id: number): Promise<PelajaranRecord> {
 }
 
 export function createPelajaran(input: PelajaranInput): Promise<PelajaranRecord> {
-  return apiFetch<PelajaranRecord>("/pelajaran", { method: "POST", body: JSON.stringify(input) });
+  return apiFetch<PelajaranRecord>("/pelajaran", {
+    method: "POST",
+    body: JSON.stringify(input),
+  });
 }
 
 export function updatePelajaran(id: number, input: Partial<PelajaranInput>): Promise<PelajaranRecord> {
-  return apiFetch<PelajaranRecord>(`/pelajaran/${id}`, { method: "PUT", body: JSON.stringify(input) });
+  return apiFetch<PelajaranRecord>(`/pelajaran/${id}`, {
+    method: "PUT",
+    body: JSON.stringify(input),
+  });
 }
 
 export function deletePelajaran(id: number): Promise<{ message: string }> {
@@ -579,10 +622,21 @@ export function getProfile(): Promise<ProfileRecord> {
   return apiFetch<ProfileRecord>("/profile");
 }
 
-export function updateProfile(input: Pick<ProfileRecord, "nama" | "email" | "username" | "telepon" | "alamat" | "foto_url">): Promise<ProfileRecord> {
-  return apiFetch<ProfileRecord>("/profile", { method: "PUT", body: JSON.stringify(input) });
+export function updateProfile(
+  input: Pick<ProfileRecord, "nama" | "email" | "username" | "telepon" | "alamat" | "foto_url">,
+): Promise<ProfileRecord> {
+  return apiFetch<ProfileRecord>("/profile", {
+    method: "PUT",
+    body: JSON.stringify(input),
+  });
 }
 
-export function updateProfilePassword(password_lama: string, password_baru: string): Promise<{ message: string }> {
-  return apiFetch<{ message: string }>("/profile/password", { method: "PUT", body: JSON.stringify({ password_lama, password_baru }) });
+export function updateProfilePassword(
+  password_lama: string,
+  password_baru: string,
+): Promise<{ message: string }> {
+  return apiFetch<{ message: string }>("/profile/password", {
+    method: "PUT",
+    body: JSON.stringify({ password_lama, password_baru }),
+  });
 }

@@ -21,3 +21,39 @@
 .btnBatal:hover{background:#f1f5f9}
 .btnKeluar{border:1px solid #6d7958;background:#6d7958;color:#fff}
 .btnKeluar:hover{background:#596349}
+
+:global(html[data-theme="dark"]) .menu,
+:global(html[data-theme="dark"]) .logoutModal {
+  border-color: var(--siswa-border);
+  background: var(--siswa-surface);
+  color: var(--siswa-text);
+}
+
+:global(html[data-theme="dark"]) .arrow {
+  border-color: var(--siswa-border);
+  background: var(--siswa-surface);
+}
+
+:global(html[data-theme="dark"]) .menu a,
+:global(html[data-theme="dark"]) .menu button {
+  color: var(--siswa-text);
+}
+
+:global(html[data-theme="dark"]) .menu a:hover,
+:global(html[data-theme="dark"]) .menu button:not(:disabled):hover,
+:global(html[data-theme="dark"]) .menu a:focus-visible,
+:global(html[data-theme="dark"]) .menu button:not(:disabled):focus-visible {
+  background: #465440;
+  color: var(--siswa-text);
+}
+
+:global(html[data-theme="dark"]) .logoutTitle,
+:global(html[data-theme="dark"]) .logoutText {
+  color: var(--siswa-text);
+}
+
+:global(html[data-theme="dark"]) .btnBatal {
+  border-color: var(--siswa-border);
+  background: #3b4937;
+  color: var(--siswa-text);
+}

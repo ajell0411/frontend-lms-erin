@@ -11,6 +11,8 @@ import { ViewModeProvider } from "@/lib/view-mode";
 import styles from "@/app/admin/layout.module.css";
 import BackButton from "@/app/admin/BackButton";
 import { PemantauNotif } from "@/components/notif/PemantauNotif";
+import { ThemeToggle } from "@/components/ThemeToggle";
+import { MenuSearch, type MenuSearchItem } from "@/components/MenuSearch";
 
 type IconName = "grid" | "users" | "database" | "activity" | "user" | "logout";
 type MenuChild = { label: string; href: string };
@@ -41,6 +43,13 @@ const MENU: MenuItem[] = [
 ];
 
 const VIEW = { readOnly: true, basePath: "/pemantau" };
+const SEARCH_ITEMS: MenuSearchItem[] = MENU.flatMap((item) =>
+  item.children
+    ? item.children.map((child) => ({ label: child.label, href: child.href, category: item.label }))
+    : item.href
+      ? [{ label: item.label, href: item.href }]
+      : []
+);
 
 function Icon({ name }: { name: IconName }) {
   const p = {
@@ -112,6 +121,7 @@ export default function PemantauLayout({ children }: { children: ReactNode }) {
   const [ready, setReady] = useState(false);
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
   const [sideOpen, setSideOpen] = useState(true);
+  const [menuSearch, setMenuSearch] = useState("");
   const [confirmOut, setConfirmOut] = useState(false);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const accountMenuRef = useRef<HTMLDivElement>(null);
@@ -189,12 +199,35 @@ export default function PemantauLayout({ children }: { children: ReactNode }) {
     .toUpperCase();
 
   const showBackButton = /^\/pemantau\/data\/jurusan\/[^/]+$/.test(pathname);
+  const searchTerm = menuSearch.trim().toLowerCase();
+  const filteredMenu = MENU.flatMap((item) => {
+    if (!searchTerm) return [item];
+    if (!item.children) return item.label.toLowerCase().includes(searchTerm) ? [item] : [];
+    if (item.label.toLowerCase().includes(searchTerm)) return [item];
+    const children = item.children.filter((child) => child.label.toLowerCase().includes(searchTerm));
+    return children.length ? [{ ...item, children }] : [];
+  });
+  const currentPageLabel = MENU.find((item) => item.href && isActive(item.href))?.label
+    ?? MENU.flatMap((item) => item.children ?? []).find((child) => isActive(child.href))?.label;
+  const pageTitle = `${currentPageLabel ?? "Dashboard"} bagian ${roleLabel(role)}`;
 
   return (
     <ViewModeProvider value={VIEW}>
       <div className={styles.wrapper}>
         <header className={styles.header}>
+          <div className={styles.headerLeft}>
+            <button type="button" className={styles.sideToggle} aria-label="Perkecil atau perbesar menu" aria-expanded={sideOpen} onClick={() => setSideOpen((v) => !v)}>
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
+                <circle cx="12" cy="5" r="2" />
+                <circle cx="12" cy="12" r="2" />
+                <circle cx="12" cy="19" r="2" />
+              </svg>
+            </button>
+            <h1 className={styles.pageTitle}>{pageTitle}</h1>
+          </div>
+          <MenuSearch items={SEARCH_ITEMS} value={menuSearch} onChange={setMenuSearch} />
           <div className={styles.headerRight}>
+            <ThemeToggle />
             <PemantauNotif />
             <div className={styles.accountMenuWrap} ref={accountMenuRef}>
               <button type="button" className={styles.topProfile} title="Menu akun" aria-label="Menu akun" aria-haspopup="menu" aria-expanded={accountMenuOpen} onClick={() => setAccountMenuOpen((open) => !open)}>
@@ -224,24 +257,9 @@ export default function PemantauLayout({ children }: { children: ReactNode }) {
               </div>
             </div>
 
-            <button type="button" className={styles.sideToggle} aria-label="Perkecil atau perbesar menu" aria-expanded={sideOpen} onClick={() => setSideOpen((v) => !v)}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <circle cx="12" cy="5" r="2" />
-                <circle cx="12" cy="12" r="2" />
-                <circle cx="12" cy="19" r="2" />
-              </svg>
-            </button>
-
-            <div className={styles.profileCard}>
-              <div className={styles.avatar}>{profilePhoto ? <Image src={profilePhoto} alt="" width={42} height={42} unoptimized /> : initials}</div>
-              <div className={styles.profileInfo}>
-                <p className={styles.profileName}>{user?.nama ?? "Pengguna"}</p>
-                <p className={styles.profileRole}>{roleLabel(role)}</p>
-              </div>
-            </div>
-
             <nav className={styles.nav}>
-              {MENU.map((item) => {
+              {filteredMenu.length === 0 && <p className={styles.searchEmpty}>Menu tidak ditemukan.</p>}
+              {filteredMenu.map((item) => {
                 if (!item.children) {
                   const active = isActive(item.href!);
                   return (
@@ -252,7 +270,7 @@ export default function PemantauLayout({ children }: { children: ReactNode }) {
                   );
                 }
                 const hasActiveChild = item.children.some((c) => isActive(c.href));
-                const open = openGroups[item.label] ?? hasActiveChild;
+                const open = Boolean(searchTerm) || (openGroups[item.label] ?? hasActiveChild);
                 return (
                   <div key={item.label}>
                     <button
@@ -280,6 +298,14 @@ export default function PemantauLayout({ children }: { children: ReactNode }) {
                 );
               })}
             </nav>
+
+            <div className={styles.profileCard}>
+              <div className={styles.avatar}>{profilePhoto ? <Image src={profilePhoto} alt="" width={42} height={42} unoptimized /> : initials}</div>
+              <div className={styles.profileInfo}>
+                <p className={styles.profileName}>{user?.nama ?? "Pengguna"}</p>
+                <p className={styles.profileRole}>{roleLabel(role)}</p>
+              </div>
+            </div>
 
             <button type="button" className={styles.logout} onClick={() => setConfirmOut(true)}>
               <Icon name="logout" />

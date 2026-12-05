@@ -117,3 +117,165 @@
 .sectionHeading{margin-bottom:12px}
 .sectionHeading a{padding:6px 12px;border:1px solid #dce3ce;border-radius:8px;background:#edf0e3;color:#6d7958;font-size:12px;font-weight:650;white-space:nowrap;text-decoration:none}
 .sectionHeading a:hover{background:#dce3ce;text-decoration:none}
+
+.welcome.welcome {
+  position: relative;
+  isolation: isolate;
+  background:
+    radial-gradient(circle at 88% 18%, rgb(222 182 124 / 30%), transparent 30%),
+    radial-gradient(circle at 15% 100%, rgb(193 208 173 / 22%), transparent 42%),
+    linear-gradient(120deg, #536348, #758463 55%, #667a5f);
+  background-size: 140% 140%;
+  box-shadow: 0 14px 32px rgb(75 91 61 / 20%);
+  animation: studentBannerDrift 18s ease-in-out infinite alternate;
+  background-image:
+    radial-gradient(circle at 88% 18%, rgb(222 182 124 / 30%), transparent 30%),
+    radial-gradient(circle at 15% 100%, rgb(193 208 173 / 22%), transparent 42%),
+    linear-gradient(120deg, #536348, #758463 55%, #667a5f) !important;
+}
+
+.welcome > * {
+  position: relative;
+  z-index: 1;
+}
+
+.welcome::after {
+  position: absolute;
+  z-index: 0;
+  top: -68px;
+  right: 13%;
+  width: 200px;
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  animation: studentBannerRing 12s ease-in-out infinite alternate;
+}
+
+.section {
+  border-color: #d9dece;
+  background: linear-gradient(145deg, #fff, #f8f8f1);
+  box-shadow: 0 6px 20px rgb(45 57 39 / 5%);
+}
+
+.listCard .row.row:nth-child(odd),
+.materialList .materialRow.materialRow:nth-child(odd) {
+  background: linear-gradient(100deg, #f6f7f0, #fff 72%);
+}
+
+.listCard .row.row:nth-child(even),
+.materialList .materialRow.materialRow:nth-child(even) {
+  background: linear-gradient(100deg, #f0f5f2, #fff 72%);
+}
+
+.listCard .row.row:has(.assessmentIcon) .assessmentIcon {
+  background: #d9eae5;
+  color: #356a63;
+}
+
+.listCard .row.row:has(.taskIcon) .taskIcon {
+  background: #f2e4c9;
+  color: #855b28;
+}
+
+@keyframes studentBannerDrift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@keyframes studentBannerRing {
+  from { transform: translateY(0) scale(.96); }
+  to { transform: translateY(14px) scale(1.05); }
+}
+
+:global(html[data-theme="dark"]) .welcome.welcome {
+  background:
+    radial-gradient(circle at 88% 18%, rgb(222 182 124 / 20%), transparent 30%),
+    radial-gradient(circle at 15% 100%, rgb(193 208 173 / 16%), transparent 42%),
+    linear-gradient(120deg, #354436, #4a5d46 55%, #3b5040) !important;
+}
+
+:global(html[data-theme="dark"]) .section {
+  border-color: #64745d;
+  background: linear-gradient(145deg, #3b493b, #303b31);
+}
+
+:global(html[data-theme="dark"]) .sectionHeading h2,
+:global(html[data-theme="dark"]) .rowText > strong {
+  color: #f1f5ea;
+}
+
+:global(html[data-theme="dark"]) .rowText > small,
+:global(html[data-theme="dark"]) .empty {
+  color: #cbd6c2;
+}
+
+:global(html[data-theme="dark"]) .listCard .row,
+:global(html[data-theme="dark"]) .materialList .materialRow {
+  border-color: #52614d;
+  background: linear-gradient(100deg, #3a493b, #303b31 72%);
+}
+
+:global(html[data-theme="dark"]) .listCard .row:hover,
+:global(html[data-theme="dark"]) .materialList .materialRow:hover {
+  background: linear-gradient(100deg, #465744, #384638 72%);
+}
+
+:global(html[data-theme="dark"]) .listCard .row.row:has(.assessmentIcon) .assessmentIcon {
+  background: #49675f;
+  color: #b6dcd2;
+}
+
+:global(html[data-theme="dark"]) .listCard .row.row:has(.taskIcon) .taskIcon {
+  background: #68583a;
+  color: #f0d39a;
+}
+
+:global(html[data-theme="dark"]) .fileType {
+  background: #4b5c45;
+  color: #e1e9d8;
+}
+
+:global(html[data-theme="dark"]) .downloadButton,
+:global(html[data-theme="dark"]) .viewerHead button:not(.viewerClose) {
+  background: linear-gradient(120deg, #718362, #58734f);
+  color: #fff;
+}
+
+:global(html[data-theme="dark"]) .viewButton {
+  border-color: #74816a;
+  background: #354436;
+  color: #e1e9d8;
+}
+
+:global(html[data-theme="dark"]) .viewButton:hover {
+  background: #465744;
+}
+
+:global(html[data-theme="dark"]) .viewer,
+:global(html[data-theme="dark"]) .viewerHead {
+  border-color: #64745d;
+  background: #303b31;
+  color: #f1f5ea;
+}
+
+:global(html[data-theme="dark"]) .viewerHead strong,
+:global(html[data-theme="dark"]) .viewerBody pre {
+  color: #f1f5ea;
+}
+
+:global(html[data-theme="dark"]) .viewerBody {
+  background: #252e27;
+}
+
+:global(html[data-theme="dark"]) .dueUrgent {
+  color: #f0c37a !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .welcome,
+  .welcome::after {
+    animation: none;
+  }
+}

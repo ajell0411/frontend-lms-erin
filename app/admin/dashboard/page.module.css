@@ -429,3 +429,199 @@
 /* lihat-semua-v1 */
 .seeAll{padding:6px 12px;border:1px solid #dce3ce;border-radius:8px;background:#edf0e3;color:#6d7958;font-size:12px;font-weight:650;white-space:nowrap;text-decoration:none}
 .seeAll:hover{background:#dce3ce;text-decoration:none}
+
+.banner.banner {
+  position: relative;
+  overflow: hidden;
+  background:
+    radial-gradient(circle at 88% 16%, rgb(222 182 124 / 32%), transparent 30%),
+    radial-gradient(circle at 12% 100%, rgb(193 208 173 / 28%), transparent 42%),
+    linear-gradient(120deg, #536348, #758463 55%, #667a5f) !important;
+  background-size: 140% 140%;
+  box-shadow: 0 14px 32px rgb(75 91 61 / 20%);
+  animation: dashboardBannerDrift 18s ease-in-out infinite alternate;
+}
+
+.banner.banner > * {
+  position: relative;
+  z-index: 1;
+}
+
+.banner.banner::after {
+  position: absolute;
+  top: -72px;
+  right: 12%;
+  width: 220px;
+  aspect-ratio: 1;
+  border: 1px solid rgb(255 255 255 / 22%);
+  border-radius: 50%;
+  content: "";
+  pointer-events: none;
+  animation: dashboardRing 12s ease-in-out infinite alternate;
+}
+
+.statGrid > .bigCard:nth-child(4n + 1) {
+  --card-accent: #6d7958;
+  --card-tint: #e8edde;
+  --icon-tint: #dce3ce;
+}
+
+.statGrid > .bigCard:nth-child(4n + 2) {
+  --card-accent: #568b85;
+  --card-tint: #e6f0ed;
+  --icon-tint: #d6e8e2;
+}
+
+.statGrid > .bigCard:nth-child(4n + 3) {
+  --card-accent: #b98242;
+  --card-tint: #f5eddd;
+  --icon-tint: #f1e2c6;
+}
+
+.statGrid > .bigCard:nth-child(4n) {
+  --card-accent: #718ba0;
+  --card-tint: #e8eef2;
+  --icon-tint: #dce7ee;
+}
+
+.statGrid > .bigCard {
+  overflow: hidden;
+  border-color: #d9dece;
+  border-left: 4px solid var(--card-accent);
+  background: linear-gradient(140deg, var(--card-tint), #fff 76%);
+  box-shadow: 0 5px 16px rgb(45 57 39 / 6%);
+  transition: transform 200ms ease, box-shadow 200ms ease;
+}
+
+.statGrid > .bigCard:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 26px color-mix(in srgb, var(--card-accent) 20%, transparent);
+}
+
+.statGrid > .bigCard .bigIcon {
+  background: var(--icon-tint);
+  color: var(--card-accent);
+}
+
+.panel {
+  border-color: #d9dece;
+  background: linear-gradient(145deg, #fff, #f8f8f1);
+  box-shadow: 0 6px 20px rgb(45 57 39 / 5%);
+}
+
+@keyframes dashboardBannerDrift {
+  from { background-position: 0% 50%; }
+  to { background-position: 100% 50%; }
+}
+
+@keyframes dashboardRing {
+  from { transform: translateY(0) scale(.96); }
+  to { transform: translateY(16px) scale(1.05); }
+}
+
+:global(html[data-theme="dark"]) .banner.banner {
+  background:
+    radial-gradient(circle at 88% 16%, rgb(222 182 124 / 20%), transparent 30%),
+    radial-gradient(circle at 12% 100%, rgb(193 208 173 / 17%), transparent 42%),
+    linear-gradient(120deg, #354436, #4a5d46 55%, #3b5040) !important;
+}
+
+:global(html[data-theme="dark"]) .statGrid > .bigCard:nth-child(4n + 1) {
+  --card-accent: #b4cc9d;
+  --card-tint: #40503d;
+  --icon-tint: #506448;
+}
+
+:global(html[data-theme="dark"]) .statGrid > .bigCard:nth-child(4n + 2) {
+  --card-accent: #95c7bc;
+  --card-tint: #3b4d48;
+  --icon-tint: #49675f;
+}
+
+:global(html[data-theme="dark"]) .statGrid > .bigCard:nth-child(4n + 3) {
+  --card-accent: #e3c181;
+  --card-tint: #4c4537;
+  --icon-tint: #68583a;
+}
+
+:global(html[data-theme="dark"]) .statGrid > .bigCard:nth-child(4n) {
+  --card-accent: #a4c0d3;
+  --card-tint: #3a4750;
+  --icon-tint: #4a6070;
+}
+
+:global(html[data-theme="dark"]) .statGrid > .bigCard {
+  border-color: #64745d;
+  border-left-color: var(--card-accent);
+  background: linear-gradient(140deg, var(--card-tint), #303b31 82%);
+  box-shadow: 0 6px 18px rgb(0 0 0 / 15%);
+}
+
+:global(html[data-theme="dark"]) .statGrid > .bigCard:hover {
+  box-shadow: 0 14px 28px color-mix(in srgb, var(--card-accent) 18%, transparent);
+}
+
+:global(html[data-theme="dark"]) .statGrid > .bigCard .bigIcon {
+  background: var(--icon-tint);
+  color: var(--card-accent);
+}
+
+:global(html[data-theme="dark"]) .bigValue,
+:global(html[data-theme="dark"]) .secTitle,
+:global(html[data-theme="dark"]) .jurName2,
+:global(html[data-theme="dark"]) .jurMeta b {
+  color: #f1f5ea;
+}
+
+:global(html[data-theme="dark"]) .bigLabel,
+:global(html[data-theme="dark"]) .secDesc,
+:global(html[data-theme="dark"]) .jurMeta {
+  color: #d1dbc8;
+}
+
+:global(html[data-theme="dark"]) .panel {
+  border-color: #64745d;
+  background: linear-gradient(145deg, #3b493b, #303b31);
+  color: #f1f5ea;
+}
+
+:global(html[data-theme="dark"]) .aksiItem {
+  border-color: #596a53;
+  background: #39483a;
+}
+
+:global(html[data-theme="dark"]) .aksiItem:hover {
+  background: #465744;
+}
+
+:global(html[data-theme="dark"]) .aksiLabel,
+:global(html[data-theme="dark"]) .actTitle {
+  color: #f1f5ea;
+}
+
+:global(html[data-theme="dark"]) .aksiDesc,
+:global(html[data-theme="dark"]) .actDesc,
+:global(html[data-theme="dark"]) .actTime,
+:global(html[data-theme="dark"]) .empty {
+  color: #d1dbc8;
+}
+
+:global(html[data-theme="dark"]) .actItem {
+  border-color: #52614d;
+  color: #f1f5ea;
+}
+
+:global(html[data-theme="dark"]) .actItem:hover {
+  background: #465744;
+}
+
+:global(html[data-theme="dark"]) .jurTrack {
+  background: #465744;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner.banner,
+  .banner.banner::after {
+    animation: none;
+  }
+}

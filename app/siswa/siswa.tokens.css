@@ -16,3 +16,18 @@
   --siswa-shadow: 0 1px 3px rgb(15 23 42 / 7%);
   --siswa-font: Arial, Helvetica, sans-serif;
 }
+
+html[data-theme="dark"] {
+  --siswa-primary: #c1d0ad;
+  --siswa-primary-dark: #d8e2cd;
+  --siswa-primary-soft: #4b5c45;
+  --siswa-primary-2: #899477;
+  --siswa-bg: #252e27;
+  --siswa-surface: #3a493b;
+  --siswa-text: #f4f6ef;
+  --siswa-muted: #cbd6c2;
+  --siswa-border: #74816a;
+  --siswa-danger: #c1cbaa;
+  --siswa-info: #c1d0ad;
+  --siswa-shadow: 0 1px 3px rgb(0 0 0 / 22%);
+}

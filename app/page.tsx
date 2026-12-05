@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import Reveal from "./components/Reveal";
 import LoginModal from "./components/LoginModal";
+import { ThemeToggle } from "@/components/ThemeToggle";
 import styles from "./page.module.css";
 
 const fitur = [
@@ -123,6 +124,7 @@ export default function LandingPage() {
                   <a href="#alur">Alur</a>
                   <a href="#kontak">Kontak &amp; Bantuan</a>
                 </nav>
+                <ThemeToggle />
                 <button type="button" className={styles.btnPrimary} onClick={() => setLoginOpen(true)}>Login</button>
               </div>
             </Reveal>
@@ -278,7 +280,8 @@ export default function LandingPage() {
                     alt="Siswa dan guru berdiskusi menggunakan laptop"
                     fill
                     unoptimized
-                    style={{ objectFit: "contain", borderRadius: "30px" }}
+                    className={styles.ctaPhoto}
+                    style={{ objectFit: "contain" }}
                   />
                 </span>
               </div>

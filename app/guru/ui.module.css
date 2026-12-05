@@ -266,3 +266,52 @@
 .feedItem:nth-child(7){animation-delay:360ms}
 .feedItem:nth-child(n+8){animation-delay:420ms}
 @media(prefers-reduced-motion:reduce){.feedItem{animation:none}}
+
+:global(html[data-theme="dark"]) .dropdownButton,
+:global(html[data-theme="dark"]) .dropdownMenu,
+:global(html[data-theme="dark"]) .dropdownMenu button,
+:global(html[data-theme="dark"]) .search,
+:global(html[data-theme="dark"]) .toast,
+:global(html[data-theme="dark"]) .modal,
+:global(html[data-theme="dark"]) .notifPopup,
+:global(html[data-theme="dark"]) .dropzone,
+:global(html[data-theme="dark"]) .dropzone button {
+  border-color: var(--siswa-border);
+  background: var(--siswa-surface);
+  color: var(--siswa-text);
+}
+
+:global(html[data-theme="dark"]) .dropdownMenu button:hover,
+:global(html[data-theme="dark"]) .dropdownMenu button[aria-selected="true"],
+:global(html[data-theme="dark"]) .dropzone.dragging,
+:global(html[data-theme="dark"]) .notifItem:hover {
+  background: #465440 !important;
+  color: var(--siswa-text);
+}
+
+:global(html[data-theme="dark"]) .classCard,
+:global(html[data-theme="dark"]) .materiCard,
+:global(html[data-theme="dark"]) .jadwalItem,
+:global(html[data-theme="dark"]) .feedItem {
+  border-color: var(--siswa-border);
+  background: var(--siswa-surface) !important;
+  color: var(--siswa-text);
+}
+
+:global(html[data-theme="dark"]) .modal header,
+:global(html[data-theme="dark"]) .modal footer,
+:global(html[data-theme="dark"]) .notifHead,
+:global(html[data-theme="dark"]) .notifFooter {
+  border-color: var(--siswa-border);
+  background: #3b4937;
+  color: var(--siswa-text);
+}
+
+:global(html[data-theme="dark"]) .notifArrow {
+  border-color: var(--siswa-border);
+  background: var(--siswa-surface);
+}
+
+:global(html[data-theme="dark"]) .skeleton {
+  background: linear-gradient(90deg, #3b4937 25%, #465440 50%, #3b4937 75%);
+}
