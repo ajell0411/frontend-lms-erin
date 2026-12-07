@@ -431,6 +431,7 @@
 
 .heroImageWrap img {
   border-radius: 30px;
+  clip-path: inset(0 round 30px);
   object-fit: contain !important;
   filter: drop-shadow(0 28px 44px rgba(65, 71, 45, 0.24));
   transform-origin: center 60%;
@@ -795,6 +796,7 @@
 
 .ctaPhoto {
   border-radius: 30px !important;
+  clip-path: inset(0 round 30px);
 }
 
 .ctaImageWrap[data-zoomed="true"] img { transform: scale(1.1); }
