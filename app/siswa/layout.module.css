@@ -110,6 +110,18 @@
   background: var(--siswa-surface);
 }
 
+.profileRow .dotsBtn {
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  margin: 0;
+}
+
+.profileRow .profileCard {
+  margin: 0;
+  padding: 8px;
+}
+
 .topbar {
   justify-content: flex-start;
 }
@@ -150,7 +162,13 @@
   .shellMini .dotsBtn {
     width: 30px;
     height: 30px;
-    margin-right: 8px;
+    flex-basis: 30px;
+    margin: 0;
+  }
+
+  .shellMini .brandRow .brand {
+    flex: 0 0 30px;
+    justify-content: center;
   }
 
 }
@@ -215,19 +233,35 @@
   color: #ffffff;
 }
 
-:global(html[data-theme="dark"]) .logout:hover,
 :global(html[data-theme="dark"]) .btnCancel {
   background: #465440;
   color: var(--siswa-text);
 }
 
-:global(html[data-theme="dark"]) .logout {
-  border-color: var(--siswa-border);
+.logout {
+  border: 1px solid #dc2626;
+  border-radius: 12px;
   background: transparent;
+  color: #dc2626;
+}
+
+.logout:hover {
+  border-color: #b91c1c;
+  background: rgb(220 38 38 / 10%);
+  color: #b91c1c;
+}
+
+:global(html[data-theme="dark"]) .logout,
+:global(html[data-theme="dark"]) .logout:hover {
+  border-color: #dc2626;
+  background: transparent;
+  color: #dc2626;
 }
 
 :global(html[data-theme="dark"]) .logout:hover {
-  background: var(--siswa-primary-soft);
+  border-color: #b91c1c;
+  background: rgb(220 38 38 / 14%);
+  color: #b91c1c;
 }
 
 :global(html[data-theme="dark"]) .content :is(input, select, textarea) {
