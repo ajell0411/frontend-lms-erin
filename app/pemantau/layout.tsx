@@ -216,13 +216,6 @@ export default function PemantauLayout({ children }: { children: ReactNode }) {
       <div className={styles.wrapper}>
         <header className={styles.header}>
           <div className={styles.headerLeft}>
-            <button type="button" className={styles.sideToggle} aria-label="Perkecil atau perbesar menu" aria-expanded={sideOpen} onClick={() => setSideOpen((v) => !v)}>
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor">
-                <circle cx="12" cy="5" r="2" />
-                <circle cx="12" cy="12" r="2" />
-                <circle cx="12" cy="19" r="2" />
-              </svg>
-            </button>
             <h1 className={styles.pageTitle}>{pageTitle}</h1>
           </div>
           <MenuSearch items={SEARCH_ITEMS} value={menuSearch} onChange={setMenuSearch} />
@@ -249,11 +242,30 @@ export default function PemantauLayout({ children }: { children: ReactNode }) {
 
         <div className={styles.body}>
           <aside className={`${styles.sidebar} ${sideOpen ? "" : styles.sidebarMini}`}>
-            <div className={styles.brand}>
-              <Image src="/lo.png" alt="E-CLASS" width={48} height={48} className={styles.brandLogo} priority />
-              <div className={styles.brandText}>
-                <span className={styles.brandTitle}>E-CLASS</span>
-                <span className={styles.brandSub}>Learning Management System</span>
+            <div className={styles.sidebarTop}>
+              <div className={styles.brand}>
+                <Image src="/lo.png" alt="E-CLASS" width={48} height={48} className={styles.brandLogo} priority />
+                <div className={styles.brandText}>
+                  <span className={styles.brandTitle}>E-CLASS</span>
+                  <span className={styles.brandSub}>Learning Management System</span>
+                </div>
+              </div>
+            </div>
+
+            <div className={styles.profileRow}>
+              <button type="button" className={styles.sideToggle} aria-label="Perkecil atau perbesar sidebar" aria-expanded={sideOpen} onClick={() => setSideOpen((v) => !v)}>
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                  <circle cx="12" cy="5" r="2" />
+                  <circle cx="12" cy="12" r="2" />
+                  <circle cx="12" cy="19" r="2" />
+                </svg>
+              </button>
+              <div className={styles.profileCard}>
+                <div className={styles.avatar}>{profilePhoto ? <Image src={profilePhoto} alt="" width={42} height={42} unoptimized /> : initials}</div>
+                <div className={styles.profileInfo}>
+                  <p className={styles.profileName}>{user?.nama ?? "Pengguna"}</p>
+                  <p className={styles.profileRole}>{roleLabel(role)}</p>
+                </div>
               </div>
             </div>
 
@@ -298,14 +310,6 @@ export default function PemantauLayout({ children }: { children: ReactNode }) {
                 );
               })}
             </nav>
-
-            <div className={styles.profileCard}>
-              <div className={styles.avatar}>{profilePhoto ? <Image src={profilePhoto} alt="" width={42} height={42} unoptimized /> : initials}</div>
-              <div className={styles.profileInfo}>
-                <p className={styles.profileName}>{user?.nama ?? "Pengguna"}</p>
-                <p className={styles.profileRole}>{roleLabel(role)}</p>
-              </div>
-            </div>
 
             <button type="button" className={styles.logout} onClick={() => setConfirmOut(true)}>
               <Icon name="logout" />
