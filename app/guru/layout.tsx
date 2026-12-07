@@ -282,6 +282,27 @@ export default function GuruLayout({ children }: { children: ReactNode }) {
             </Link>
           </div>
 
+          <div className={styles.profileRow}>
+            <button
+              type="button"
+              className={styles.dotsBtn}
+              aria-label="Perkecil atau perbesar sidebar"
+              aria-expanded={!mini}
+              onClick={toggleSide}
+            >
+              <Icon name="dots" />
+            </button>
+            <div className={styles.profileCard}>
+              <span className={styles.avatar}>
+                {photo ? <Image src={photo} alt="" width={40} height={40} unoptimized /> : initials(name)}
+              </span>
+              <span className={styles.profileInfo}>
+                <strong title={name}>{name}</strong>
+                <small>Guru</small>
+              </span>
+            </div>
+          </div>
+
           <nav className={[styles.nav, guruStyles.nav].join(" ")} aria-label="Navigasi guru">
             {filteredMenus.length === 0 && <p className={styles.searchEmpty}>Menu tidak ditemukan.</p>}
             {filteredMenus.map((menu) => (
@@ -297,16 +318,6 @@ export default function GuruLayout({ children }: { children: ReactNode }) {
               </Link>
             ))}
           </nav>
-
-          <div className={styles.profileCard}>
-            <span className={styles.avatar}>
-              {photo ? <Image src={photo} alt="" width={40} height={40} unoptimized /> : initials(name)}
-            </span>
-            <span className={styles.profileInfo}>
-              <strong title={name}>{name}</strong>
-              <small>Guru</small>
-            </span>
-          </div>
 
           <button type="button" className={styles.logout} onClick={() => setConfirmOut(true)}>
             <Icon name="logout" />
@@ -328,15 +339,6 @@ export default function GuruLayout({ children }: { children: ReactNode }) {
               onClick={() => setDrawerOpen((value) => !value)}
             >
               <Icon name="menu" />
-            </button>
-            <button
-              type="button"
-              className={styles.dotsBtn}
-              aria-label="Perkecil atau perbesar menu"
-              aria-expanded={!mini}
-              onClick={toggleSide}
-            >
-              <Icon name="dots" />
             </button>
             <h1 className={styles.pageTitle}>{pageTitle}</h1>
             <MenuSearch items={searchItems} value={menuSearch} onChange={setMenuSearch} />
