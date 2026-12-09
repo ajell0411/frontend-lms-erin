@@ -1,10 +1,11 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { getUser } from "@/lib/api";
 import { downloadMateriSiswa, getDashboardSiswa, getProfilSiswa, type DashboardSiswa, type MateriSiswa } from "@/lib/siswa";
-import { Badge, Card, EmptyState, PageHeader, Skeleton, useToast } from "../components";
+import { Badge, Card, EmptyState, ErrorState, PageHeader, Skeleton, useToast } from "../components";
 import { WAVE } from "@/lib/role";
 import styles from "./page.module.css";
 
@@ -52,7 +53,7 @@ export default function DashboardSiswaPage() {
       const result = await getDashboardSiswa();
       setData(result);
     } catch (reason) {
-      setData({ asesmen: [], tugas: [], materi: [] } as unknown as DashboardSiswa);
+      setError(reason instanceof Error ? reason.message : "Dashboard gagal dimuat.");
     } finally {
       setLoading(false);
     }
@@ -138,7 +139,7 @@ export default function DashboardSiswaPage() {
   return <div className={styles.page}>
     <PageHeader title="Dashboard" subtitle="Ringkasan materi, tugas, dan asesmen pembelajaran Anda."/>
     <section className={styles.welcome}><div><h2>Selamat datang, {name}! {WAVE}</h2><p>{semester} sedang berjalan. Terus semangat belajarnya!</p></div><div className={styles.bannerDate} aria-hidden="true"><small>{new Date().toLocaleDateString("id-ID", { weekday: "long" })}</small><strong>{new Date().getDate()}</strong><span>{new Date().toLocaleDateString("id-ID", { month: "long", year: "numeric" })}</span></div></section>
-    {error ? <Card><EmptyState title="Belum ada tugas mendatang"/></Card> : loading || !data ? <div className={styles.loading}><Skeleton/><Skeleton/><Skeleton className={styles.loadingPanel}/></div> : <>
+    {error ? <Card><ErrorState message={error} onRetry={() => void load()}/></Card> : loading || !data ? <div className={styles.loading}><Skeleton/><Skeleton/><Skeleton className={styles.loadingPanel}/></div> : <>
       <div className={styles.splitRow}>
       <section className={styles.section}>
         <div className={styles.sectionHeading}><h2>Asesmen Terbaru</h2><Link href="/siswa/asesmen">Lihat Semua</Link></div>
@@ -174,7 +175,7 @@ export default function DashboardSiswaPage() {
       <section className={styles.viewer} role="dialog" aria-modal="true" aria-label={`Materi ${preview.item.judul}`} onClick={(event) => event.stopPropagation()}>
         <header className={styles.viewerHead}><strong>{preview.item.judul}</strong><button type="button" onClick={savePreview}>Unduh</button><button type="button" className={styles.viewerClose} aria-label="Tutup" onClick={closePreview}>×</button></header>
         <div className={styles.viewerBody}>
-          {preview.kind === "pdf" && preview.url ? <iframe src={preview.url} title={preview.item.judul}/> : preview.kind === "image" && preview.url ? <img src={preview.url} alt={preview.item.judul}/> : preview.kind === "text" ? <pre>{preview.text}</pre> : <p>Format file ini belum bisa ditampilkan di halaman. Silakan unduh untuk membukanya.</p>}
+          {preview.kind === "pdf" && preview.url ? <iframe src={preview.url} title={preview.item.judul}/> : preview.kind === "image" && preview.url ? <Image src={preview.url} alt={preview.item.judul} width={1200} height={900} unoptimized style={{ width: "auto", height: "auto", maxWidth: "100%" }}/> : preview.kind === "text" ? <pre>{preview.text}</pre> : <p>Format file ini belum bisa ditampilkan di halaman. Silakan unduh untuk membukanya.</p>}
         </div>
       </section>
     </div>}
