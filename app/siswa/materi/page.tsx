@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import Image from "next/image";
 import { downloadMateriSiswa, listMateriSiswa, listPelajaranSiswa, type MateriSiswa, type PelajaranSiswa } from "@/lib/siswa";
 import { Badge, Card, Dropdown, EmptyState, ErrorState, PageHeader, SearchInput, Skeleton, useToast } from "../components";
 import styles from "./page.module.css";
@@ -150,7 +151,7 @@ export default function MateriSiswaPage() {
           <button type="button" className={styles.viewerClose} aria-label="Tutup" onClick={closePreview}>{"\u00D7"}</button>
         </div>
         <div className={styles.viewerBody}>
-          {preview.kind === "pdf" && preview.url ? <iframe src={preview.url} title={preview.item.judul}/> : preview.kind === "image" && preview.url ? (/* eslint-disable-next-line @next/next/no-img-element */ <img src={preview.url} alt={preview.item.judul}/>) : preview.kind === "text" ? <pre className={styles.viewerText}>{preview.text}</pre> : <div className={styles.viewerEmpty}><p>Format file ini belum bisa ditampilkan di halaman. Silakan unduh untuk membukanya.</p></div>}
+          {preview.kind === "pdf" && preview.url ? <iframe src={preview.url} title={preview.item.judul}/> : preview.kind === "image" && preview.url ? <Image src={preview.url} alt={preview.item.judul} width={1200} height={900} unoptimized style={{ width: "auto", height: "auto", maxWidth: "100%" }}/> : preview.kind === "text" ? <pre className={styles.viewerText}>{preview.text}</pre> : <div className={styles.viewerEmpty}><p>Format file ini belum bisa ditampilkan di halaman. Silakan unduh untuk membukanya.</p></div>}
         </div>
       </div>
     </div>}  </div>;
