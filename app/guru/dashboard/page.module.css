@@ -827,3 +827,36 @@
   border-left: 4px solid #a4c0d3 !important;
   background: linear-gradient(140deg, #3a4750, #303b31 76%) !important;
 }
+
+/* Keep the summary accents above legacy card overrides. */
+.stats.stats > .stat.stat.stat.stat:nth-of-type(1) {
+  border-left: 4px solid #6d7958 !important;
+}
+
+.stats.stats > .stat.stat.stat.stat:nth-of-type(2) {
+  border-left: 4px solid #568b85 !important;
+}
+
+.stats.stats > .stat.stat.stat.stat:nth-of-type(3) {
+  border-left: 4px solid #b98242 !important;
+}
+
+.stats.stats > .stat.stat.stat.stat:nth-of-type(4) {
+  border-left: 4px solid #718ba0 !important;
+}
+
+:global(html[data-theme="dark"]) .stats.stats > .stat.stat.stat.stat:nth-of-type(1) {
+  border-left-color: #b4cc9d !important;
+}
+
+:global(html[data-theme="dark"]) .stats.stats > .stat.stat.stat.stat:nth-of-type(2) {
+  border-left-color: #95c7bc !important;
+}
+
+:global(html[data-theme="dark"]) .stats.stats > .stat.stat.stat.stat:nth-of-type(3) {
+  border-left-color: #e3c181 !important;
+}
+
+:global(html[data-theme="dark"]) .stats.stats > .stat.stat.stat.stat:nth-of-type(4) {
+  border-left-color: #a4c0d3 !important;
+}
