@@ -311,7 +311,7 @@ export async function apiFetch<T>(path: string, options: RequestInit = {}): Prom
   // Token kedaluwarsa atau tidak valid: bersihkan sesi dan kembali ke login
   if (res.status === 401) {
     clearSession();
-    if (typeof window !== "undefined") window.location.href = "/login";
+    if (typeof window !== "undefined") window.location.replace("/login");
     throw new Error(responseMessage(data, "Sesi berakhir, silakan login lagi"));
   }
 
