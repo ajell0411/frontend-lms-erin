@@ -2,7 +2,6 @@
 
 import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "react";
 import Image from "next/image";
-import Link from "next/link";
 import Reveal from "./components/Reveal";
 import LoginModal from "./components/LoginModal";
 import { ThemeToggle } from "@/components/ThemeToggle";
