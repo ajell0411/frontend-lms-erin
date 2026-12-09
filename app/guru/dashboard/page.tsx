@@ -75,16 +75,22 @@ export default function GuruDashboardPage() {
         </div>
       </section>
 
-      <section className={styles.stats} aria-label="Ringkasan">
-        {stats.map((s) => (
-          <div key={s.label} className={styles.stat}>
-            <span className={styles.statIcon}><StatSvg name={s.icon} /></span>
-            <span>
-              <strong className={styles.statValue}>{s.value}</strong>
-              <small className={styles.statLabel}>{s.label}</small>
-            </span>
-          </div>
-        ))}
+      <section className={styles.summary} aria-label="Ringkasan">
+        <div className={styles.summaryHead}>
+          <h2>Ringkasan Data</h2>
+          <p>Ringkasan kegiatan mengajar dan penilaian Anda.</p>
+        </div>
+        <div className={styles.stats}>
+          {stats.map((s) => (
+            <div key={s.label} className={styles.stat}>
+              <span className={styles.statIcon}><StatSvg name={s.icon} /></span>
+              <span>
+                <strong className={styles.statValue}>{s.value}</strong>
+                <small className={styles.statLabel}>{s.label}</small>
+              </span>
+            </div>
+          ))}
+        </div>
       </section>
 
       <div className={styles.splitRow}>

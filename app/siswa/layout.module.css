@@ -155,8 +155,8 @@
   }
 
   .shellMini .brandLogo {
-    width: 30px;
-    height: 30px;
+    width: 48px;
+    height: 48px;
   }
 
   .shellMini .dotsBtn {
@@ -167,7 +167,7 @@
   }
 
   .shellMini .brandRow .brand {
-    flex: 0 0 30px;
+    flex: 0 0 48px;
     justify-content: center;
   }
 

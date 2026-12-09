@@ -34,6 +34,13 @@ export default function KelasRoster({ kelasId }: { kelasId: number }) {
   const first = students.length ? (currentPage - 1) * PAGE_SIZE + 1 : 0;
   const last = Math.min(currentPage * PAGE_SIZE, students.length);
 
+  const selectedTeacherData = teachers.find((teacher) => String(teacher.id) === selectedTeacher);
+  const selectedTeacherSubjectIDs = new Set([
+    ...(selectedTeacherData?.pelajaran_ids ?? []),
+    ...(selectedTeacherData?.pelajaran_id ? [selectedTeacherData.pelajaran_id] : []),
+  ]);
+  const selectedTeacherSubjects = subjects.filter((subject) => selectedTeacherSubjectIDs.has(subject.id));
+
   useEffect(() => {
     let active = true;
     Promise.all([getKelas(kelasId), listSiswa({ kelas_id: kelasId }), listSiswa(), listGuru(), listPelajaran(), listAdminGuruKelas(kelasId)])
@@ -77,6 +84,17 @@ export default function KelasRoster({ kelasId }: { kelasId: number }) {
     finally { setSaving(false); }
   }
 
+  function chooseTeacher(value: string) {
+    const teacher = teachers.find((item) => String(item.id) === value);
+    const subjectIDs = new Set([
+      ...(teacher?.pelajaran_ids ?? []),
+      ...(teacher?.pelajaran_id ? [teacher.pelajaran_id] : []),
+    ]);
+    const options = subjects.filter((subject) => subjectIDs.has(subject.id));
+    setSelectedTeacher(value);
+    setSelectedSubject(options.length === 1 ? String(options[0].id) : "");
+  }
+
   async function removeTeacherAssignment(assignment: GuruKelasAssignment) {
     setSaving(true); setError("");
     try {
@@ -100,8 +118,8 @@ export default function KelasRoster({ kelasId }: { kelasId: number }) {
       {canWrite && <section className={styles.teacherPanel} aria-label="Guru pengajar">
         <div className={styles.teacherHeading}><div><h2>Guru Pengajar</h2><p>Guru dapat ditugaskan ke beberapa kelas dan maksimal dua mata pelajaran.</p></div></div>
         <div className={styles.teacherForm}>
-          <label><span className={styles.visuallyHidden}>Pilih guru</span><SearchableSelect value={selectedTeacher} onChange={setSelectedTeacher} disabled={saving || loading} ariaLabel="Cari guru" placeholder="Cari nama guru..." options={teachers.map((teacher) => ({ value: String(teacher.id), label: `${teacher.nama} (${teacher.email})` }))} /></label>
-          <label><span className={styles.visuallyHidden}>Pilih mata pelajaran</span><SearchableSelect value={selectedSubject} onChange={setSelectedSubject} disabled={saving || loading} ariaLabel="Cari mata pelajaran" placeholder="Cari mata pelajaran..." options={subjects.map((subject) => ({ value: String(subject.id), label: subject.nama }))} /></label>
+          <label><span className={styles.visuallyHidden}>Pilih guru</span><SearchableSelect value={selectedTeacher} onChange={chooseTeacher} disabled={saving || loading} ariaLabel="Cari guru" placeholder="Cari nama guru..." options={teachers.map((teacher) => ({ value: String(teacher.id), label: `${teacher.nama} (${teacher.email})` }))} /></label>
+          <label><span className={styles.visuallyHidden}>Mata pelajaran guru</span>{selectedTeacherSubjects.length === 1 ? <input value={selectedTeacherSubjects[0].nama} readOnly aria-label="Mata pelajaran guru" /> : <SearchableSelect value={selectedSubject} onChange={setSelectedSubject} disabled={saving || loading || !selectedTeacher} ariaLabel="Cari mata pelajaran" placeholder={selectedTeacher ? "Cari mata pelajaran..." : "Pilih guru terlebih dahulu..."} options={selectedTeacherSubjects.map((subject) => ({ value: String(subject.id), label: subject.nama }))} />}</label>
           <button type="button" disabled={saving || loading || !selectedTeacher || !selectedSubject} onClick={() => void assignTeacher()}>{saving ? "Menyimpan..." : "Tetapkan Guru"}</button>
         </div>
         {teacherAssignments.length === 0 ? <p className={styles.noTeachers}>Belum ada guru yang ditetapkan.</p> : <div className={styles.teacherList}>{teacherAssignments.map((assignment) => <div key={assignment.id} className={styles.teacherRow}><span><strong>{assignment.guru_nama}</strong><small>{assignment.pelajaran_nama}</small></span><button type="button" disabled={saving} onClick={() => void removeTeacherAssignment(assignment)}>Lepas</button></div>)}</div>}

@@ -172,6 +172,25 @@ export default function AdminJadwalPage() {
     item.guru_nama.toLocaleLowerCase("id-ID").includes(teacherSearch.trim().toLocaleLowerCase("id-ID")),
   );
 
+  function chooseTeacher(value: string) {
+    const teacher = teachers.find((item) => String(item.id) === value);
+    const assignmentSubjectIDs = assignments
+      .filter((item) => String(item.guru_id) === value)
+      .map((item) => item.pelajaran_id);
+    const subjectIDs = new Set([
+      ...(teacher?.pelajaran_ids ?? []),
+      ...(teacher?.pelajaran_id ? [teacher.pelajaran_id] : []),
+      ...assignmentSubjectIDs,
+    ]);
+    const options = subjects.filter((item) => subjectIDs.has(item.id));
+    setForm((current) => ({
+      ...current,
+      guru_id: value,
+      kelas_id: "",
+      pelajaran_id: options.length === 1 ? String(options[0].id) : "",
+    }));
+  }
+
   return (
     <div className={styles.page}>
       <header className={styles.header}><div><h1>Jadwal Mengajar</h1><p>Guru, termasuk wali kelas, dapat dijadwalkan mengajar di kelas mana pun.</p></div></header>
@@ -181,7 +200,7 @@ export default function AdminJadwalPage() {
         <h2>{editing ? "Edit Jadwal" : "Tambah Jadwal"}</h2>
         <label className={styles.field}>
           <span>Guru</span>
-          <SearchableSelect value={form.guru_id} onChange={(value) => setForm({ ...form, guru_id: value, kelas_id: "", pelajaran_id: "" })} options={teacherOptions} placeholder="Cari nama guru..." ariaLabel="Cari guru untuk jadwal" disabled={saving || teacherOptions.length === 0} />
+          <SearchableSelect value={form.guru_id} onChange={chooseTeacher} options={teacherOptions} placeholder="Cari nama guru..." ariaLabel="Cari guru untuk jadwal" disabled={saving || teacherOptions.length === 0} />
           {teacherOptions.length === 0 && <small>Tambahkan akun guru terlebih dahulu.</small>}
         </label>
         <label className={styles.field}>
@@ -190,7 +209,11 @@ export default function AdminJadwalPage() {
         </label>
         <label className={styles.field}>
           <span>Mata pelajaran</span>
-          <SearchableSelect value={form.pelajaran_id} onChange={(value) => setForm({ ...form, pelajaran_id: value })} options={subjectOptions} placeholder={form.guru_id ? "Cari mata pelajaran..." : "Pilih guru terlebih dahulu..."} ariaLabel="Cari mata pelajaran untuk jadwal" disabled={saving || !form.guru_id || subjectOptions.length === 0} />
+          {subjectOptions.length === 1 ? (
+            <input value={subjectOptions[0].label} readOnly aria-label="Mata pelajaran guru" />
+          ) : (
+            <SearchableSelect value={form.pelajaran_id} onChange={(value) => setForm({ ...form, pelajaran_id: value })} options={subjectOptions} placeholder={form.guru_id ? "Cari mata pelajaran..." : "Pilih guru terlebih dahulu..."} ariaLabel="Cari mata pelajaran untuk jadwal" disabled={saving || !form.guru_id || subjectOptions.length === 0} />
+          )}
           {form.guru_id && subjectOptions.length === 0 && <small>Atur mata pelajaran guru di menu akun guru terlebih dahulu.</small>}
         </label>
         <label className={styles.field}>

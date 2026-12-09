@@ -12,6 +12,7 @@ import {
   simpanNilaiEsaiGuruAsesmen,
   tambahGuruSoal,
   ubahGuruSoal,
+  ubahStatusGuruAsesmen,
   type GuruAsesmenDetail,
   type GuruAsesmenHasil,
   type GuruAsesmenMurid,
@@ -56,7 +57,11 @@ export default function DetailAsesmenPage() {
       return;
     }
     try {
-      setData(await getGuruAsesmen(id));
+      const next = await getGuruAsesmen(id);
+      setData({
+        ...next,
+        status_publikasi: next.status_publikasi === "published" && next.soal.length > 0 ? "published" : "draft",
+      });
       setError("");
     } catch (reason) {
       setError(pesanError(reason, "Asesmen gagal dimuat."));
@@ -76,6 +81,25 @@ export default function DetailAsesmenPage() {
       })
       .catch((reason) => setMuridError(pesanError(reason, "Daftar murid gagal dimuat.")));
   }, [tab, id]);
+
+  async function ubahStatus(status: "draft" | "published") {
+    if (!data) return;
+    setBusy(true);
+    try {
+      const updated = await ubahStatusGuruAsesmen(data.id, status);
+      setData((current) => current ? {
+        ...current,
+        ...updated,
+        status_publikasi: (updated.status_publikasi ?? status) === "published" && (updated.jumlah_soal ?? current.soal.length) > 0 ? "published" : "draft",
+      } : current);
+      await muat();
+      show(status === "published" ? "Asesmen berhasil dipublikasikan." : "Asesmen dikembalikan ke draft.");
+    } catch (reason) {
+      show(pesanError(reason, "Status asesmen gagal diperbarui."), true);
+    } finally {
+      setBusy(false);
+    }
+  }
 
   function bukaTambahSoal() {
     setSoalForm(SOAL_KOSONG);
@@ -247,6 +271,9 @@ export default function DetailAsesmenPage() {
       <div className={ui.detailHead}>
         <div>
           <span className={ui.badge}>{labelJenis(data.jenis)}</span>
+          <span className={`${ui.badge} ${data.status_publikasi === "draft" ? ui.badgeGray : ui.badgeGreen}`} style={{ marginLeft: 8 }}>
+            {data.status_publikasi === "draft" ? "Draft" : "Dipublikasikan"}
+          </span>
           <h1>{data.judul}</h1>
           <div className={x.metaLine}>
             <span>{data.kelas_nama}</span>
@@ -264,6 +291,18 @@ export default function DetailAsesmenPage() {
             </span>
           </div>
         </div>
+        <label className={ui.statusControl}>
+          <span>Status</span>
+          <select
+            value={data.status_publikasi}
+            disabled={busy}
+            aria-label="Status publikasi asesmen"
+            onChange={(event) => void ubahStatus(event.target.value as "draft" | "published")}
+          >
+            <option value="draft">Draft</option>
+            <option value="published" disabled={data.soal.length === 0}>Dipublikasikan</option>
+          </select>
+        </label>
       </div>
 
       <div className={ui.tabs} role="tablist">

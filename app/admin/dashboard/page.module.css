@@ -625,3 +625,134 @@
     animation: none;
   }
 }
+
+/* dashboard-card-sage-v1 */
+.statGrid > .bigCard:nth-child(n) {
+  --card-accent: #6d7958;
+  --card-tint: #ffffff;
+  --icon-tint: #dce3ce;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 16px 18px;
+  border: 1px solid #c1cbaa;
+  border-left: 4px solid #6d7958;
+  border-radius: 14px;
+  background: #ffffff;
+  box-shadow: none;
+  transform: none;
+}
+
+.statGrid > .bigCard:nth-child(n):hover {
+  border-color: #a9b69a;
+  box-shadow: 0 8px 20px rgb(15 23 42 / 7%);
+  transform: none;
+}
+
+.statGrid > .bigCard:nth-child(n) .bigIcon {
+  background: #dce3ce;
+  color: #6d7958;
+}
+
+:global(html[data-theme="dark"]) .statGrid > .bigCard:nth-child(n) {
+  border-color: #64745d;
+  border-left-color: #b4cc9d;
+  background: #39483a;
+  box-shadow: none;
+}
+
+:global(html[data-theme="dark"]) .statGrid > .bigCard:nth-child(n) .bigIcon {
+  background: #506448;
+  color: #b4cc9d;
+}
+
+/* ringkasan-role-colors-admin-v1 */
+.statGrid > .bigCard:nth-child(4n + 1),
+.statGrid > .bigCard:nth-child(5n) {
+  --card-accent: #6d7958;
+  --card-tint: #e8edde;
+  --icon-tint: #dce3ce;
+  border-left: 4px solid #6d7958;
+  background: linear-gradient(140deg, #e8edde, #fff 76%);
+}
+
+.statGrid > .bigCard:nth-child(4n + 2) {
+  --card-accent: #568b85;
+  --card-tint: #e6f0ed;
+  --icon-tint: #d6e8e2;
+  border-left: 4px solid #568b85;
+  background: linear-gradient(140deg, #e6f0ed, #fff 76%);
+}
+
+.statGrid > .bigCard:nth-child(4n + 3) {
+  --card-accent: #b98242;
+  --card-tint: #f5eddd;
+  --icon-tint: #f1e2c6;
+  border-left: 4px solid #b98242;
+  background: linear-gradient(140deg, #f5eddd, #fff 76%);
+}
+
+.statGrid > .bigCard:nth-child(4n) {
+  --card-accent: #718ba0;
+  --card-tint: #e8eef2;
+  --icon-tint: #dce7ee;
+  border-left: 4px solid #718ba0;
+  background: linear-gradient(140deg, #e8eef2, #fff 76%);
+}
+
+:global(html[data-theme="dark"]) .statGrid > .bigCard:nth-child(4n + 1),
+:global(html[data-theme="dark"]) .statGrid > .bigCard:nth-child(5n) {
+  border-left-color: #b4cc9d;
+  background: linear-gradient(140deg, #40503d, #303b31 76%);
+}
+
+:global(html[data-theme="dark"]) .statGrid > .bigCard:nth-child(4n + 2) {
+  border-left-color: #95c7bc;
+  background: linear-gradient(140deg, #3b4d48, #303b31 76%);
+}
+
+:global(html[data-theme="dark"]) .statGrid > .bigCard:nth-child(4n + 3) {
+  border-left-color: #e3c181;
+  background: linear-gradient(140deg, #4c4537, #303b31 76%);
+}
+
+:global(html[data-theme="dark"]) .statGrid > .bigCard:nth-child(4n) {
+  border-left-color: #a4c0d3;
+  background: linear-gradient(140deg, #3a4750, #303b31 76%);
+}
+
+/* admin-color-sync-v1 */
+.statGrid > .bigCard:nth-child(n) {
+  --card-accent: #6d7958;
+  --card-tint: #e8edde;
+  --icon-tint: #dce3ce;
+  border: 1px solid #d9dece;
+  border-left: 4px solid var(--card-accent);
+  background: linear-gradient(140deg, var(--card-tint), #fff 76%);
+  box-shadow: 0 5px 16px rgb(45 57 39 / 6%);
+}
+
+.statGrid > .bigCard:nth-child(4n + 1),
+.statGrid > .bigCard:nth-child(5n) {
+  --card-accent: #6d7958;
+  --card-tint: #e8edde;
+  --icon-tint: #dce3ce;
+}
+
+.statGrid > .bigCard:nth-child(4n + 2) {
+  --card-accent: #568b85;
+  --card-tint: #e6f0ed;
+  --icon-tint: #d6e8e2;
+}
+
+.statGrid > .bigCard:nth-child(4n + 3) {
+  --card-accent: #b98242;
+  --card-tint: #f5eddd;
+  --icon-tint: #f1e2c6;
+}
+
+.statGrid > .bigCard:nth-child(4n) {
+  --card-accent: #718ba0;
+  --card-tint: #e8eef2;
+  --icon-tint: #dce7ee;
+}

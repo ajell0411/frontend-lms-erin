@@ -98,6 +98,9 @@
 .materiDesc{display:-webkit-box;margin:0;overflow:hidden;font-size:12px;line-height:1.55;color:var(--siswa-muted);-webkit-box-orient:vertical;-webkit-line-clamp:3}
 .materiFile{font-size:11px;color:#68715b;word-break:break-all}
 .materiActions{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto;padding-top:6px}
+.statusControl{display:flex;align-items:center;gap:8px;min-height:34px;padding:4px 6px 4px 10px;border:1px solid var(--siswa-border);border-radius:10px;background:#fff;color:var(--siswa-muted);font-size:11px;font-weight:650}
+.statusControl select{height:26px;padding:0 28px 0 8px;border:0;border-radius:7px;background:var(--siswa-primary-soft);color:var(--siswa-primary);font:inherit;font-size:11px;font-weight:700;outline:0;cursor:pointer}
+.statusControl select:disabled{cursor:not-allowed;opacity:.65}
 .fileIcon{display:grid;place-items:center;width:40px;height:40px;border-radius:10px;font-size:10px;font-weight:800}
 .tonePDF{background:#dce3ce;color:#6d7958}
 .toneDOC{background:#dce3ce;color:#6d7958}
@@ -151,6 +154,7 @@
 .btnExport{border:1.5px solid #16a34a;background:#fff;color:#15803d}
 .btnExport:hover:not(:disabled){border-color:#15803d;background:#f0fdf4;color:#15803d}
 .tabActive,.tabActive:hover{border-color:transparent;background:linear-gradient(90deg,#6d7958,#6d7958);color:#fff;box-shadow:0 4px 12px rgb(102 114 83 / 24%)}
+.toolbar .tabs{margin:0;gap:6px}
 .back{display:inline-flex;align-items:center;gap:8px;margin-bottom:16px;padding:9px 18px 9px 12px;border:1.5px solid #c1cbaa;border-radius:999px;background:#fff;color:#6d7958;font-size:13px;font-weight:700;text-decoration:none;box-shadow:0 2px 8px rgb(102 114 83 / 10%);transition:transform 150ms ease,box-shadow 150ms ease,background 150ms ease,color 150ms ease}
 .back svg{width:16px;height:16px;transition:transform 150ms ease}
 .back:hover{border-color:transparent;background:linear-gradient(90deg,#6d7958,#6d7958);color:#fff;box-shadow:0 8px 20px rgb(102 114 83 / 30%)}

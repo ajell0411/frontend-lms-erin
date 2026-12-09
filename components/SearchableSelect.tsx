@@ -84,7 +84,7 @@ export default function SearchableSelect({
   return (
     <div className="searchable-select" ref={rootRef}>
       <input
-        type="search"
+        type="text"
         id={inputId}
         role="combobox"
         aria-label={ariaLabel}

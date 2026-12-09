@@ -250,6 +250,7 @@ export type GuruAsesmen = {
   jadwal_mulai: string | null;
   durasi_menit: number;
   status: "aktif" | "terjadwal" | "berakhir";
+  status_publikasi: "draft" | "published";
   jumlah_soal: number;
   selesai: number;
   jumlah_siswa: number;
@@ -258,6 +259,7 @@ export type GuruAsesmenDetail = GuruAsesmen & { soal: GuruSoalItem[] };
 export type GuruAsesmenInput = {
   judul: string;
   jenis: "kuis" | "ujian_harian";
+  status?: "draft" | "published";
   kelas_id: number;
   pelajaran_id: number;
   tanggal: string;
@@ -330,6 +332,12 @@ export function ubahGuruAsesmen(id: number, input: GuruAsesmenInput): Promise<Gu
 }
 export async function hapusGuruAsesmen(id: number): Promise<void> {
   await apiFetch<Wrapped<null>>(`/guru/asesmen/${id}`, { method: "DELETE" });
+}
+export function ubahStatusGuruAsesmen(id: number, status: "draft" | "published"): Promise<GuruAsesmen> {
+  return ambil<GuruAsesmen>(`/guru/asesmen/${id}/status`, {
+    method: "PUT",
+    body: JSON.stringify({ status }),
+  });
 }
 export function tambahGuruSoal(id: number, input: GuruSoalInput): Promise<GuruSoalItem[]> {
   return ambil<GuruSoalItem[]>(`/guru/asesmen/${id}/soal`, { method: "POST", body: JSON.stringify(input) });

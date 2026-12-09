@@ -252,6 +252,129 @@ img[src*="lo.png"] {
   font-size: 12px;
 }
 
+/* role-theme-sync-v1 */
+html[data-theme="dark"] .wrapper,
+html[data-theme="dark"] .shell {
+  background: #263126;
+  color: #f1f5ea;
+}
+
+html[data-theme="dark"] .wrapper .header,
+html[data-theme="dark"] .wrapper .sidebar,
+html[data-theme="dark"] .shell .topbar,
+html[data-theme="dark"] .shell .sidebar {
+  border-color: #65735b;
+  background: #303b31;
+  color: #f1f5ea;
+}
+
+html[data-theme="dark"] .wrapper .content,
+html[data-theme="dark"] .shell .content {
+  background: #263126;
+  color: #f1f5ea;
+}
+
+html[data-theme="dark"] .wrapper section,
+html[data-theme="dark"] .wrapper article,
+html[data-theme="dark"] .wrapper table,
+html[data-theme="dark"] .shell section,
+html[data-theme="dark"] .shell article,
+html[data-theme="dark"] .shell table {
+  border-color: #65735b;
+}
+
+html[data-theme="dark"] .wrapper section,
+html[data-theme="dark"] .wrapper article,
+html[data-theme="dark"] .shell section,
+html[data-theme="dark"] .shell article {
+  color: #f1f5ea;
+}
+
+html[data-theme="dark"] .wrapper input,
+html[data-theme="dark"] .wrapper select,
+html[data-theme="dark"] .wrapper textarea,
+html[data-theme="dark"] .shell input,
+html[data-theme="dark"] .shell select,
+html[data-theme="dark"] .shell textarea {
+  border-color: #65735b;
+  background: #354232;
+  color: #f1f5ea;
+}
+
+html[data-theme="dark"] .wrapper input::placeholder,
+html[data-theme="dark"] .shell input::placeholder,
+html[data-theme="dark"] .wrapper textarea::placeholder,
+html[data-theme="dark"] .shell textarea::placeholder {
+  color: #aebaaa;
+}
+
+html[data-theme="dark"] .wrapper th,
+html[data-theme="dark"] .shell th {
+  border-color: #65735b;
+  background: #40503d;
+  color: #f1f5ea;
+}
+
+html[data-theme="dark"] .wrapper td,
+html[data-theme="dark"] .shell td {
+  border-color: #52614d;
+  color: #e1e9d8;
+}
+
+html[data-theme="dark"] .wrapper h1,
+html[data-theme="dark"] .wrapper h2,
+html[data-theme="dark"] .wrapper h3,
+html[data-theme="dark"] .wrapper strong,
+html[data-theme="dark"] .shell h1,
+html[data-theme="dark"] .shell h2,
+html[data-theme="dark"] .shell h3,
+html[data-theme="dark"] .shell strong {
+  color: #f1f5ea;
+}
+
+html[data-theme="dark"] .wrapper p,
+html[data-theme="dark"] .wrapper small,
+html[data-theme="dark"] .shell p,
+html[data-theme="dark"] .shell small {
+  color: #cbd6c2;
+}
+
+html[data-theme="dark"] .wrapper [class*="btnGhost"],
+html[data-theme="dark"] .wrapper [class*="btnOutline"],
+html[data-theme="dark"] .shell [class*="btnGhost"],
+html[data-theme="dark"] .shell [class*="btnOutline"] {
+  border-color: #b4cc9d;
+  background: #354232;
+  color: #dfe8d4;
+}
+
+html[data-theme="dark"] .wrapper [class*="btnPrimary"],
+html[data-theme="dark"] .shell [class*="btnPrimary"] {
+  background: linear-gradient(90deg, #7f916f, #65775b);
+  color: #ffffff;
+}
+
+html[data-theme="dark"] .wrapper [class*="card"],
+html[data-theme="dark"] .wrapper [class*="panel"],
+html[data-theme="dark"] .wrapper [class*="modal"],
+html[data-theme="dark"] .wrapper [class*="tableWrap"],
+html[data-theme="dark"] .wrapper [class*="toolbar"],
+html[data-theme="dark"] .shell [class*="card"],
+html[data-theme="dark"] .shell [class*="panel"],
+html[data-theme="dark"] .shell [class*="modal"],
+html[data-theme="dark"] .shell [class*="tableWrap"],
+html[data-theme="dark"] .shell [class*="toolbar"] {
+  border-color: #65735b;
+  background: #354232;
+  color: #f1f5ea;
+}
+
+html[data-theme="dark"] .wrapper table,
+html[data-theme="dark"] .shell table {
+  background: #354232;
+  color: #e1e9d8;
+}
+
 .print-action-button,
 button[class*="printButton"] {
   display: inline-flex !important;

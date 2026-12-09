@@ -222,6 +222,18 @@
   background: linear-gradient(100deg, #465744, #384638 72%);
 }
 
+/* siswa-admin-banner-match-v1 */
+.welcome.welcome {
+  min-height: 112px;
+  border-radius: 16px;
+  background:
+    radial-gradient(circle at 88% 16%, rgb(222 182 124 / 32%), transparent 30%),
+    radial-gradient(circle at 12% 100%, rgb(193 208 173 / 28%), transparent 42%),
+    linear-gradient(120deg, #536348, #758463 55%, #667a5f) !important;
+  background-size: 140% 140%;
+  box-shadow: 0 14px 32px rgb(75 91 61 / 20%) !important;
+}
+
 :global(html[data-theme="dark"]) .listCard .row.row:has(.assessmentIcon) .assessmentIcon {
   background: #49675f;
   color: #b6dcd2;

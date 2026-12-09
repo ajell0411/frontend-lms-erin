@@ -8,6 +8,7 @@ import {
   listGuruKelas,
   tambahGuruAsesmen,
   ubahGuruAsesmen,
+  ubahStatusGuruAsesmen,
   type GuruAsesmen,
   type GuruKelasItem,
 } from "@/lib/guru";
@@ -19,12 +20,13 @@ import x from "../extra.module.css";
 type Form = {
   judul: string;
   jenis: "kuis" | "ujian_harian";
+  status: "draft" | "published";
   guruKelasId: string;
   tanggal: string;
   jam_mulai: string;
   jam_selesai: string;
 };
-const KOSONG: Form = { judul: "", jenis: "kuis", guruKelasId: "", tanggal: "", jam_mulai: "", jam_selesai: "" };
+const KOSONG: Form = { judul: "", jenis: "kuis", status: "draft", guruKelasId: "", tanggal: "", jam_mulai: "", jam_selesai: "" };
 
 function labelJenis(j: string) {
   return j === "ujian_harian" ? "Ujian Harian" : "Kuis";
@@ -38,6 +40,7 @@ export default function AsesmenGuruPage() {
   const [q, setQ] = useState("");
   const [filterKelas, setFilterKelas] = useState("");
   const [filterStatus, setFilterStatus] = useState("");
+  const [filterJenis, setFilterJenis] = useState<"" | "kuis" | "ujian_harian">("");
   const [modal, setModal] = useState<{ edit: GuruAsesmen | null } | null>(null);
   const [form, setForm] = useState<Form>(KOSONG);
   const [hapus, setHapus] = useState<GuruAsesmen | null>(null);
@@ -47,7 +50,10 @@ export default function AsesmenGuruPage() {
   const muat = useCallback(async () => {
     try {
       const [a, k] = await Promise.all([listGuruAsesmen(), listGuruKelas()]);
-      setItems(a);
+      setItems(a.map((item) => ({
+        ...item,
+        status_publikasi: item.status_publikasi === "published" && item.jumlah_soal > 0 ? "published" : "draft",
+      })));
       setKelas(k);
       setError("");
     } catch (reason) {
@@ -66,10 +72,14 @@ export default function AsesmenGuruPage() {
     return items.filter(
       (a) =>
         (!filterKelas || String(a.kelas_id) === filterKelas) &&
-        (!filterStatus || a.status === filterStatus) &&
+        (!filterJenis || a.jenis === filterJenis) &&
+        (!filterStatus ||
+          (filterStatus === "draft" || filterStatus === "published"
+            ? a.status_publikasi === filterStatus
+            : a.status === filterStatus)) &&
         (!kata || a.judul.toLowerCase().includes(kata)),
     );
-  }, [items, q, filterKelas, filterStatus]);
+  }, [items, q, filterKelas, filterJenis, filterStatus]);
 
   const kelasUnik = useMemo(() => {
     const peta = new Map<number, string>();
@@ -89,6 +99,7 @@ export default function AsesmenGuruPage() {
     setForm({
       judul: a.judul,
       jenis: a.jenis,
+      status: a.status_publikasi === "published" ? "published" : "draft",
       guruKelasId: cocok ? String(cocok.id) : "",
       tanggal: akhir.slice(0, 10),
       jam_mulai: awal.slice(11, 16),
@@ -126,8 +137,8 @@ export default function AsesmenGuruPage() {
         await ubahGuruAsesmen(modal.edit.id, input);
         show("Asesmen diperbarui.");
       } else {
-        await tambahGuruAsesmen(input);
-        show("Asesmen dibuat. Klik Kelola Soal untuk menambah soal.");
+        await tambahGuruAsesmen({ ...input, status: "draft" });
+        show("Asesmen disimpan sebagai draft.");
       }
       setModal(null);
       await muat();
@@ -153,6 +164,24 @@ export default function AsesmenGuruPage() {
     }
   }
 
+  async function ubahStatus(a: GuruAsesmen, status: "draft" | "published") {
+    setBusy(true);
+    try {
+      const updated = await ubahStatusGuruAsesmen(a.id, status);
+      setItems((current) => current.map((item) => item.id === a.id ? {
+        ...item,
+        ...updated,
+        status_publikasi: (updated.status_publikasi ?? status) === "published" && (updated.jumlah_soal ?? item.jumlah_soal) > 0 ? "published" : "draft",
+      } : item));
+      show(status === "published" ? "Asesmen berhasil dipublikasikan." : "Asesmen dikembalikan ke draft.");
+      await muat();
+    } catch (reason) {
+      show(pesanError(reason, "Status asesmen gagal diperbarui."), true);
+    } finally {
+      setBusy(false);
+    }
+  }
+
   return (
     <div>
       {node}
@@ -172,6 +201,11 @@ export default function AsesmenGuruPage() {
           <Icon name="search" />
           <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Cari asesmen..." aria-label="Cari asesmen" />
         </label>
+        <select value={filterJenis} onChange={(e) => setFilterJenis(e.target.value as "" | "kuis" | "ujian_harian")} aria-label="Filter jenis asesmen">
+          <option value="">Semua Jenis</option>
+          <option value="kuis">Kuis</option>
+          <option value="ujian_harian">Ujian Harian</option>
+        </select>
         <select value={filterKelas} onChange={(e) => setFilterKelas(e.target.value)} aria-label="Filter kelas">
           <option value="">Semua Kelas</option>
           {kelasUnik.map(([id, nama]) => (
@@ -182,6 +216,8 @@ export default function AsesmenGuruPage() {
         </select>
         <select value={filterStatus} onChange={(e) => setFilterStatus(e.target.value)} aria-label="Filter status">
           <option value="">Semua Status</option>
+          <option value="draft">Draft</option>
+          <option value="published">Dipublikasikan</option>
           <option value="aktif">Sedang Berlangsung</option>
           <option value="terjadwal">Terjadwal</option>
           <option value="berakhir">Berakhir</option>
@@ -199,8 +235,8 @@ export default function AsesmenGuruPage() {
           {tampil.map((a) => (
             <article key={a.id} className={ui.materiCard}>
               <div className={ui.materiTop}>
-                <span className={`${ui.badge} ${a.status === "aktif" ? ui.badgeGreen : a.status === "terjadwal" ? ui.badgeYellow : ui.badgeGray}`}>
-                  {a.status === "aktif" ? "Berlangsung" : a.status === "terjadwal" ? "Terjadwal" : "Berakhir"}
+                <span className={`${ui.badge} ${a.status_publikasi === "draft" ? ui.badgeGray : ui.badgeGreen}`}>
+                  {a.status_publikasi === "draft" ? "Draft" : "Dipublikasikan"}
                 </span>
                 <span className={ui.cardActions}>
                   <button type="button" className={ui.iconBtn} aria-label={`Edit ${a.judul}`} onClick={() => bukaUbah(a)}>
@@ -220,6 +256,9 @@ export default function AsesmenGuruPage() {
                 <span>{a.pelajaran_nama}</span>
                 <span>{a.jumlah_soal} soal</span>
                 <span>{a.durasi_menit} menit</span>
+                {a.status_publikasi === "published" && (
+                  <span>{a.status === "aktif" ? "Berlangsung" : a.status === "terjadwal" ? "Terjadwal" : "Berakhir"}</span>
+                )}
               </div>
               <div className={x.metaLine}>
                 <span>Selesai: {formatWaktu(a.deadline)}</span>
@@ -228,6 +267,18 @@ export default function AsesmenGuruPage() {
                 </span>
               </div>
               <div className={ui.materiActions}>
+                <label className={ui.statusControl}>
+                  <span>Status</span>
+                  <select
+                    value={a.status_publikasi}
+                    disabled={busy}
+                    aria-label={`Status publikasi ${a.judul}`}
+                    onChange={(event) => void ubahStatus(a, event.target.value as "draft" | "published")}
+                  >
+                    <option value="draft">Draft</option>
+                    <option value="published" disabled={a.jumlah_soal === 0}>Dipublikasikan</option>
+                  </select>
+                </label>
                 <Link href={`/guru/asesmen/${a.id}`} className={`${ui.btn} ${ui.btnPrimary} ${ui.btnSm}`}>
                   <Icon name="asesmen" />
                   Kelola Soal dan Hasil
@@ -248,9 +299,17 @@ export default function AsesmenGuruPage() {
               <button type="button" className={`${ui.btn} ${ui.btnGhost}`} onClick={() => setModal(null)}>
                 Batal
               </button>
-              <button type="button" className={`${ui.btn} ${ui.btnPrimary}`} disabled={busy} onClick={() => void simpan()}>
-                {busy ? "Menyimpan..." : modal.edit ? "Simpan Perubahan" : "Simpan Asesmen"}
-              </button>
+              {modal.edit ? (
+                <button type="button" className={`${ui.btn} ${ui.btnPrimary}`} disabled={busy} onClick={() => void simpan()}>
+                  {busy ? "Menyimpan..." : "Simpan Perubahan"}
+                </button>
+              ) : (
+                <>
+                  <button type="button" className={`${ui.btn} ${ui.btnPrimary}`} disabled={busy} onClick={() => void simpan()}>
+                    {busy ? "Menyimpan..." : "Simpan Asesmen"}
+                  </button>
+                </>
+              )}
             </>
           }
         >

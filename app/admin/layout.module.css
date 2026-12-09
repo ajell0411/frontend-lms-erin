@@ -1232,13 +1232,13 @@
 }
 
 .sidebarMini .sidebarTop .brand {
-  flex: 0 0 30px;
+  flex: 0 0 48px;
   justify-content: center;
 }
 
 .sidebarMini .sidebarTop .brandLogo {
-  width: 30px;
-  height: 30px;
+  width: 48px;
+  height: 48px;
 }
 
 .sidebarMini .profileRow .sideToggle {
