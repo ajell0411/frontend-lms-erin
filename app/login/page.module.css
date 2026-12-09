@@ -438,15 +438,11 @@
   cursor: pointer;
 }
 
-.forgotLink {
+.forgotHelp {
   font-size: 13px;
   font-weight: 600;
   color: var(--primary);
-  text-decoration: none;
-}
-
-.forgotLink:hover {
-  text-decoration: underline;
+  text-align: right;
 }
 
 /* ===== Tombol masuk ===== */
