@@ -1,33 +1,33 @@
 :root {
-  --siswa-primary: #6d7958;
-  --siswa-primary-dark: #596349;
-  --siswa-primary-soft: #dce3ce;
-  --siswa-primary-2: #6d7958;
-  --siswa-bg: #f0f2e6;
+  --siswa-primary: #703146;
+  --siswa-primary-dark: #3c2338;
+  --siswa-primary-soft: #f0e7eb;
+  --siswa-primary-2: #3c2338;
+  --siswa-bg: #f8f2f5;
   --siswa-surface: #ffffff;
-  --siswa-text: #414838;
-  --siswa-muted: #68715b;
-  --siswa-border: #c1cbaa;
+  --siswa-text: #3b2635;
+  --siswa-muted: #5b334b;
+  --siswa-border: #d8c6cf;
   --siswa-success: #16a34a;
-  --siswa-danger: #6d7958;
+  --siswa-danger: #703146;
   --siswa-warning: #d97706;
-  --siswa-info: #6d7958;
+  --siswa-info: #703146;
   --siswa-radius: 12px;
   --siswa-shadow: 0 1px 3px rgb(15 23 42 / 7%);
   --siswa-font: Arial, Helvetica, sans-serif;
 }
 
 html[data-theme="dark"] {
-  --siswa-primary: #c1d0ad;
-  --siswa-primary-dark: #d8e2cd;
-  --siswa-primary-soft: #4b5c45;
-  --siswa-primary-2: #899477;
-  --siswa-bg: #252e27;
-  --siswa-surface: #3a493b;
+  --siswa-primary: #e8d1dc;
+  --siswa-primary-dark: #e5d7df;
+  --siswa-primary-soft: #462f3f;
+  --siswa-primary-2: #5b334b;
+  --siswa-bg: #241b22;
+  --siswa-surface: #382833;
   --siswa-text: #f4f6ef;
-  --siswa-muted: #cbd6c2;
-  --siswa-border: #74816a;
-  --siswa-danger: #c1cbaa;
-  --siswa-info: #c1d0ad;
+  --siswa-muted: #d8c6cf;
+  --siswa-border: #674d60;
+  --siswa-danger: #d8c6cf;
+  --siswa-info: #e8d1dc;
   --siswa-shadow: 0 1px 3px rgb(0 0 0 / 22%);
 }

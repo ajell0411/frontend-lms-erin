@@ -9,82 +9,82 @@
 .soalHead .badge{flex:0 0 auto}
 .soalTeks{margin:0;font-size:14px;line-height:1.6;color:var(--siswa-text);white-space:pre-wrap}
 .opsiList{display:grid;gap:6px;margin-top:10px}
-.opsi{display:flex;gap:10px;padding:8px 12px;border:1px solid var(--siswa-border);border-radius:8px;font-size:13px;color:#4c5740}
+.opsi{display:flex;gap:10px;padding:8px 12px;border:1px solid var(--siswa-border);border-radius:8px;font-size:13px;color:#3b2635}
 .opsi b{flex:0 0 auto}
 .opsiBenar{border-color:#86efac;background:#f0fdf4}
-.opsiSalah{border-color:#fca5a5;background:#f0f2e6}
-.pembahasan{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:#f0f2e6;font-size:12px;line-height:1.55;color:#555d49}
+.opsiSalah{border-color:#fca5a5;background:#f8f2f5}
+.pembahasan{margin:10px 0 0;padding:10px 12px;border-radius:8px;background:#f8f2f5;font-size:12px;line-height:1.55;color:#5b334b}
 .opsiRow{display:flex;align-items:center;gap:8px;margin-bottom:8px}
 .opsiRow input[type=radio]{flex:0 0 auto;width:16px;height:16px;accent-color:var(--siswa-primary)}
 .opsiRow b{flex:0 0 18px;font-size:13px;color:var(--siswa-text)}
 .hasilTop{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:16px}
 .rowActions{display:flex;gap:8px;justify-content:flex-end}
-.lampiran{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:#555d49}
+.lampiran{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:12px;color:#5b334b}
 .lampiran svg{width:15px;height:15px;color:var(--siswa-primary)}
 @media(max-width:760px){.statRow,.hasilTop{grid-template-columns:1fr}}
 /* tema-v2 */
 .stat{position:relative;overflow:hidden;padding-left:22px;transition:transform 180ms ease,box-shadow 180ms ease}
-.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#6d7958,#6d7958)}
-.stat:nth-child(2)::before{background:linear-gradient(180deg,#c1cbaa,#a9b69a)}
-.stat:nth-child(3)::before{background:linear-gradient(180deg,#899477,#899477)}
-.stat:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgb(102 114 83 / 12%)}
-.soalCard{border-left:4px solid #6d7958}
-.soalCard:hover{box-shadow:0 10px 24px rgb(102 114 83 / 10%)}
+.stat::before{content:"";position:absolute;left:0;top:0;bottom:0;width:5px;background:linear-gradient(180deg,#703146,#703146)}
+.stat:nth-child(2)::before{background:linear-gradient(180deg,#d8c6cf,#8b3e52)}
+.stat:nth-child(3)::before{background:linear-gradient(180deg,#5b334b,#5b334b)}
+.stat:hover{transform:translateY(-2px);box-shadow:0 12px 24px rgb(112 49 70 / 12%)}
+.soalCard{border-left:4px solid #703146}
+.soalCard:hover{box-shadow:0 10px 24px rgb(112 49 70 / 10%)}
 .opsiBenar{background:#ecfdf5}
 /* tanpa-garis-v1 */
-.stat::before{display:none}.stat{padding-left:16px}.stat:nth-child(2) strong{color:#899477}.stat:nth-child(3) strong{color:#16a34a}
+.stat::before{display:none}.stat{padding-left:16px}.stat:nth-child(2) strong{color:#5b334b}.stat:nth-child(3) strong{color:#16a34a}
 /* warna-kartu-v1 */
-.stat.stat:nth-child(4n+1){background:linear-gradient(160deg,#dce3ce,#fff 62%)}
-.stat.stat:nth-child(4n+2){background:linear-gradient(160deg,#f0f2e6,#fff 62%)}
-.stat.stat:nth-child(4n+3){background:linear-gradient(160deg,#f0f2e6,#fff 62%)}
-.stat.stat:nth-child(4n+4){background:linear-gradient(160deg,#f0f2e6,#fff 62%)}
+.stat.stat:nth-child(4n+1){background:linear-gradient(160deg,#f0e7eb,#fff 62%)}
+.stat.stat:nth-child(4n+2){background:linear-gradient(160deg,#f8f2f5,#fff 62%)}
+.stat.stat:nth-child(4n+3){background:linear-gradient(160deg,#f8f2f5,#fff 62%)}
+.stat.stat:nth-child(4n+4){background:linear-gradient(160deg,#f8f2f5,#fff 62%)}
 /* tepi-warna-v1 */
-.stat.stat:nth-child(6n+1){border-left:4px solid #899477;border-top:1px solid #c1cbaa;background:linear-gradient(135deg,color-mix(in srgb,#899477 11%,#fff),#fff 62%)}
-.stat.stat:nth-child(6n+2){border-left:4px solid #899477;border-top:1px solid #c1cbaa;background:linear-gradient(135deg,color-mix(in srgb,#899477 11%,#fff),#fff 62%)}
-.stat.stat:nth-child(6n+3){border-left:4px solid #899477;border-top:1px solid #c1cbaa;background:linear-gradient(135deg,color-mix(in srgb,#899477 11%,#fff),#fff 62%)}
-.stat.stat:nth-child(6n+4){border-left:4px solid #c1cbaa;border-top:1px solid #c1cbaa;background:linear-gradient(135deg,color-mix(in srgb,#c1cbaa 11%,#fff),#fff 62%)}
-.stat.stat:nth-child(6n+5){border-left:4px solid #a9b69a;border-top:1px solid #c1cbaa;background:linear-gradient(135deg,color-mix(in srgb,#a9b69a 11%,#fff),#fff 62%)}
-.stat.stat:nth-child(6n+6){border-left:4px solid #a9b69a;border-top:1px solid #c1cbaa;background:linear-gradient(135deg,color-mix(in srgb,#a9b69a 11%,#fff),#fff 62%)}
-.soalCard.soalCard:nth-child(6n+1){border-left:4px solid #899477;border-top:1px solid #c1cbaa;background:linear-gradient(135deg,color-mix(in srgb,#899477 11%,#fff),#fff 62%)}
-.soalCard.soalCard:nth-child(6n+2){border-left:4px solid #899477;border-top:1px solid #c1cbaa;background:linear-gradient(135deg,color-mix(in srgb,#899477 11%,#fff),#fff 62%)}
-.soalCard.soalCard:nth-child(6n+3){border-left:4px solid #899477;border-top:1px solid #c1cbaa;background:linear-gradient(135deg,color-mix(in srgb,#899477 11%,#fff),#fff 62%)}
-.soalCard.soalCard:nth-child(6n+4){border-left:4px solid #c1cbaa;border-top:1px solid #c1cbaa;background:linear-gradient(135deg,color-mix(in srgb,#c1cbaa 11%,#fff),#fff 62%)}
-.soalCard.soalCard:nth-child(6n+5){border-left:4px solid #a9b69a;border-top:1px solid #c1cbaa;background:linear-gradient(135deg,color-mix(in srgb,#a9b69a 11%,#fff),#fff 62%)}
-.soalCard.soalCard:nth-child(6n+6){border-left:4px solid #a9b69a;border-top:1px solid #c1cbaa;background:linear-gradient(135deg,color-mix(in srgb,#a9b69a 11%,#fff),#fff 62%)}
+.stat.stat:nth-child(6n+1){border-left:4px solid #5b334b;border-top:1px solid #d8c6cf;background:linear-gradient(135deg,color-mix(in srgb,#5b334b 11%,#fff),#fff 62%)}
+.stat.stat:nth-child(6n+2){border-left:4px solid #5b334b;border-top:1px solid #d8c6cf;background:linear-gradient(135deg,color-mix(in srgb,#5b334b 11%,#fff),#fff 62%)}
+.stat.stat:nth-child(6n+3){border-left:4px solid #5b334b;border-top:1px solid #d8c6cf;background:linear-gradient(135deg,color-mix(in srgb,#5b334b 11%,#fff),#fff 62%)}
+.stat.stat:nth-child(6n+4){border-left:4px solid #d8c6cf;border-top:1px solid #d8c6cf;background:linear-gradient(135deg,color-mix(in srgb,#d8c6cf 11%,#fff),#fff 62%)}
+.stat.stat:nth-child(6n+5){border-left:4px solid #8b3e52;border-top:1px solid #d8c6cf;background:linear-gradient(135deg,color-mix(in srgb,#8b3e52 11%,#fff),#fff 62%)}
+.stat.stat:nth-child(6n+6){border-left:4px solid #8b3e52;border-top:1px solid #d8c6cf;background:linear-gradient(135deg,color-mix(in srgb,#8b3e52 11%,#fff),#fff 62%)}
+.soalCard.soalCard:nth-child(6n+1){border-left:4px solid #5b334b;border-top:1px solid #d8c6cf;background:linear-gradient(135deg,color-mix(in srgb,#5b334b 11%,#fff),#fff 62%)}
+.soalCard.soalCard:nth-child(6n+2){border-left:4px solid #5b334b;border-top:1px solid #d8c6cf;background:linear-gradient(135deg,color-mix(in srgb,#5b334b 11%,#fff),#fff 62%)}
+.soalCard.soalCard:nth-child(6n+3){border-left:4px solid #5b334b;border-top:1px solid #d8c6cf;background:linear-gradient(135deg,color-mix(in srgb,#5b334b 11%,#fff),#fff 62%)}
+.soalCard.soalCard:nth-child(6n+4){border-left:4px solid #d8c6cf;border-top:1px solid #d8c6cf;background:linear-gradient(135deg,color-mix(in srgb,#d8c6cf 11%,#fff),#fff 62%)}
+.soalCard.soalCard:nth-child(6n+5){border-left:4px solid #8b3e52;border-top:1px solid #d8c6cf;background:linear-gradient(135deg,color-mix(in srgb,#8b3e52 11%,#fff),#fff 62%)}
+.soalCard.soalCard:nth-child(6n+6){border-left:4px solid #8b3e52;border-top:1px solid #d8c6cf;background:linear-gradient(135deg,color-mix(in srgb,#8b3e52 11%,#fff),#fff 62%)}
 .stat::before{display:none}
 .stat{padding-left:18px}
 /* tepi-warna-v2 */
-.stat.stat:nth-child(8n+1){border-left:4px solid #6d7958;background:linear-gradient(135deg,color-mix(in srgb,#6d7958 11%,#fff),#fff 62%)}
-.stat.stat:nth-child(8n+2){border-left:4px solid #a9b69a;background:linear-gradient(135deg,color-mix(in srgb,#a9b69a 11%,#fff),#fff 62%)}
-.stat.stat:nth-child(8n+3){border-left:4px solid #899477;background:linear-gradient(135deg,color-mix(in srgb,#899477 11%,#fff),#fff 62%)}
-.stat.stat:nth-child(8n+4){border-left:4px solid #a9b69a;background:linear-gradient(135deg,color-mix(in srgb,#a9b69a 11%,#fff),#fff 62%)}
-.stat.stat:nth-child(8n+5){border-left:4px solid #899477;background:linear-gradient(135deg,color-mix(in srgb,#899477 11%,#fff),#fff 62%)}
-.stat.stat:nth-child(8n+6){border-left:4px solid #899477;background:linear-gradient(135deg,color-mix(in srgb,#899477 11%,#fff),#fff 62%)}
-.stat.stat:nth-child(8n+7){border-left:4px solid #a9b69a;background:linear-gradient(135deg,color-mix(in srgb,#a9b69a 11%,#fff),#fff 62%)}
-.stat.stat:nth-child(8n+8){border-left:4px solid #a9b69a;background:linear-gradient(135deg,color-mix(in srgb,#a9b69a 11%,#fff),#fff 62%)}
-.soalCard.soalCard:nth-child(8n+1){border-left:4px solid #6d7958;background:linear-gradient(135deg,color-mix(in srgb,#6d7958 11%,#fff),#fff 62%)}
-.soalCard.soalCard:nth-child(8n+2){border-left:4px solid #a9b69a;background:linear-gradient(135deg,color-mix(in srgb,#a9b69a 11%,#fff),#fff 62%)}
-.soalCard.soalCard:nth-child(8n+3){border-left:4px solid #899477;background:linear-gradient(135deg,color-mix(in srgb,#899477 11%,#fff),#fff 62%)}
-.soalCard.soalCard:nth-child(8n+4){border-left:4px solid #a9b69a;background:linear-gradient(135deg,color-mix(in srgb,#a9b69a 11%,#fff),#fff 62%)}
-.soalCard.soalCard:nth-child(8n+5){border-left:4px solid #899477;background:linear-gradient(135deg,color-mix(in srgb,#899477 11%,#fff),#fff 62%)}
-.soalCard.soalCard:nth-child(8n+6){border-left:4px solid #899477;background:linear-gradient(135deg,color-mix(in srgb,#899477 11%,#fff),#fff 62%)}
-.soalCard.soalCard:nth-child(8n+7){border-left:4px solid #a9b69a;background:linear-gradient(135deg,color-mix(in srgb,#a9b69a 11%,#fff),#fff 62%)}
-.soalCard.soalCard:nth-child(8n+8){border-left:4px solid #a9b69a;background:linear-gradient(135deg,color-mix(in srgb,#a9b69a 11%,#fff),#fff 62%)}
+.stat.stat:nth-child(8n+1){border-left:4px solid #703146;background:linear-gradient(135deg,color-mix(in srgb,#703146 11%,#fff),#fff 62%)}
+.stat.stat:nth-child(8n+2){border-left:4px solid #8b3e52;background:linear-gradient(135deg,color-mix(in srgb,#8b3e52 11%,#fff),#fff 62%)}
+.stat.stat:nth-child(8n+3){border-left:4px solid #5b334b;background:linear-gradient(135deg,color-mix(in srgb,#5b334b 11%,#fff),#fff 62%)}
+.stat.stat:nth-child(8n+4){border-left:4px solid #8b3e52;background:linear-gradient(135deg,color-mix(in srgb,#8b3e52 11%,#fff),#fff 62%)}
+.stat.stat:nth-child(8n+5){border-left:4px solid #5b334b;background:linear-gradient(135deg,color-mix(in srgb,#5b334b 11%,#fff),#fff 62%)}
+.stat.stat:nth-child(8n+6){border-left:4px solid #5b334b;background:linear-gradient(135deg,color-mix(in srgb,#5b334b 11%,#fff),#fff 62%)}
+.stat.stat:nth-child(8n+7){border-left:4px solid #8b3e52;background:linear-gradient(135deg,color-mix(in srgb,#8b3e52 11%,#fff),#fff 62%)}
+.stat.stat:nth-child(8n+8){border-left:4px solid #8b3e52;background:linear-gradient(135deg,color-mix(in srgb,#8b3e52 11%,#fff),#fff 62%)}
+.soalCard.soalCard:nth-child(8n+1){border-left:4px solid #703146;background:linear-gradient(135deg,color-mix(in srgb,#703146 11%,#fff),#fff 62%)}
+.soalCard.soalCard:nth-child(8n+2){border-left:4px solid #8b3e52;background:linear-gradient(135deg,color-mix(in srgb,#8b3e52 11%,#fff),#fff 62%)}
+.soalCard.soalCard:nth-child(8n+3){border-left:4px solid #5b334b;background:linear-gradient(135deg,color-mix(in srgb,#5b334b 11%,#fff),#fff 62%)}
+.soalCard.soalCard:nth-child(8n+4){border-left:4px solid #8b3e52;background:linear-gradient(135deg,color-mix(in srgb,#8b3e52 11%,#fff),#fff 62%)}
+.soalCard.soalCard:nth-child(8n+5){border-left:4px solid #5b334b;background:linear-gradient(135deg,color-mix(in srgb,#5b334b 11%,#fff),#fff 62%)}
+.soalCard.soalCard:nth-child(8n+6){border-left:4px solid #5b334b;background:linear-gradient(135deg,color-mix(in srgb,#5b334b 11%,#fff),#fff 62%)}
+.soalCard.soalCard:nth-child(8n+7){border-left:4px solid #8b3e52;background:linear-gradient(135deg,color-mix(in srgb,#8b3e52 11%,#fff),#fff 62%)}
+.soalCard.soalCard:nth-child(8n+8){border-left:4px solid #8b3e52;background:linear-gradient(135deg,color-mix(in srgb,#8b3e52 11%,#fff),#fff 62%)}
 /* tepi-warna-v3 */
-.stat.stat.stat:nth-child(8n+1){border-left:4px solid #899477;background:linear-gradient(135deg,color-mix(in srgb,#899477 7%,#fff),#fff 62%)}
-.stat.stat.stat:nth-child(8n+2){border-left:4px solid #899477;background:linear-gradient(135deg,color-mix(in srgb,#899477 7%,#fff),#fff 62%)}
-.stat.stat.stat:nth-child(8n+3){border-left:4px solid #a9b69a;background:linear-gradient(135deg,color-mix(in srgb,#a9b69a 7%,#fff),#fff 62%)}
-.stat.stat.stat:nth-child(8n+4){border-left:4px solid #a9b69a;background:linear-gradient(135deg,color-mix(in srgb,#a9b69a 7%,#fff),#fff 62%)}
-.stat.stat.stat:nth-child(8n+5){border-left:4px solid #6d7958;background:linear-gradient(135deg,color-mix(in srgb,#6d7958 7%,#fff),#fff 62%)}
-.stat.stat.stat:nth-child(8n+6){border-left:4px solid #a9b69a;background:linear-gradient(135deg,color-mix(in srgb,#a9b69a 7%,#fff),#fff 62%)}
-.stat.stat.stat:nth-child(8n+7){border-left:4px solid #899477;background:linear-gradient(135deg,color-mix(in srgb,#899477 7%,#fff),#fff 62%)}
-.stat.stat.stat:nth-child(8n+8){border-left:4px solid #c1cbaa;background:linear-gradient(135deg,color-mix(in srgb,#c1cbaa 7%,#fff),#fff 62%)}
-.soalCard.soalCard.soalCard:nth-child(8n+1){border-left:4px solid #899477;background:linear-gradient(135deg,color-mix(in srgb,#899477 7%,#fff),#fff 62%)}
-.soalCard.soalCard.soalCard:nth-child(8n+2){border-left:4px solid #899477;background:linear-gradient(135deg,color-mix(in srgb,#899477 7%,#fff),#fff 62%)}
-.soalCard.soalCard.soalCard:nth-child(8n+3){border-left:4px solid #a9b69a;background:linear-gradient(135deg,color-mix(in srgb,#a9b69a 7%,#fff),#fff 62%)}
-.soalCard.soalCard.soalCard:nth-child(8n+4){border-left:4px solid #a9b69a;background:linear-gradient(135deg,color-mix(in srgb,#a9b69a 7%,#fff),#fff 62%)}
-.soalCard.soalCard.soalCard:nth-child(8n+5){border-left:4px solid #6d7958;background:linear-gradient(135deg,color-mix(in srgb,#6d7958 7%,#fff),#fff 62%)}
-.soalCard.soalCard.soalCard:nth-child(8n+6){border-left:4px solid #a9b69a;background:linear-gradient(135deg,color-mix(in srgb,#a9b69a 7%,#fff),#fff 62%)}
-.soalCard.soalCard.soalCard:nth-child(8n+7){border-left:4px solid #899477;background:linear-gradient(135deg,color-mix(in srgb,#899477 7%,#fff),#fff 62%)}
-.soalCard.soalCard.soalCard:nth-child(8n+8){border-left:4px solid #c1cbaa;background:linear-gradient(135deg,color-mix(in srgb,#c1cbaa 7%,#fff),#fff 62%)}
+.stat.stat.stat:nth-child(8n+1){border-left:4px solid #5b334b;background:linear-gradient(135deg,color-mix(in srgb,#5b334b 7%,#fff),#fff 62%)}
+.stat.stat.stat:nth-child(8n+2){border-left:4px solid #5b334b;background:linear-gradient(135deg,color-mix(in srgb,#5b334b 7%,#fff),#fff 62%)}
+.stat.stat.stat:nth-child(8n+3){border-left:4px solid #8b3e52;background:linear-gradient(135deg,color-mix(in srgb,#8b3e52 7%,#fff),#fff 62%)}
+.stat.stat.stat:nth-child(8n+4){border-left:4px solid #8b3e52;background:linear-gradient(135deg,color-mix(in srgb,#8b3e52 7%,#fff),#fff 62%)}
+.stat.stat.stat:nth-child(8n+5){border-left:4px solid #703146;background:linear-gradient(135deg,color-mix(in srgb,#703146 7%,#fff),#fff 62%)}
+.stat.stat.stat:nth-child(8n+6){border-left:4px solid #8b3e52;background:linear-gradient(135deg,color-mix(in srgb,#8b3e52 7%,#fff),#fff 62%)}
+.stat.stat.stat:nth-child(8n+7){border-left:4px solid #5b334b;background:linear-gradient(135deg,color-mix(in srgb,#5b334b 7%,#fff),#fff 62%)}
+.stat.stat.stat:nth-child(8n+8){border-left:4px solid #d8c6cf;background:linear-gradient(135deg,color-mix(in srgb,#d8c6cf 7%,#fff),#fff 62%)}
+.soalCard.soalCard.soalCard:nth-child(8n+1){border-left:4px solid #5b334b;background:linear-gradient(135deg,color-mix(in srgb,#5b334b 7%,#fff),#fff 62%)}
+.soalCard.soalCard.soalCard:nth-child(8n+2){border-left:4px solid #5b334b;background:linear-gradient(135deg,color-mix(in srgb,#5b334b 7%,#fff),#fff 62%)}
+.soalCard.soalCard.soalCard:nth-child(8n+3){border-left:4px solid #8b3e52;background:linear-gradient(135deg,color-mix(in srgb,#8b3e52 7%,#fff),#fff 62%)}
+.soalCard.soalCard.soalCard:nth-child(8n+4){border-left:4px solid #8b3e52;background:linear-gradient(135deg,color-mix(in srgb,#8b3e52 7%,#fff),#fff 62%)}
+.soalCard.soalCard.soalCard:nth-child(8n+5){border-left:4px solid #703146;background:linear-gradient(135deg,color-mix(in srgb,#703146 7%,#fff),#fff 62%)}
+.soalCard.soalCard.soalCard:nth-child(8n+6){border-left:4px solid #8b3e52;background:linear-gradient(135deg,color-mix(in srgb,#8b3e52 7%,#fff),#fff 62%)}
+.soalCard.soalCard.soalCard:nth-child(8n+7){border-left:4px solid #5b334b;background:linear-gradient(135deg,color-mix(in srgb,#5b334b 7%,#fff),#fff 62%)}
+.soalCard.soalCard.soalCard:nth-child(8n+8){border-left:4px solid #d8c6cf;background:linear-gradient(135deg,color-mix(in srgb,#d8c6cf 7%,#fff),#fff 62%)}
 .stat.stat.stat::before{display:none}

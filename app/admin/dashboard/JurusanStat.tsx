@@ -4,7 +4,7 @@ import type { PemantauStatistik } from "@/lib/pemantau";
 import { SectionTitle } from "./StatCard";
 import styles from "./page.module.css";
 
-const WARNA = ["#6d7958", "#568b85", "#b98242", "#718ba0", "#a56f60", "#a9b69a"];
+const WARNA = ["#3c2338", "#3b2635", "#5b334b", "#703146", "#8b3e52"];
 
 type DataJur = { key: string; nama: string; siswa: number; kelas: number | null; color: string };
 

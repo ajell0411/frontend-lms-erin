@@ -1,11 +1,11 @@
 .wrapper {
-  --primary: #6d7958;
-  --primary-2: #6d7958;
-  --primary-soft: #dce3ce;
-  --text: #414838;
-  --muted: #68715b;
-  --border: #c1cbaa;
-  --bg: #f0f2e6;
+  --primary: #703146;
+  --primary-2: #3c2338;
+  --primary-soft: #f0e7eb;
+  --text: #3b2635;
+  --muted: #5b334b;
+  --border: #d8c6cf;
+  --bg: #f8f2f5;
   display: flex;
   flex-direction: column;
   min-height: 100vh;
@@ -81,8 +81,8 @@
 .accountMenu{position:absolute;z-index:30;top:calc(100% + 11px);right:0;width:232px;padding:7px;border:1px solid #e4e6ed;border-radius:11px;background:#fff;box-shadow:0 12px 30px rgb(20 28 52 / 18%);opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px) scale(.98);transform-origin:top right;transition:opacity 160ms ease,transform 160ms ease,visibility 0s linear 160ms}
 .accountMenu[data-open="true"]{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0) scale(1);transition-delay:0s}
 .accountMenuArrow{position:absolute;top:-6px;right:17px;width:11px;height:11px;transform:rotate(45deg);border-top:1px solid #e4e6ed;border-left:1px solid #e4e6ed;background:#fff}
-.accountMenu a,.accountMenu button{position:relative;display:flex;width:100%;min-height:42px;align-items:center;gap:11px;padding:0 11px;border:0;border-radius:7px;background:transparent;color:#4c5740;font:inherit;font-size:12px;text-align:left;text-decoration:none;cursor:pointer;transition:background 140ms ease,color 140ms ease}
-.accountMenu a:hover,.accountMenu button:hover{background:#dce3ce;color:#6d7958}
+.accountMenu a,.accountMenu button{position:relative;display:flex;width:100%;min-height:42px;align-items:center;gap:11px;padding:0 11px;border:0;border-radius:7px;background:transparent;color:#3b2635;font:inherit;font-size:12px;text-align:left;text-decoration:none;cursor:pointer;transition:background 140ms ease,color 140ms ease}
+.accountMenu a:hover,.accountMenu button:hover{background:#f0e7eb;color:#703146}
 .accountMenu svg{flex:0 0 17px;width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 @media(prefers-reduced-motion:reduce){.accountMenu{transition:none}}
 .topProfileText {
@@ -95,7 +95,7 @@
 .topProfileText strong {
   max-width: 180px;
   overflow: hidden;
-  color: #414838;
+  color: #3b2635;
   font-size: 13px;
   font-weight: 700;
   text-overflow: ellipsis;
@@ -200,23 +200,26 @@
   text-decoration: none;
   color: var(--text);
   cursor: pointer;
-  transition: background 0.15s ease, color 0.15s ease;
+  transition: background 0.18s ease, color 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
 }
 .navItem:hover {
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: linear-gradient(100deg, #f8f2f5, #f0e7eb);
+  color: #5b334b;
+  transform: translateX(2px);
 }
 .navActive,
 .navActive:hover {
-  background: #6d7958;
+  background: linear-gradient(115deg, #3c2338, #5b334b 55%, #703146);
   color: #ffffff;
   font-weight: 600;
+  box-shadow: 0 6px 15px rgb(60 35 56 / 18%);
 }
 .navParentActive,
 .navParentActive:hover {
-  background: #6d7958;
+  background: linear-gradient(115deg, #3c2338, #5b334b 55%, #703146);
   color: #ffffff;
   font-weight: 600;
+  box-shadow: 0 6px 15px rgb(60 35 56 / 18%);
 }
 .navIcon {
   display: inline-flex;
@@ -251,21 +254,21 @@
   transition: background 0.15s ease, color 0.15s ease;
 }
 .subItem:hover {
-  background: var(--primary-soft);
-  color: var(--primary);
+  background: linear-gradient(100deg, #f8f2f5, #f0e7eb);
+  color: #5b334b;
 }
 .subActive,
 .subActive:hover {
-  background: #dce3ce;
-  color: #6d7958;
+  background: #f0e7eb;
+  color: #703146;
   font-weight: 600;
 }
 .navItem:focus-visible,
 .subItem:focus-visible,
 .bellBtn:focus-visible,
 .logout:focus-visible {
-  outline: 1px solid #6d7958;
-  outline-offset: 1px;
+  outline: 2px solid #8b3e52;
+  outline-offset: 2px;
 }
 .logout {
   display: flex;
@@ -318,7 +321,7 @@
 }
 
 .topProfile{padding:5px 8px;border:1px solid #e1e6f3;border-radius:12px;background:#fff;box-shadow:0 2px 8px rgb(33 43 77 / 6%);cursor:pointer;transition:background 150ms ease,border-color 150ms ease,box-shadow 150ms ease}
-.topProfile:hover{border-color:#c1cbaa;background:#f0f2e6;box-shadow:0 4px 12px rgb(33 43 77 / 10%)}
+.topProfile:hover{border-color:#d8c6cf;background:#f8f2f5;box-shadow:0 4px 12px rgb(33 43 77 / 10%)}
 .topProfile:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
 .bellWrap {
   position: relative;
@@ -336,7 +339,7 @@
   width: 9px;
   height: 9px;
   border-radius: 50%;
-  background: #899477;
+  background: #5b334b;
   border: 2px solid #ffffff;
 }
 .topProfile {
@@ -492,7 +495,7 @@
 .navItem:active,
 .navActive,
 .navActive:hover {
-  background: linear-gradient(90deg, var(--primary), var(--primary-2)) !important;
+  background: linear-gradient(115deg, #3c2338, #5b334b 55%, #703146) !important;
   color: #ffffff !important;
 }
 .subItem:active,
@@ -735,9 +738,9 @@
   cursor: pointer;
 }
 .btnBatal {
-  border: 1px solid #555d49;
+  border: 1px solid #5b334b;
   background: #ffffff;
-  color: #414838;
+  color: #3b2635;
 }
 .btnBatal:hover {
   background: #f1f5f9;
@@ -835,16 +838,16 @@
   border: 1px solid var(--border); border-radius: 12px; background: #fff;
   box-shadow: 0 14px 36px rgb(15 23 42 / 16%); animation: notificationIn 160ms ease-out;
 }
-.notificationPopover h2 { margin: 0 0 10px; color: #414838; font-size: 13px; }
+.notificationPopover h2 { margin: 0 0 10px; color: #3b2635; font-size: 13px; }
 .notificationArrow { position: absolute; top: -6px; right: 24px; width: 11px; height: 11px; border-top: 1px solid var(--border); border-left: 1px solid var(--border); background: #fff; transform: rotate(45deg); }
 .notificationList { max-height: min(55vh, 390px); overflow-y: auto; }
 .notificationItem { display: flex; flex-direction: column; gap: 4px; padding: 10px 2px; border-top: 1px solid #edf0f6; color: #596176; text-decoration: none; }
-.notificationItem strong { overflow: hidden; color: #414838; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
-.notificationItem span { display: -webkit-box; overflow: hidden; color: #68715b; font-size: 10px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.notificationItem strong { overflow: hidden; color: #3b2635; font-size: 11px; text-overflow: ellipsis; white-space: nowrap; }
+.notificationItem span { display: -webkit-box; overflow: hidden; color: #5b334b; font-size: 10px; line-height: 1.45; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
 .notificationItem small { color: #8a91a1; font-size: 9px; }
-.notificationItem:hover { background: #f0f2e6; }
+.notificationItem:hover { background: #f8f2f5; }
 .notificationEmpty { margin: 18px 0; color: #768095; font-size: 11px; text-align: center; }
-.notificationAll { display: block; padding-top: 11px; border-top: 1px solid #edf0f6; color: #6d7958; font-size: 10px; font-weight: 650; text-align: center; text-decoration: none; }
+.notificationAll { display: block; padding-top: 11px; border-top: 1px solid #edf0f6; color: #703146; font-size: 10px; font-weight: 650; text-align: center; text-decoration: none; }
 @keyframes notificationIn { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
 @media (max-width: 520px) {
   .headerRight { gap: 6px; padding: 0 10px; }
@@ -855,23 +858,23 @@
 /* profil-sync-v1 */
 .sideToggle{margin:12px 0 -54px 0}
 .sidebar>.profileCard{transition:border-color 150ms ease,box-shadow 150ms ease}
-.sidebar>.profileCard:hover{border-color:#c1cbaa;box-shadow:0 6px 16px rgb(102 114 83 / 12%)}
+.sidebar>.profileCard:hover{border-color:#d8c6cf;box-shadow:0 6px 16px rgb(112 49 70 / 12%)}
 
 /* eclass-navy-v1: header + latar saja (sidebar tetap putih) */
 .wrapper {
-  --primary: #6d7958;
-  --primary-2: #6d7958;
-  --primary-soft: #dce3ce;
-  --bg: #f0f2e6;
-  --border: #c1cbaa;
+  --primary: #703146;
+  --primary-2: #3c2338;
+  --primary-soft: #f0e7eb;
+  --bg: #f8f2f5;
+  --border: #d8c6cf;
   background:
-    radial-gradient(circle at 92% 0%, rgba(102, 114, 83, 0.08), transparent 40%),
-    radial-gradient(circle at 4% 100%, rgba(102, 114, 83, 0.07), transparent 40%),
-    #f0f2e6;
+    radial-gradient(circle at 92% 0%, rgba(112, 49, 70, 0.08), transparent 40%),
+    radial-gradient(circle at 4% 100%, rgba(112, 49, 70, 0.07), transparent 40%),
+    #f8f2f5;
 }
 .header {
   background: #ffffff;
-  border-bottom: 1px solid #c1cbaa;
+  border-bottom: 1px solid #d8c6cf;
   box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
 }
 
@@ -943,12 +946,24 @@
   border-radius: 10px;
   background: transparent;
   box-shadow: none;
+  transition: background 160ms ease, color 160ms ease, border-color 160ms ease, transform 160ms ease, box-shadow 160ms ease;
 }
 
 .sideToggle:hover {
-  background: var(--primary-soft);
-  border-color: var(--border);
-  color: var(--primary);
+  background: linear-gradient(135deg, #f8f2f5, #f0e7eb);
+  border-color: #d8c6cf;
+  color: #5b334b;
+  box-shadow: 0 4px 12px rgb(60 35 56 / 12%);
+  transform: translateY(-1px);
+}
+
+.sideToggle:active {
+  transform: scale(.96);
+}
+
+.sideToggle:focus-visible {
+  outline: 2px solid #8b3e52;
+  outline-offset: 2px;
 }
 
 .logout {
@@ -1007,30 +1022,30 @@
 }
 
 :global(html[data-theme="dark"]) .wrapper {
-  --primary: #d3e0c3;
-  --primary-2: #b8c8a9;
-  --primary-soft: #4b5c45;
+  --primary: #e8d1dc;
+  --primary-2: #e5cbd6;
+  --primary-soft: #462f3f;
   --text: #f4f6ef;
-  --muted: #cbd6c2;
-  --border: #74816a;
-  --bg: #252e27;
+  --muted: #d8c6cf;
+  --border: #674d60;
+  --bg: #241b22;
   background:
-    radial-gradient(circle at 92% 0%, rgb(193 208 173 / 13%), transparent 40%),
-    radial-gradient(circle at 4% 100%, rgb(129 145 109 / 12%), transparent 40%),
-    #252e27;
+    radial-gradient(circle at 92% 0%, rgb(232 209 220 / 13%), transparent 40%),
+    radial-gradient(circle at 4% 100%, rgb(112 49 70 / 12%), transparent 40%),
+    #241b22;
   color: var(--text);
 }
 
 :global(html[data-theme="dark"]) .header {
-  background: linear-gradient(110deg, #3b4a3d, #344334);
+  background: linear-gradient(110deg, #382833, #30212d);
   box-shadow: 0 4px 18px rgb(0 0 0 / 16%);
   border-color: var(--border);
 }
 
 :global(html[data-theme="dark"]) .sidebar {
   background:
-    radial-gradient(circle at 100% 0%, rgb(193 208 173 / 10%), transparent 38%),
-    linear-gradient(165deg, #2c392e, #273229);
+    radial-gradient(circle at 100% 0%, rgb(232 209 220 / 10%), transparent 38%),
+    linear-gradient(165deg, #30212d, #241b22);
   border-color: var(--border);
 }
 
@@ -1039,14 +1054,14 @@
 :global(html[data-theme="dark"]) .notificationPopover,
 :global(html[data-theme="dark"]) .accountMenu,
 :global(html[data-theme="dark"]) .logoutModal {
-  background: #3a493b;
+  background: #382833;
   border-color: var(--border);
   color: var(--text);
 }
 
 :global(html[data-theme="dark"]) .accountMenuArrow,
 :global(html[data-theme="dark"]) .notificationArrow {
-  background: #3a493b;
+  background: #382833;
   border-color: var(--border);
 }
 
@@ -1060,8 +1075,9 @@
 
 :global(html[data-theme="dark"]) .navActive,
 :global(html[data-theme="dark"]) .navParentActive {
-  background: linear-gradient(120deg, #81916d, #627652);
+  background: linear-gradient(115deg, #5b334b, #703146 55%, #8b3e52);
   color: #ffffff;
+  box-shadow: 0 6px 18px rgb(139 62 82 / 22%);
 }
 
 :global(html[data-theme="dark"]) .navItem,
@@ -1080,17 +1096,17 @@
 :global(html[data-theme="dark"]) .notificationItem:hover,
 :global(html[data-theme="dark"]) .accountMenu a:hover,
 :global(html[data-theme="dark"]) .accountMenu button:hover {
-  background: #465440;
+  background: #523545;
 }
 
 :global(html[data-theme="dark"]) .btnBatal {
-  background: #3b4937;
+  background: #382833;
   color: var(--text);
 }
 
 :global(html[data-theme="dark"]) .sideToggle {
   border-color: var(--border);
-  background: #3a493b;
+  background: #382833;
   color: var(--text);
 }
 
@@ -1114,19 +1130,19 @@
 
 :global(html[data-theme="dark"]) .content :is(input, select, textarea) {
   border-color: var(--border);
-  background-color: #354232;
+  background-color: #30212d;
   color: var(--text);
 }
 
 :global(html[data-theme="dark"]) .content :is(table, thead, tbody, tr, th, td) {
   border-color: var(--border);
   color: var(--text);
-  background-color: #303b31;
+  background-color: #30212d;
 }
 
 :global(html[data-theme="dark"]) .content :is(div[class*="card"], section[class*="card"], article[class*="card"], div[class*="Card"], section[class*="Card"], article[class*="Card"], div[class*="panel"], section[class*="panel"], article[class*="panel"], div[class*="Panel"], section[class*="Panel"], article[class*="Panel"], div[class*="modal"], div[class*="Modal"]) {
   border-color: var(--border);
-  background: #354232;
+  background: #30212d;
   color: var(--text);
 }
 
@@ -1147,16 +1163,16 @@
   div[class*="Empty"], section[class*="Empty"], article[class*="Empty"]
 ) {
   border-color: var(--border);
-  background: linear-gradient(145deg, #3b493b, #303b31) !important;
+  background: linear-gradient(145deg, #382833, #30212d) !important;
   color: var(--text);
 }
 
 :global(html[data-theme="dark"]) .content :is(th, thead) {
-  background-color: #3b493b;
+  background-color: #382833;
 }
 
 :global(html[data-theme="dark"]) .content tr:hover td {
-  background-color: #465744;
+  background-color: #523545;
 }
 
 :global(html[data-theme="dark"]) .content :is(h1, h2, h3, h4, p, label, th, td) {
@@ -1279,4 +1295,4 @@
 
 /* garis-biru-semua: judul halaman + subjudul di /admin dan /pemantau */
 .content :is(header, div):has(> h1 + p){position:relative;padding-left:14px}
-.content :is(header, div):has(> h1 + p)::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:4px;border-radius:4px;background:linear-gradient(180deg,#6d7958,#6d7958)}
+.content :is(header, div):has(> h1 + p)::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:4px;border-radius:4px;background:linear-gradient(180deg,#703146,#703146)}

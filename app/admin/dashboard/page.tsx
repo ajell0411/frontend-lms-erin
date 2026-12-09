@@ -12,7 +12,7 @@ import type { StatIcon } from "./StatCard";
 import { ROUTES } from "./aksi";
 import styles from "./page.module.css";
 
-const WARNA = ["#6d7958", "#568b85", "#b98242", "#718ba0", "#a56f60", "#a9b69a"];
+const WARNA = ["#3c2338", "#3b2635", "#5b334b", "#703146", "#8b3e52"];
 
 const AKSI: { label: string; desc: string; href: string; icon: StatIcon }[] = [
   { label: "Tambah Admin", desc: "Buat akun admin baru", href: ROUTES.admin, icon: "admin" },
