@@ -189,7 +189,7 @@ export default function LoginPage() {
                 />
                 Ingat saya
               </label>
-              <a href="#" className={styles.forgotLink}>Lupa password?</a>
+              <span className={styles.forgotHelp}>Lupa password? Hubungi admin sekolah.</span>
             </div>
 
             <button type="submit" className={styles.submitBtn} disabled={loading}>
