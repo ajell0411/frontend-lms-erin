@@ -142,9 +142,9 @@
 .welcome::after {
   position: absolute;
   z-index: 0;
-  top: -68px;
-  right: 13%;
-  width: 200px;
+  top: -72px;
+  right: 12%;
+  width: 220px;
   aspect-ratio: 1;
   border: 1px solid rgb(255 255 255 / 22%);
   border-radius: 50%;
@@ -186,7 +186,7 @@
 
 @keyframes studentBannerRing {
   from { transform: translateY(0) scale(.96); }
-  to { transform: translateY(14px) scale(1.05); }
+  to { transform: translateY(16px) scale(1.05); }
 }
 
 :global(html[data-theme="dark"]) .welcome.welcome {
