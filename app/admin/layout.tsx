@@ -5,7 +5,7 @@ import type { ReactNode } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
-import { clearSession, dashboardPath, getProfile, getToken, getUser, listAktivitas, type AktivitasRecord, type UserRole } from "@/lib/api";
+import { clearSession, dashboardPath, getProfile, getToken, getUser, type UserRole } from "@/lib/api";
 import { roleLabel, useRole } from "@/lib/role";
 import styles from "./layout.module.css";
 import BackButton from "./BackButton";
@@ -145,16 +145,12 @@ function Icon({ name }: { name: IconName }) {
 export default function AdminLayout({ children }: { children: ReactNode }) {
   const pathname = usePathname();
   const router = useRouter();
-  const [aktivitas, setAktivitas] = useState<AktivitasRecord[]>([]);
   const { user, role } = useRole();
   const [ready, setReady] = useState(false);
   const [openGroups, setOpenGroups] = useState<Record<string, boolean>>({});
-  const [aktivitasSeenAt, setAktivitasSeenAt] = useState(0);
   const [sideOpen, setSideOpen] = useState(true);
   const [menuSearch, setMenuSearch] = useState("");
   const [confirmOut, setConfirmOut] = useState(false);
-  const [bellOpen, setBellOpen] = useState(false);
-  const bellRef = useRef<HTMLDivElement>(null);
   const [accountMenuOpen, setAccountMenuOpen] = useState(false);
   const accountMenuRef = useRef<HTMLDivElement>(null);
   const [profilePhoto, setProfilePhoto] = useState("");
@@ -191,44 +187,6 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
   }, [router]);
 
   useEffect(() => {
-    void Promise.resolve().then(() => {
-      try {
-        setAktivitasSeenAt(Number(localStorage.getItem("eclass_aktivitas_seen_at")) || 0);
-      } catch {
-        setAktivitasSeenAt(0);
-      }
-    });
-    let mounted = true;
-    const loadActivities = () => {
-      void listAktivitas(100).then((rows) => {
-        if (mounted) setAktivitas(rows);
-      }).catch(() => undefined);
-    };
-    loadActivities();
-    const timer = window.setInterval(loadActivities, 30000);
-    return () => {
-      mounted = false;
-      window.clearInterval(timer);
-    };
-  }, []);
-
-  useEffect(() => {
-    if (!bellOpen) return;
-    function onPointerDown(event: PointerEvent) {
-      if (event.target instanceof Node && !bellRef.current?.contains(event.target)) setBellOpen(false);
-    }
-    function onKeyDown(event: KeyboardEvent) {
-      if (event.key === "Escape") setBellOpen(false);
-    }
-    document.addEventListener("pointerdown", onPointerDown);
-    document.addEventListener("keydown", onKeyDown);
-    return () => {
-      document.removeEventListener("pointerdown", onPointerDown);
-      document.removeEventListener("keydown", onKeyDown);
-    };
-  }, [bellOpen]);
-
-  useEffect(() => {
     if (!accountMenuOpen) return;
     function onPointerDown(event: PointerEvent) {
       if (event.target instanceof Node && !accountMenuRef.current?.contains(event.target)) setAccountMenuOpen(false);
@@ -244,29 +202,9 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     };
   }, [accountMenuOpen]);
 
-  useEffect(() => {
-    function onActivitiesRead(event: Event) {
-      if (event instanceof CustomEvent && typeof event.detail === "number") {
-        setAktivitasSeenAt(event.detail);
-      }
-    }
-    window.addEventListener("eclass-aktivitas-seen", onActivitiesRead);
-    return () => window.removeEventListener("eclass-aktivitas-seen", onActivitiesRead);
-  }, []);
-
   function handleLogout() {
     clearSession();
     router.replace("/");
-  }
-
-  function markActivitiesRead() {
-    const now = Date.now();
-    setAktivitasSeenAt(now);
-    try {
-      localStorage.setItem("eclass_aktivitas_seen_at", String(now));
-    } catch {
-      // Penyimpanan browser bisa tidak tersedia.
-    }
   }
 
   const isActive = (href: string) =>
@@ -283,11 +221,6 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     .map((s) => s[0])
     .join("")
     .toUpperCase();
-  const latestActivityAt = aktivitas.reduce((latest, item) => {
-    const timestamp = new Date(item.created_at).getTime();
-    return Number.isFinite(timestamp) ? Math.max(latest, timestamp) : latest;
-  }, 0);
-  const hasUnreadActivity = latestActivityAt > aktivitasSeenAt;
   const showBackButton = /^\/admin\/data\/jurusan\/[^/]+$/.test(pathname);
   const searchTerm = menuSearch.trim().toLowerCase();
   const filteredMenu = MENU.flatMap((item) => {
@@ -494,12 +427,4 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
         )}</div>
     </div>
   );
-}
-
-function relativeTime(value: string): string {
-  const timestamp = new Date(value).getTime();
-  if (!Number.isFinite(timestamp)) return "";
-  const seconds = Math.round((timestamp - Date.now()) / 1000);
-  const [amount, unit]: [number, Intl.RelativeTimeFormatUnit] = Math.abs(seconds) < 60 ? [seconds, "second"] : Math.abs(seconds) < 3600 ? [Math.round(seconds / 60), "minute"] : Math.abs(seconds) < 86400 ? [Math.round(seconds / 3600), "hour"] : [Math.round(seconds / 86400), "day"];
-  return new Intl.RelativeTimeFormat("id-ID", { numeric: "auto" }).format(amount, unit);
 }
