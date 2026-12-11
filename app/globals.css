@@ -528,3 +528,73 @@ header.form-modal-header-inset {
   padding-left: 18px;
   border-radius: 7px 7px 0 0;
 }
+
+/* dark-global-v1 */
+html[data-theme="dark"] :where(main,[class*="content" i]) :where(td,th,label,legend,dt,dd,li,p,strong,b,span,div):where(:not([class*="badge" i]):not([class*="role" i]):not([class*="pill" i]):not([class*="chip" i]):not([class*="tag" i]):not([class*="code" i]):not([class*="level" i]):not([class*="avatar" i]):not([class*="initial" i]):not([class*="btn" i]):not([class*="button" i]):not([class*="primary" i]):not([class*="danger" i]):not([class*="delete" i]):not([class*="error" i]):not([class*="success" i]):not([class*="warning" i]):not([class*="icon" i]):not([class*="status" i]):not([class*="active" i]):not([class*="aktif" i])){color:#f1f5ea !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) :where(h1,h2,h3,h4){color:#f8eef3 !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) :where(small,[class*="sub" i],[class*="meta" i],[class*="hint" i]):where(:not([class*="badge" i]):not([class*="role" i]):not([class*="pill" i]):not([class*="chip" i]):not([class*="tag" i]):not([class*="code" i]):not([class*="level" i]):not([class*="avatar" i]):not([class*="initial" i]):not([class*="btn" i]):not([class*="button" i]):not([class*="primary" i]):not([class*="danger" i]):not([class*="delete" i]):not([class*="error" i]):not([class*="success" i]):not([class*="warning" i]):not([class*="icon" i]):not([class*="status" i]):not([class*="active" i]):not([class*="aktif" i])){color:#d8c6cf !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) :where([class*="desc" i],[class*="count" i],[class*="muted" i],[class*="info" i],[class*="empty" i]):where(:not([class*="badge" i]):not([class*="role" i]):not([class*="pill" i]):not([class*="chip" i]):not([class*="tag" i]):not([class*="code" i]):not([class*="level" i]):not([class*="avatar" i]):not([class*="initial" i]):not([class*="btn" i]):not([class*="button" i]):not([class*="primary" i]):not([class*="danger" i]):not([class*="delete" i]):not([class*="error" i]):not([class*="success" i]):not([class*="warning" i]):not([class*="icon" i]):not([class*="status" i]):not([class*="active" i]):not([class*="aktif" i])){color:#d8c6cf !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) :where(a):where(:not([class*="btn" i]):not([class*="button" i]):not([class*="primary" i])){color:#e8d1dc !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) :where(table,tbody,tfoot,tr,td,th,hr){border-color:#674d60 !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) :where([class*="row" i],[class*="footer" i],[class*="pager" i],[class*="pagination" i]){border-bottom-color:#674d60 !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) :where([class*="footer" i],[class*="pager" i],[class*="pagination" i]){border-top-color:#674d60 !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) :where(table){background:#30212d !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) :where(thead,thead tr,th){background:#382833 !important;color:#f8eef3 !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) :where([class*="card" i],[class*="panel" i],[class*="box" i],[class*="modal" i],[class*="wrap" i]){background:#30212d !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) :where(input,select,textarea):where(:not([type="checkbox"]):not([type="radio"]):not([type="file"])){background:#241b22 !important;color:#f1f5ea !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) :where(input,select,textarea):where(:not([type="checkbox"]):not([type="radio"]):not([type="file"])){border-color:#674d60 !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) :where([class*="search" i]):where(:not(input)){background:#241b22 !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) [class*="search" i] input{background:transparent !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) input::placeholder,html[data-theme="dark"] :where(main,[class*="content" i]) textarea::placeholder{color:#b99aa9 !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) option{background:#30212d !important;color:#f1f5ea !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) :where(button):where(:not([class*="primary" i]):not([class*="danger" i]):not([class*="delete" i])){color:#e8d1dc !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) :where(a,button):where([class*="outline" i],[class*="manage" i],[class*="kelola" i],[class*="ghost" i]){color:#f2e8ed !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) :where(a,button):where([class*="outline" i],[class*="manage" i],[class*="kelola" i],[class*="ghost" i]){border-color:#8b3e52 !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) :where(a,button):where([class*="secondary" i],[class*="cancel" i],[class*="batal" i],[class*="back" i]){color:#f2e8ed !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) :where(a,button):where([class*="secondary" i],[class*="cancel" i],[class*="batal" i],[class*="back" i]){background:#30212d !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) :where([class*="success" i]){background:#1f3a2c !important;border-color:#2f5a44 !important;color:#a8e6c0 !important}
+html[data-theme="dark"] :where(main,[class*="content" i]) :where([class*="error" i]):where(:not(input)){background:#3d2230 !important;border-color:#703146 !important;color:#f3b6c3 !important}
+html[data-theme="dark"] header :where([class*="search" i]){background:#30212d !important;border-color:#674d60 !important}
+html[data-theme="dark"] header [class*="search" i] input{background:transparent !important;color:#f1f5ea !important}
+
+/* bell-v1 */
+html[data-theme="dark"] header :is([class*="notif" i],[class*="bell" i]) svg{color:#f2e8ed !important;stroke:#f2e8ed !important;opacity:1 !important}
+
+/* ui-fix-v3 */
+.backbar{margin:0 0 14px}
+html .backbar button,
+html button[data-pager][data-pager]{
+  min-height:34px; padding:0 14px; border-radius:8px;
+  border:1px solid #8b3e52 !important;
+  background:#703146 !important; color:#fff !important;
+  font-weight:700; opacity:1 !important; cursor:pointer}
+html button[data-pager][data-pager]:disabled{
+  background:#f0e7eb !important; color:#6b4a5c !important;
+  cursor:not-allowed}
+html[data-theme="dark"] button[data-pager][data-pager]:disabled{
+  background:#4a3442 !important; color:#e8d1dc !important}
+html button[data-pager] *{color:inherit !important}
+html:root table td span:has(> i),
+html:root table td span[class*="active" i]{
+  display:inline-flex; padding:2px 9px; border-radius:5px;
+  background:#d1fae5 !important; color:#047857 !important;
+  font-weight:700; opacity:1 !important}
+html:root table td span[class*="inactive" i]{
+  background:#f0e7eb !important; color:#5b334b !important}
+html:root table td span:has(> i) > i,
+html:root table td span[class*="active" i]::before{display:none}
+
+/* back-v2 */
+html .backbar.backbar button{
+  display:inline-flex; align-items:center; gap:10px;
+  height:38px; padding:0 16px; border-radius:999px;
+  border:1px solid #703146 !important;
+  background:transparent !important; color:#703146 !important;
+  font-size:12px; font-weight:700; cursor:pointer}
+html[data-theme="dark"] .backbar.backbar button{
+  border-color:#d8b4c2 !important; color:#fff !important}
+html .backbar.backbar button:hover{
+  background:rgba(139,62,82,.25) !important}
+
+/* garis-v1 */
+html[data-theme="dark"] aside nav a{border-color:transparent !important;box-shadow:none !important}
