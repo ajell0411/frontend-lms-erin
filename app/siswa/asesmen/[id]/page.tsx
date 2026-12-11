@@ -154,7 +154,7 @@ export default function KerjakanAsesmenPage() {
       {error && <p className={styles.resultNote}>{error}</p>}
       {submitted && result?.perlu_dinilai && <p>Jawaban esai Anda menunggu penilaian guru.</p>}
       {submitted && result?.nilai != null && <p className={styles.resultScore}>Nilai Anda: <strong>{result.nilai}</strong>/{result.nilai_maks ?? assessment.nilai_maks ?? 100}</p>}
-      <p>{assessment.judul}</p><Link className={styles.returnButton} href="/siswa/asesmen">Kembali ke Asesmen</Link>
+      <p>{assessment.judul}</p><Link className={styles.returnButton} href="/siswa/asesmen">Kembali</Link>
     </Card>
   </div>;
   if (questions.length === 0) return <Card><EmptyState title="Belum ada soal" description="Asesmen ini belum memiliki soal untuk dikerjakan."/></Card>;
@@ -172,7 +172,7 @@ export default function KerjakanAsesmenPage() {
         </button>)}</div>}
         <div className={styles.questionActions}><button type="button" className={styles.doubtButton} aria-pressed={doubtful.includes(current.id)} onClick={() => toggleDoubtful(current.id)}>{doubtful.includes(current.id) ? "★ Ditandai Ragu-ragu" : "☆ Tandai Ragu-ragu"}</button>
           <div className={styles.stepActions}>
-            <button type="button" className={styles.previous} disabled={index === 0} onClick={() => setIndex((value) => Math.max(0, value - 1))}>← Soal Sebelumnya</button>
+            <button data-pager="1" type="button" className={styles.previous} disabled={index === 0} onClick={() => setIndex((value) => Math.max(0, value - 1))}>← Soal Sebelumnya</button>
             <button type="button" className={isLastQuestion ? styles.confirmEnd : styles.next} onClick={() => isLastQuestion ? setConfirmOpen(true) : setIndex((value) => Math.min(questions.length - 1, value + 1))}>
               {isLastQuestion ? "Akhiri Ujian" : "Simpan & Lanjut →"}
             </button>
