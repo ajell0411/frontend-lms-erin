@@ -57,3 +57,14 @@
   background: #382833;
   color: var(--siswa-text);
 }
+
+/* gelap-v1 */
+:global(:where(html[data-theme="dark"])) .menu{border-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .arrow{border-top-color:#6b4a5c;border-left-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .menu a,:global(:where(html[data-theme="dark"])) .menu button{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .menu a:hover,:global(:where(html[data-theme="dark"])) .menu button:not(:disabled):hover,:global(:where(html[data-theme="dark"])) .menu a:focus-visible,:global(:where(html[data-theme="dark"])) .menu button:not(:disabled):focus-visible{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .menu button.danger,:global(:where(html[data-theme="dark"])) .menu button.danger:not(:disabled):hover,:global(:where(html[data-theme="dark"])) .menu button.danger:not(:disabled):focus-visible{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .logoutModal{background:#34202c}
+:global(:where(html[data-theme="dark"])) .logoutIcon{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .btnBatal{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .btnBatal:hover{background:#34202c}
