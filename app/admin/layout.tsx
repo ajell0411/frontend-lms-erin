@@ -238,7 +238,7 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
     <div className={styles.wrapper}>
       <header className={styles.header}>
         <div className={styles.headerLeft}>
-          <h1 className={styles.pageTitle}>{pageTitle}</h1>
+          <button type="button" className={styles.headerToggle} aria-label="Perkecil atau perbesar sidebar" aria-expanded={sideOpen} onClick={() => setSideOpen((v) => !v)}><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="19" r="2" /></svg></button><h1 className={styles.pageTitle}>{pageTitle}</h1>
         </div>
         <MenuSearch items={SEARCH_ITEMS} value={menuSearch} onChange={setMenuSearch} />
         <div className={styles.headerRight}>
@@ -285,25 +285,8 @@ export default function AdminLayout({ children }: { children: ReactNode }) {
           </div>
 
           <div className={styles.profileRow}>
-            <button
-              type="button"
-              className={styles.sideToggle}
-              aria-label="Perkecil atau perbesar sidebar"
-              aria-expanded={sideOpen}
-              onClick={() => setSideOpen((v) => !v)}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                <circle cx="12" cy="5" r="2" />
-                <circle cx="12" cy="12" r="2" />
-                <circle cx="12" cy="19" r="2" />
-              </svg>
-            </button>
             <div className={styles.profileCard}>
               <div className={styles.avatar}>{profilePhoto ? <Image src={profilePhoto} alt="" width={42} height={42} unoptimized /> : initials}</div>
-              <div className={styles.profileInfo}>
-                <p className={styles.profileName}>{user?.nama ?? "Pengguna"}</p>
-                <p className={styles.profileRole}>{roleLabel(role)}</p>
-              </div>
             </div>
           </div>
 
