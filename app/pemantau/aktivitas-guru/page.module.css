@@ -21,3 +21,17 @@
 .longText { white-space: pre-wrap; line-height: 1.55; padding: 10px 12px; border: 1px solid #d8c6cf; border-radius: 10px; background: #f8f2f5; color: #5b334b; font-size: 14px; }
 .fileRow { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; padding: 10px 12px; border: 1px solid #d8c6cf; border-radius: 10px; background: #f8f2f5; font-size: 14px; color: #5b334b; }
 .fileLink { margin-left: auto; padding: 6px 14px; border-radius: 8px; background: linear-gradient(135deg, #703146, #703146); color: #fff; font-weight: 600; text-decoration: none; }
+/* gelap-v1 */
+:global(:where(html[data-theme="dark"])) .tab{border-color:#6b4a5c;background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .tab:hover{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .dateField{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .dateField input{border-color:#6b4a5c;color:#f2e6ec !important;background:#34202c}
+:global(:where(html[data-theme="dark"])) .dateError{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .badgeMateri{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .badgeTugas{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .badgeUlangan{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .badgeDone{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .clickRow:hover{background:#34202c}
+:global(:where(html[data-theme="dark"])) .titleCell{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .longText{border-color:#6b4a5c;background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .fileRow{border-color:#6b4a5c;background:#34202c;color:#f2e6ec !important}
