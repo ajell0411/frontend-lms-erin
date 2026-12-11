@@ -107,3 +107,33 @@
 .feedCard.feedCard.feedCard:nth-child(8n+6){border-left:4px solid #8b3e52;background:linear-gradient(135deg,color-mix(in srgb,#8b3e52 7%,#fff),#fff 62%)}
 .feedCard.feedCard.feedCard:nth-child(8n+7){border-left:4px solid #5b334b;background:linear-gradient(135deg,color-mix(in srgb,#5b334b 7%,#fff),#fff 62%)}
 .feedCard.feedCard.feedCard:nth-child(8n+8){border-left:4px solid #d8c6cf;background:linear-gradient(135deg,color-mix(in srgb,#d8c6cf 7%,#fff),#fff 62%)}
+
+/* dark-fix-v1 */
+:global(html[data-theme="dark"]) .title{color:#f8eef3 !important}
+:global(html[data-theme="dark"]) .subtitle,:global(html[data-theme="dark"]) .count{color:#d8c6cf !important}
+:global(html[data-theme="dark"]) .searchField input{background:#30212d !important;border-color:#674d60 !important;color:#f1f5ea !important}
+:global(html[data-theme="dark"]) .secondaryButton{background:#30212d !important;border-color:#674d60 !important;color:#f2e8ed !important}
+:global(html[data-theme="dark"]) .card.card.card.card{background:#30212d !important;border-top-color:#674d60 !important;border-right-color:#674d60 !important;border-bottom-color:#674d60 !important;color:#f1f5ea !important}
+:global(html[data-theme="dark"]) .card :is(.cardTop,.cardTools,.cardTitle,.metaRow,.stats){background:transparent !important}
+:global(html[data-theme="dark"]) .card .cardTitle{color:#f8eef3 !important}
+:global(html[data-theme="dark"]) .card .metaRow{border-bottom-color:#674d60 !important;color:#d8c6cf !important}
+:global(html[data-theme="dark"]) .card .metaRow strong,:global(html[data-theme="dark"]) .card .stats strong{color:#ffffff !important}
+:global(html[data-theme="dark"]) .card .stats{color:#d8c6cf !important}
+:global(html[data-theme="dark"]) .card .code{background:#523545 !important;color:#f2e8ed !important}
+:global(html[data-theme="dark"]) .card .cardTools button{background:transparent !important;color:#d8c6cf !important}
+:global(html[data-theme="dark"]) .card .cardTools button:hover{background:#523545 !important;color:#ffffff !important}
+:global(html[data-theme="dark"]) .card .cardLink{background:#523545 !important;color:#f2e8ed !important}
+:global(html[data-theme="dark"]) .card .cardLink:hover{background:#674d60 !important}
+:global(html[data-theme="dark"]) .state{background:#30212d !important;border-color:#674d60 !important;color:#d8c6cf !important}
+:global(html[data-theme="dark"]) .state strong{color:#f8eef3 !important}
+:global(html[data-theme="dark"]) .modal{background:#30212d !important;border-color:#674d60 !important}
+:global(html[data-theme="dark"]) .modalHeader{background:#382833 !important;border-bottom-color:#674d60 !important}
+:global(html[data-theme="dark"]) .modalHeader h2{color:#f8eef3 !important}
+:global(html[data-theme="dark"]) .modalHeader p{color:#d8c6cf !important}
+:global(html[data-theme="dark"]) .close{color:#d8c6cf !important}
+:global(html[data-theme="dark"]) .field{color:#e8d1dc !important}
+:global(html[data-theme="dark"]) .field span{color:#b99aa9 !important}
+:global(html[data-theme="dark"]) .field input{background:#241b22 !important;border-color:#674d60 !important;color:#f1f5ea !important}
+:global(html[data-theme="dark"]) .popover{background:#382833 !important;border-color:#674d60 !important;color:#f1f5ea !important}
+:global(html[data-theme="dark"]) .popover button{background:#30212d !important;border-color:#674d60 !important;color:#f2e8ed !important}
+:global(html[data-theme="dark"]) .popover .popoverDanger{background:#703146 !important;border-color:#703146 !important;color:#ffffff !important}
