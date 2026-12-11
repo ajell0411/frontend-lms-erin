@@ -261,3 +261,27 @@
     padding: 14px;
   }
 }
+
+/* gelap-v1 */
+:global(:where(html[data-theme="dark"])) .page{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .header{border-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .header h1{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .header p{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .eyebrow{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .count strong{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .count span{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .panel{border-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .toolbar{border-bottom-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .searchIcon{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .search input,:global(:where(html[data-theme="dark"])) .selectLabel select{border-color:#6b4a5c;background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .tableWrap th{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .tableWrap td{border-top-color:#6b4a5c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .tableWrap tbody tr:hover{background:#34202c}
+:global(:where(html[data-theme="dark"])) .studentName,:global(:where(html[data-theme="dark"])) .assessmentTitle{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .kind{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .score{color:#6ee7b7 !important}
+:global(:where(html[data-theme="dark"])) .pending{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .date{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .empty{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .error{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .note{border-top-color:#6b4a5c}
