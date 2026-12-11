@@ -552,6 +552,41 @@
     radial-gradient(circle at 8% 90%, rgba(65, 71, 213, 0.08), transparent 40%);
 }
 
+.faqBg {
+  background-color: rgba(248, 242, 245, 0.94);
+  background-image: radial-gradient(circle at 85% 10%, rgba(139, 62, 82, 0.1), transparent 42%);
+}
+
+.faqList {
+  max-width: 820px;
+  margin: 42px auto 0;
+  display: grid;
+  gap: 14px;
+  text-align: left;
+}
+
+.faqItem {
+  padding: 20px 24px;
+  border: 1px solid var(--primary-border);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.88);
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.05);
+}
+
+.faqItem summary {
+  color: #3b2635;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.faqItem p {
+  margin: 12px 0 0;
+  color: #5b334b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
 .eyebrow {
   display: inline-block;
   margin: 0;
@@ -1751,3 +1786,242 @@
     animation: none;
   }
 }
+
+
+/* ===== E-CLASS landing experience refresh ===== */
+.page { --primary: #5b334b; --primary-dark: #47263a; --primary-soft: #f0e7eb; --primary-border: #d8c6cf; --primary-rgb: 91, 51, 75; --grad: linear-gradient(110deg, #5b334b, #8b3e52); background: #f8f2f5; color: #3b2635; }
+.bgLayer { background: radial-gradient(ellipse at 14% 22%, rgb(139 62 82 / 19%), transparent 39%), radial-gradient(ellipse at 84% 76%, rgb(91 51 75 / 15%), transparent 43%), linear-gradient(135deg, #f8f2f5 0%, #f0e7eb 55%, #eadde3 100%); }
+.bgImage { background-image: radial-gradient(ellipse at 18% 28%, rgb(255 255 255 / 55%), transparent 34%), radial-gradient(ellipse at 82% 72%, rgb(216 198 207 / 35%), transparent 36%), linear-gradient(115deg, rgb(248 242 245 / 9%), transparent 52%, rgb(216 198 207 / 20%)); }
+.hero { background-color: #5b334b; background-image: linear-gradient(rgb(255 255 255 / 4%) 1px, transparent 1px), linear-gradient(90deg, rgb(255 255 255 / 4%) 1px, transparent 1px), radial-gradient(ellipse at 85% 18%, rgb(139 62 82 / 66%), transparent 39%), linear-gradient(115deg, #5b334b 0%, #713b54 58%, #8b3e52 100%); }
+.hero::before { background: rgb(240 231 235 / 28%); }
+.hero::after { background: rgb(139 62 82 / 33%); }
+.heroAccent { background-image: linear-gradient(100deg, #fff 0%, #f0e7eb 40%, #d8c6cf 70%, #fff 100%); }
+.heroImageWrap { transform: translate3d(0, var(--parallax-y, 0px), 0); transition: transform 100ms linear; }
+.headerScrolled { background: rgb(248 242 245 / 92%); border-bottom-color: rgb(91 51 75 / 12%); }
+.btnPrimary { background: var(--grad); box-shadow: 0 10px 24px rgb(91 51 75 / 24%); }
+.fiturBg { background-color: rgb(255 255 255 / 95%); background-image: radial-gradient(circle at 12% 18%, rgb(139 62 82 / 9%), transparent 38%), radial-gradient(circle at 90% 85%, rgb(91 51 75 / 8%), transparent 40%); }
+.alurBg { background-color: rgb(240 231 235 / 96%); background-image: radial-gradient(circle at 85% 12%, rgb(139 62 82 / 11%), transparent 40%), radial-gradient(circle at 8% 90%, rgb(91 51 75 / 7%), transparent 40%); }
+.card { background: linear-gradient(160deg, #fff 0%, #f8f2f5 100%); border-color: rgb(91 51 75 / 14%); }
+.card:hover { border-color: rgb(91 51 75 / 36%); box-shadow: 0 20px 42px rgb(91 51 75 / 13%); }
+.cardIcon, .stepNumber, .cardReveal:nth-child(n) .cardIcon, .cardReveal:nth-child(n) .stepNumber { background: linear-gradient(135deg, #5b334b, #8b3e52); color: #fff; box-shadow: 0 10px 22px rgb(91 51 75 / 22%); }
+.sectionTitle::after { background: var(--grad); }
+.ctaBanner { background: linear-gradient(135deg, #5b334b 0%, #713b54 56%, #8b3e52 100%); }
+.ctaCard { background: linear-gradient(135deg, rgb(255 255 255 / 97%) 0%, #f0e7eb 100%); border-color: rgb(255 255 255 / 70%); }
+.footer { background: linear-gradient(135deg, #47263a 0%, #5b334b 58%, #713b54 100%); color: #f8f2f5; }
+.footerBrand, .footerHeading, .footerMaker, .footerDesc, .footerList, .footerBottom { color: #f8f2f5; }
+.footerHeading::after { background: #d8c6cf; }
+.footerBottom { border-top-color: rgb(248 242 245 / 20%); }
+.footerDot { background: #d8c6cf; }
+
+.audienceSection, .carouselSection, .prepSection { position: relative; isolation: isolate; background: rgb(248 242 245 / 94%); }
+.audienceGrid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px; margin-top: 46px; text-align: left; }
+.audienceCard { position: relative; height: 100%; min-height: 228px; overflow: hidden; padding: 30px; border: 1px solid rgb(91 51 75 / 13%); border-radius: 22px; background: linear-gradient(150deg, #fff, #f8f2f5); box-shadow: 0 12px 32px rgb(59 38 53 / 6%); transition: transform 420ms var(--ease), box-shadow 420ms var(--ease), border-color 420ms var(--ease); }
+.audienceCard:hover { transform: translateY(-7px); border-color: rgb(91 51 75 / 30%); box-shadow: 0 22px 40px rgb(91 51 75 / 12%); }
+.audienceIcon { display: grid; width: 54px; height: 54px; place-items: center; border-radius: 17px; background: #f0e7eb; font-size: 26px; }
+.audienceCard h3 { margin: 24px 0 0; color: #3b2635; font-size: 20px; }
+.audienceCard p { max-width: 310px; margin: 9px 0 0; color: #5b334b; font-size: 14px; line-height: 1.75; }
+.audienceLine { position: absolute; right: 28px; bottom: 28px; left: 28px; height: 2px; background: linear-gradient(90deg, #5b334b, rgb(139 62 82 / 12%)); transform: scaleX(.3); transform-origin: left; transition: transform 400ms var(--ease); }
+.audienceCard:hover .audienceLine { transform: scaleX(1); }
+
+.journeySection { position: relative; height: 320vh; background: #f0e7eb; }
+.journeyViewport { position: sticky; top: 0; display: flex; height: 100vh; min-height: 620px; flex-direction: column; justify-content: center; overflow: hidden; padding: 76px 0 42px; }
+.journeyHeading { position: relative; z-index: 2; width: min(1152px, 100%); margin: 0 auto 30px; padding: 0 24px; }
+.journeyHeading .sectionTitle { margin-top: 10px; text-align: left; }
+.journeyHeading .sectionTitle::after { margin-left: 0; }
+.journeyHeading .sectionDesc { margin: 10px 0 0; text-align: left; }
+.journeyHint { position: absolute; right: 26px; bottom: 7px; display: flex; align-items: center; gap: 9px; color: #5b334b; font-size: 12px; font-weight: 650; }
+.journeyHint span { display: grid; width: 28px; height: 28px; place-items: center; border: 1px solid rgb(91 51 75 / 23%); border-radius: 50%; animation: hintNudge 1.8s ease-in-out infinite; }
+@keyframes hintNudge { 50% { transform: translateY(4px); } }
+.journeyTrack { display: flex; width: max-content; gap: 22px; padding: 0 max(24px, calc((100vw - 1152px) / 2)); will-change: transform; transition: transform 90ms linear; }
+.journeyPanel { display: flex; width: min(72vw, 820px); height: min(59vh, 480px); min-height: 380px; flex: 0 0 auto; flex-direction: column; justify-content: space-between; overflow: hidden; padding: 24px; border: 1px solid rgb(91 51 75 / 14%); border-radius: 28px; background: linear-gradient(145deg, #fff 0%, #f8f2f5 72%, #f0e7eb 100%); box-shadow: 0 28px 70px rgb(59 38 53 / 10%); }
+.journeyPanelTop { display: flex; justify-content: space-between; color: #7b596b; font-size: 10px; font-weight: 750; letter-spacing: .14em; }
+.journeyArtwork { position: relative; display: grid; flex: 1; min-height: 0; place-items: center; margin: 18px 0; overflow: hidden; border-radius: 21px; background: radial-gradient(ellipse at 50% 40%, rgb(139 62 82 / 18%), transparent 53%), linear-gradient(135deg, #f0e7eb, #fff 55%, #eadde3); }
+.journeyOrb { position: absolute; width: min(30vw, 280px); aspect-ratio: 1; border: 1px solid rgb(91 51 75 / 17%); border-radius: 50%; box-shadow: 0 0 0 24px rgb(91 51 75 / 3%), 0 0 0 52px rgb(91 51 75 / 3%); animation: orbBreath 7s ease-in-out infinite alternate; }
+@keyframes orbBreath { to { transform: scale(1.08); opacity: .65; } }
+.journeyIcon { position: relative; z-index: 1; display: grid; width: clamp(100px, 14vw, 170px); aspect-ratio: 1; place-items: center; border: 1px solid rgb(255 255 255 / 80%); border-radius: 35%; background: linear-gradient(145deg, #5b334b, #8b3e52); box-shadow: 0 24px 60px rgb(91 51 75 / 28%); color: #fff; font-size: clamp(46px, 7vw, 78px); transform: rotate(-7deg); animation: showcaseFloat 5s ease-in-out infinite; }
+@keyframes showcaseFloat { 50% { transform: translateY(-8px) rotate(-3deg); } }
+.journeyFloatingTag { position: absolute; right: 12%; bottom: 18%; padding: 10px 15px; border: 1px solid rgb(91 51 75 / 12%); border-radius: 999px; background: rgb(255 255 255 / 88%); box-shadow: 0 12px 30px rgb(59 38 53 / 8%); color: #5b334b; font-size: 12px; font-weight: 700; animation: tagFloat 4.4s ease-in-out infinite alternate; }
+@keyframes tagFloat { to { transform: translate3d(-6px, -7px, 0); } }
+.journeyPanelCopy { display: grid; grid-template-columns: 45px 1fr 34px; align-items: center; gap: 12px; }
+.journeyStep { color: #8b3e52; font-size: 12px; font-weight: 800; letter-spacing: .1em; }
+.journeyPanelCopy h3 { margin: 0; color: #3b2635; font-size: clamp(22px, 3vw, 34px); }
+.journeyPanelCopy p { max-width: 470px; margin: 6px 0 0; color: #6a5260; font-size: 14px; line-height: 1.6; }
+.journeyArrow { display: grid; width: 34px; height: 34px; place-items: center; border: 1px solid rgb(91 51 75 / 17%); border-radius: 50%; color: #5b334b; }
+
+.carouselSection { background: #fff; }
+.carouselHeading { display: flex; align-items: end; justify-content: space-between; gap: 24px; }
+.carouselHeading .sectionTitle { margin-bottom: 0; text-align: left; }
+.carouselHeading .sectionTitle::after { margin-left: 0; }
+.carouselControls { display: flex; gap: 10px; padding-bottom: 4px; }
+.carouselButton { display: grid; width: 46px; height: 46px; place-items: center; border: 1px solid rgb(91 51 75 / 20%); border-radius: 50%; background: #fff; color: #5b334b; font: inherit; font-size: 20px; cursor: pointer; transition: color 220ms ease, background 220ms ease, transform 220ms ease; }
+.carouselButton:hover { transform: translateY(-2px); background: #5b334b; color: #fff; }
+.carouselButton:focus-visible { outline: 3px solid #8b3e52; outline-offset: 3px; }
+.carouselTrack { display: flex; gap: 18px; margin-top: 38px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+.carouselTrack::-webkit-scrollbar { display: none; }
+.carouselSlide { display: grid; width: 100%; min-height: 290px; flex: 0 0 100%; grid-template-columns: 1fr 1fr; overflow: hidden; scroll-snap-align: start; border: 1px solid rgb(91 51 75 / 11%); border-radius: 26px; background: linear-gradient(130deg, #f8f2f5, #fff); }
+.carouselVisual { position: relative; display: grid; min-height: 290px; place-items: center; overflow: hidden; background: radial-gradient(ellipse at 50% 45%, rgb(139 62 82 / 22%), transparent 53%), #f0e7eb; }
+.carouselVisual > span { position: relative; z-index: 1; display: grid; width: 120px; height: 120px; place-items: center; border: 1px solid rgb(255 255 255 / 75%); border-radius: 32px; background: linear-gradient(145deg, #5b334b, #8b3e52); box-shadow: 0 22px 45px rgb(91 51 75 / 25%); font-size: 52px; animation: showcaseFloat 5s ease-in-out infinite; }
+.carouselDecorOne, .carouselDecorTwo { position: absolute; width: 240px; aspect-ratio: 1; border: 1px solid rgb(91 51 75 / 17%); border-radius: 50%; }
+.carouselDecorTwo { width: 310px; opacity: .55; }
+.carouselCopy { align-self: center; padding: clamp(26px, 5vw, 64px); }
+.carouselMeta { color: #8b3e52; font-size: 11px; font-weight: 800; letter-spacing: .15em; }
+.carouselCopy h3 { margin: 13px 0 0; color: #3b2635; font-size: clamp(28px, 4vw, 42px); }
+.carouselCopy p { max-width: 400px; margin: 10px 0 0; color: #5b334b; font-size: 15px; line-height: 1.75; }
+.carouselFooter { display: flex; align-items: center; gap: 16px; margin-top: 17px; color: #5b334b; font-size: 12px; font-weight: 750; }
+.carouselFooter > span > span { color: #a68c9a; }
+.carouselProgress { width: min(200px, 40vw); height: 3px; overflow: hidden; border-radius: 9px; background: #eadde3; }
+.carouselProgress > span { display: block; width: 100%; height: 100%; transform-origin: left; background: linear-gradient(90deg, #5b334b, #8b3e52); transition: transform 350ms ease; }
+
+.prepSection { background: #f0e7eb; }
+.prepCard { display: grid; max-width: 1152px; grid-template-columns: 68px minmax(0, 1fr) auto; align-items: center; gap: 24px; margin: 0 auto; padding: 42px; border: 1px solid rgb(91 51 75 / 12%); border-radius: 26px; background: linear-gradient(120deg, #fff, #f8f2f5); box-shadow: 0 22px 52px rgb(91 51 75 / 8%); }
+.prepIcon { display: grid; width: 62px; height: 62px; place-items: center; border-radius: 19px; background: #f0e7eb; font-size: 28px; }
+.prepCard .sectionTitle { margin-top: 9px; text-align: left; font-size: 30px; }
+.prepCard .sectionTitle::after { display: none; }
+.prepCard .sectionDesc { max-width: 680px; margin: 9px 0 0; text-align: left; }
+.prepCard .btnPrimary { white-space: nowrap; }
+.faqBg { background-color: rgb(248 242 245 / 97%); background-image: radial-gradient(circle at 85% 10%, rgb(139 62 82 / 9%), transparent 42%); }
+.faqItem { background: rgb(255 255 255 / 90%); }
+.faqItem[open] { border-color: rgb(91 51 75 / 38%); box-shadow: 0 12px 26px rgb(91 51 75 / 8%); }
+.faqItem summary::marker { color: #8b3e52; }
+.faqItem p { animation: faqReveal 250ms ease both; }
+@keyframes faqReveal { from { opacity: 0; transform: translateY(-5px); } to { opacity: 1; transform: translateY(0); } }
+
+:global(html[data-theme="dark"]) .page { --primary: #e8d1dc; --primary-dark: #f0e7eb; --primary-soft: #523545; --primary-border: #674d60; --primary-rgb: 232, 209, 220; --grad: linear-gradient(110deg, #8b3e52, #c28ba2); background: #241b22; color: #f8f2f5; }
+:global(html[data-theme="dark"]) .bgLayer { background: radial-gradient(ellipse at 14% 22%, rgb(139 62 82 / 18%), transparent 39%), radial-gradient(ellipse at 84% 76%, rgb(91 51 75 / 21%), transparent 43%), linear-gradient(135deg, #241b22 0%, #30212d 55%, #382833 100%); }
+:global(html[data-theme="dark"]) .bgImage { background-image: radial-gradient(ellipse at 18% 28%, rgb(248 242 245 / 6%), transparent 34%), radial-gradient(ellipse at 82% 72%, rgb(139 62 82 / 11%), transparent 36%); }
+:global(html[data-theme="dark"]) .headerScrolled { border-bottom-color: rgb(232 209 220 / 12%); background: rgb(36 27 34 / 92%); }
+:global(html[data-theme="dark"]) .headerScrolled .logoName, :global(html[data-theme="dark"]) .headerScrolled .nav a { color: #f8f2f5; }
+:global(html[data-theme="dark"]) .headerScrolled .logoSub { color: #e8d1dc; }
+:global(html[data-theme="dark"]) .audienceSection, :global(html[data-theme="dark"]) .faqBg { background-color: rgb(48 33 45 / 97%); }
+:global(html[data-theme="dark"]) .audienceCard, :global(html[data-theme="dark"]) .journeyPanel, :global(html[data-theme="dark"]) .prepCard { border-color: #674d60; background: linear-gradient(150deg, #382833, #30212d); }
+:global(html[data-theme="dark"]) .audienceCard h3, :global(html[data-theme="dark"]) .journeyPanelCopy h3, :global(html[data-theme="dark"]) .carouselCopy h3, :global(html[data-theme="dark"]) .prepCard .sectionTitle { color: #f8f2f5; }
+:global(html[data-theme="dark"]) .audienceCard p, :global(html[data-theme="dark"]) .journeyPanelCopy p, :global(html[data-theme="dark"]) .carouselCopy p, :global(html[data-theme="dark"]) .prepCard .sectionDesc { color: #e8d1dc; }
+:global(html[data-theme="dark"]) .audienceIcon, :global(html[data-theme="dark"]) .journeyArtwork, :global(html[data-theme="dark"]) .carouselVisual { background-color: #523545; background-image: radial-gradient(ellipse at 50% 40%, rgb(139 62 82 / 30%), transparent 53%), linear-gradient(135deg, #382833, #30212d); }
+:global(html[data-theme="dark"]) .journeyHint, :global(html[data-theme="dark"]) .journeyStep, :global(html[data-theme="dark"]) .journeyArrow, :global(html[data-theme="dark"]) .carouselFooter, :global(html[data-theme="dark"]) .carouselMeta { color: #e8d1dc; }
+:global(html[data-theme="dark"]) .journeyFloatingTag { border-color: #674d60; background: rgb(48 33 45 / 92%); color: #f8f2f5; }
+:global(html[data-theme="dark"]) .journeySection, :global(html[data-theme="dark"]) .prepSection { background: #30212d; }
+:global(html[data-theme="dark"]) .carouselSection { background: #241b22; }
+:global(html[data-theme="dark"]) .carouselSlide { border-color: #523545; background: linear-gradient(130deg, #30212d, #382833); }
+:global(html[data-theme="dark"]) .carouselButton { border-color: #674d60; background: #30212d; color: #f8f2f5; }
+:global(html[data-theme="dark"]) .carouselButton:hover { background: #8b3e52; }
+:global(html[data-theme="dark"]) .carouselProgress { background: #523545; }
+:global(html[data-theme="dark"]) .faqItem { border-color: #674d60; background: #30212d; }
+:global(html[data-theme="dark"]) .faqItem summary, :global(html[data-theme="dark"]) .faqItem p { color: #f0e7eb; }
+:global(html[data-theme="dark"]) .ctaCard { border-color: #674d60; background: linear-gradient(135deg, #382833, #30212d); }
+:global(html[data-theme="dark"]) .footer { background: linear-gradient(135deg, #1e151c, #30212d 58%, #47263a); color: #f8f2f5; }
+:global(html[data-theme="dark"]) .footerBrand, :global(html[data-theme="dark"]) .footerHeading, :global(html[data-theme="dark"]) .footerMaker, :global(html[data-theme="dark"]) .footerDesc, :global(html[data-theme="dark"]) .footerList, :global(html[data-theme="dark"]) .footerBottom { color: #f8f2f5; }
+
+@media (max-width: 900px) { .prepCard { grid-template-columns: 58px minmax(0, 1fr); padding: 30px; } .prepCard .btnPrimary { grid-column: 2; justify-self: start; } .journeyPanel { width: 78vw; } }
+@media (max-width: 768px) {
+  .audienceGrid { grid-template-columns: 1fr; gap: 14px; } .audienceCard { min-height: 0; padding: 23px; }
+  .journeySection { height: auto; padding: 68px 0; } .journeyViewport { position: relative; top: auto; display: block; height: auto; min-height: 0; overflow: visible; padding: 0; }
+  .journeyHeading { margin-bottom: 24px; } .journeyHint { right: 24px; bottom: -39px; }
+  .journeyTrack { width: auto; gap: 14px; overflow-x: auto; padding: 8px 24px 18px; scroll-snap-type: x mandatory; scrollbar-width: none; -webkit-overflow-scrolling: touch; } .journeyTrack::-webkit-scrollbar { display: none; }
+  .journeyPanel { width: min(84vw, 540px); height: 390px; min-height: 0; scroll-snap-align: center; } .journeyArtwork { min-height: 180px; } .journeyFloatingTag { right: 7%; bottom: 12%; }
+  .carouselHeading { align-items: center; } .carouselSlide { min-height: 250px; } .carouselVisual { min-height: 250px; } .carouselVisual > span { width: 96px; height: 96px; font-size: 42px; }
+}
+@media (max-width: 560px) {
+  .carouselHeading { align-items: end; } .carouselControls { gap: 6px; } .carouselButton { width: 40px; height: 40px; }
+  .carouselSlide { grid-template-columns: 1fr; } .carouselVisual { min-height: 190px; } .carouselVisual > span { width: 74px; height: 74px; border-radius: 23px; font-size: 34px; }
+  .carouselDecorOne { width: 180px; } .carouselDecorTwo { width: 240px; } .carouselCopy { padding: 22px 24px 26px; }
+  .prepCard { grid-template-columns: 1fr; gap: 15px; padding: 25px; } .prepCard .btnPrimary { grid-column: 1; } .prepCard .sectionTitle { font-size: 25px; }
+  .journeyPanel { height: 360px; padding: 17px; } .journeyPanelCopy { grid-template-columns: 34px 1fr; } .journeyArrow { display: none; } .journeyStep { align-self: start; padding-top: 5px; } .journeyHint { display: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .heroImageWrap, .journeyOrb, .journeyIcon, .journeyFloatingTag, .journeyHint span, .carouselVisual > span, .faqItem p { animation: none !important; transition-duration: .01ms !important; }
+  .heroImageWrap { transform: none !important; } .journeyTrack { transition: none !important; } .audienceCard, .carouselButton { transition: none !important; }
+}
+
+
+.heroDesc { color: rgb(255 255 255 / 90%); }
+.mobileMenuBtn { display: none; }
+.footerList a { color: inherit; text-decoration: none; }
+.footerList a:hover { color: #fff; }
+:global(html[data-theme="dark"]) .footerList a:hover { color: #e8d1dc; }
+:global(html[data-theme="dark"]) .alurBg { background-color: #30212d; background-image: radial-gradient(circle at 85% 12%, rgb(139 62 82 / 13%), transparent 40%), radial-gradient(circle at 8% 90%, rgb(232 209 220 / 8%), transparent 40%); }
+@media (max-width: 768px) {
+  .rightGroup { position: relative; gap: 11px; }
+  .mobileMenuBtn { display: flex; width: 40px; height: 40px; flex-direction: column; align-items: center; justify-content: center; gap: 5px; padding: 0; border: 1px solid rgb(255 255 255 / 55%); border-radius: 12px; background: rgb(255 255 255 / 10%); cursor: pointer; }
+  .mobileMenuBtn span { width: 16px; height: 2px; border-radius: 2px; background: #fff; }
+  .headerScrolled .mobileMenuBtn { border-color: rgb(91 51 75 / 20%); background: #fff; }
+  .headerScrolled .mobileMenuBtn span { background: #5b334b; }
+  .nav.navOpen { position: absolute; top: calc(100% + 10px); right: 0; display: flex; min-width: 220px; flex-direction: column; gap: 0; padding: 7px; border: 1px solid rgb(91 51 75 / 14%); border-radius: 16px; background: #fff; box-shadow: 0 18px 44px rgb(59 38 53 / 18%); }
+  .nav.navOpen a, .headerScrolled .nav.navOpen a { padding: 12px 13px; border-radius: 10px; color: #3b2635; }
+  .nav.navOpen a:hover { background: #f8f2f5; color: #5b334b; }
+  :global(html[data-theme="dark"]) .nav.navOpen { border-color: #674d60; background: #30212d; }
+  :global(html[data-theme="dark"]) .nav.navOpen a, :global(html[data-theme="dark"]) .headerScrolled .nav.navOpen a { color: #f8f2f5; }
+  :global(html[data-theme="dark"]) .nav.navOpen a:hover { background: #523545; }
+}
+@media (prefers-reduced-motion: reduce) { .heroImageWrap { transition: none; } }
+
+.featureGrid { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+@media (max-width: 1023px) { .featureGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+
+
+/* Gerak deretan showcase horizontal ala referensi folding bikes */
+.journeyPanel { width: min(42vw, 470px); height: min(56vh, 470px); min-height: 390px; }
+.journeyTrack { gap: 24px; }
+.journeyArtwork { background: radial-gradient(ellipse at 50% 40%, rgb(139 62 82 / 14%), transparent 53%), linear-gradient(145deg, #f0e7eb, #fff 58%, #eadde3); }
+.journeyIcon { box-shadow: 0 28px 58px rgb(91 51 75 / 27%), 20px 18px 0 -8px rgb(255 255 255 / 78%); }
+
+/* Device showcase berlapis, mengambil komposisi hero produk pada referensi */
+.carouselVisual { perspective: 1000px; }
+.deviceMockup { position: relative; z-index: 1; display: flex; width: 174px; min-height: 260px; flex-direction: column; gap: 10px; overflow: hidden; padding: 23px 13px 13px; border: 5px solid #30212d; border-radius: 27px; background: #fff; box-shadow: 0 28px 65px rgb(59 38 53 / 25%); text-align: left; transform: rotate(5deg) translateY(0); transition: transform 500ms cubic-bezier(.16,.75,.25,1), box-shadow 500ms ease; }
+.carouselSlide:nth-child(even) .deviceMockup { transform: rotate(-5deg) translateY(3px); }
+.carouselSlide:hover .deviceMockup, .carouselSlide:focus-within .deviceMockup { transform: rotate(0) translateY(-7px) scale(1.025); box-shadow: 0 36px 72px rgb(59 38 53 / 28%); }
+.deviceNotch { position: absolute; top: 6px; left: 50%; width: 46px; height: 9px; border-radius: 0 0 8px 8px; background: #30212d; transform: translateX(-50%); }
+.deviceBrand { display: flex; justify-content: space-between; margin-top: 4px; color: #5b334b; font-size: 8px; font-weight: 850; letter-spacing: .05em; }
+.deviceBrand span { color: #9b8390; font-size: 6px; letter-spacing: .12em; }
+.deviceGreeting { margin: 8px 0 1px; color: #3b2635; font-size: 12px; font-weight: 750; }
+.deviceFocus { display: grid; grid-template-columns: 29px 1fr auto; align-items: center; gap: 6px; padding: 9px 7px; border-radius: 10px; background: #f0e7eb; color: #5b334b; }
+.deviceFocus i { font-size: 16px; font-style: normal; }
+.deviceFocus b { overflow: hidden; font-size: 8px; text-overflow: ellipsis; white-space: nowrap; }
+.deviceFocus em { padding: 4px 5px; border-radius: 5px; background: #5b334b; color: #fff; font-size: 5px; font-style: normal; font-weight: 800; letter-spacing: .08em; }
+.deviceRow { display: grid; grid-template-columns: 20px 1fr auto; align-items: center; gap: 7px; padding: 5px 2px; border-bottom: 1px solid #f0e7eb; color: #5b334b; font-size: 8px; }
+.deviceRow i { font-size: 12px; font-style: normal; }
+.deviceRow b { color: #9b8390; font-size: 15px; font-weight: 500; }
+.deviceHome { display: flex; justify-content: space-around; margin-top: auto; padding-top: 6px; }
+.deviceHome i { width: 16px; height: 3px; border-radius: 8px; background: #d8c6cf; }
+:global(html[data-theme="dark"]) .deviceMockup { border-color: #1e151c; background: #f8f2f5; }
+@media (max-width: 900px) { .journeyPanel { width: 78vw; } }
+@media (max-width: 768px) { .journeyPanel { width: min(84vw, 540px); height: 390px; min-height: 0; } }
+@media (max-width: 560px) { .journeyPanel { height: 360px; } .deviceMockup { width: 140px; min-height: 205px; gap: 6px; padding: 20px 10px 9px; border-width: 4px; border-radius: 23px; } .deviceGreeting { margin-top: 4px; } .deviceFocus { grid-template-columns: 24px 1fr auto; gap: 4px; padding: 6px; } }
+@media (prefers-reduced-motion: reduce) { .deviceMockup, .carouselSlide:nth-child(even) .deviceMockup { transform: none; transition: none; } }
+
+.showcaseTile { position: absolute; z-index: 1; display: flex; width: 142px; flex-direction: column; gap: 8px; padding: 13px; border: 1px solid rgb(91 51 75 / 12%); border-radius: 14px; background: rgb(255 255 255 / 94%); box-shadow: 0 18px 40px rgb(59 38 53 / 12%); text-align: left; transform-style: preserve-3d; animation: panelDrift 5.2s ease-in-out infinite alternate; }
+.showcaseTile span { color: #9b8390; font-size: 6px; font-weight: 800; letter-spacing: .13em; }
+.showcaseTile b { color: #5b334b; font-size: 10px; }
+.showcaseTile i { width: 75%; height: 4px; border-radius: 6px; background: #f0e7eb; }
+.showcaseTile i:last-child { width: 48%; }
+.showcaseTileOne { top: 19%; left: 8%; transform: rotate(-10deg) translateZ(-40px); }
+.showcaseTileTwo { right: 7%; bottom: 15%; transform: rotate(9deg) translateZ(-30px); animation-delay: -2.4s; }
+@keyframes panelDrift { to { translate: 0 -9px; } }
+.carouselSlide:hover .showcaseTileOne { translate: -4px -7px; }
+.carouselSlide:hover .showcaseTileTwo { translate: 5px -10px; }
+:global(html[data-theme="dark"]) .showcaseTile { border-color: #674d60; background: rgb(56 40 51 / 94%); }
+:global(html[data-theme="dark"]) .showcaseTile b { color: #f0e7eb; }
+:global(html[data-theme="dark"]) .showcaseTile i { background: #674d60; }
+@media (max-width: 560px) { .showcaseTile { width: 100px; gap: 6px; padding: 9px; border-radius: 11px; } .showcaseTileOne { left: 4%; } .showcaseTileTwo { right: 4%; } }
+@media (prefers-reduced-motion: reduce) { .showcaseTile { animation: none; } .carouselSlide:hover .showcaseTileOne, .carouselSlide:hover .showcaseTileTwo { translate: none; } }
+
+/* ===== Foto CTA menyatu dengan palet ===== */
+.ctaImageWrap { position: relative; isolation: isolate; }
+.ctaPhotoClip { background: transparent; }
+.ctaImageWrap::before { position: absolute; inset: 6% 4%; z-index: -1; border-radius: 36% 64% 58% 42% / 46% 40% 60% 54%; background: radial-gradient(circle at 30% 25%, rgb(255 255 255 / 55%), transparent 48%), linear-gradient(135deg, #d8c6cf, #8b3e52); content: ""; animation: ctaBlob 12s ease-in-out infinite alternate; }
+.ctaImageWrap::after { position: absolute; inset: -3%; z-index: -1; border: 1px dashed rgb(91 51 75 / 30%); border-radius: 50%; content: ""; animation: ctaSpin 40s linear infinite; }
+.ctaImageWrap img { filter: drop-shadow(0 22px 34px rgb(59 38 53 / 30%)); }
+@keyframes ctaBlob { to { border-radius: 58% 42% 40% 60% / 55% 60% 40% 45%; transform: rotate(6deg) scale(1.04); } }
+@keyframes ctaSpin { to { transform: rotate(360deg); } }
+@media (prefers-reduced-motion: reduce) { .ctaImageWrap::before, .ctaImageWrap::after { animation: none; } }
+
+/* ===== Dark mode: kontras lebih tegas ===== */
+:global(html[data-theme="dark"]) .page { background: #1a1218; }
+:global(html[data-theme="dark"]) .audienceSection, :global(html[data-theme="dark"]) .alurBg, :global(html[data-theme="dark"]) .faqBg { background-color: #1a1218; }
+:global(html[data-theme="dark"]) .fiturBg, :global(html[data-theme="dark"]) .prepSection { background-color: #241922; }
+:global(html[data-theme="dark"]) .sectionTitle, :global(html[data-theme="dark"]) .cardTitle, :global(html[data-theme="dark"]) .audienceCard h3 { color: #fff6fa; }
+:global(html[data-theme="dark"]) .sectionDesc, :global(html[data-theme="dark"]) .cardDesc, :global(html[data-theme="dark"]) .audienceCard p { color: #ecd3df; }
+:global(html[data-theme="dark"]) .eyebrow { color: #f3b8cc; }
+:global(html[data-theme="dark"]) .card, :global(html[data-theme="dark"]) .audienceCard { border-color: #6b4a5e; background: linear-gradient(160deg, #34232f, #271a23); }
+:global(html[data-theme="dark"]) .card:hover, :global(html[data-theme="dark"]) .audienceCard:hover { border-color: #b0627c; }
+:global(html[data-theme="dark"]) .faqItem summary, :global(html[data-theme="dark"]) .faqItem p { color: #fff6fa; }
+:global(html[data-theme="dark"]) .ctaImageWrap::before { background: radial-gradient(circle at 30% 25%, rgb(255 255 255 / 18%), transparent 48%), linear-gradient(135deg, #674d60, #8b3e52); }
