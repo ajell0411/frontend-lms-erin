@@ -88,3 +88,64 @@
 .soalCard.soalCard.soalCard:nth-child(8n+7){border-left:4px solid #5b334b;background:linear-gradient(135deg,color-mix(in srgb,#5b334b 7%,#fff),#fff 62%)}
 .soalCard.soalCard.soalCard:nth-child(8n+8){border-left:4px solid #d8c6cf;background:linear-gradient(135deg,color-mix(in srgb,#d8c6cf 7%,#fff),#fff 62%)}
 .stat.stat.stat::before{display:none}
+
+/* gelap-v1 */
+:global(:where(html[data-theme="dark"])) .stat{background:#34202c}
+:global(:where(html[data-theme="dark"])) .soalCard{background:#34202c}
+:global(:where(html[data-theme="dark"])) .opsi{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .opsiBenar{border-color:#34d399;background:#143a2e}
+:global(:where(html[data-theme="dark"])) .opsiSalah{border-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .pembahasan{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .lampiran{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .soalCard{border-left-color:#703146}
+:global(:where(html[data-theme="dark"])) .opsiBenar{background:#143a2e}
+:global(:where(html[data-theme="dark"])) .stat:nth-child(2) strong{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .stat:nth-child(3) strong{color:#6ee7b7 !important}
+:global(:where(html[data-theme="dark"])) .stat.stat:nth-child(4n+1){background:#34202c}
+:global(:where(html[data-theme="dark"])) .stat.stat:nth-child(4n+2){background:#34202c}
+:global(:where(html[data-theme="dark"])) .stat.stat:nth-child(4n+3){background:#34202c}
+:global(:where(html[data-theme="dark"])) .stat.stat:nth-child(4n+4){background:#34202c}
+:global(:where(html[data-theme="dark"])) .stat.stat:nth-child(6n+1){border-left-color:#5b334b;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .stat.stat:nth-child(6n+2){border-left-color:#5b334b;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .stat.stat:nth-child(6n+3){border-left-color:#5b334b;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .stat.stat:nth-child(6n+4){border-left-color:#6b4a5c;border-top-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .stat.stat:nth-child(6n+5){border-left-color:#8b3e52;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .stat.stat:nth-child(6n+6){border-left-color:#8b3e52;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard:nth-child(6n+1){border-left-color:#5b334b;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard:nth-child(6n+2){border-left-color:#5b334b;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard:nth-child(6n+3){border-left-color:#5b334b;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard:nth-child(6n+4){border-left-color:#6b4a5c;border-top-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard:nth-child(6n+5){border-left-color:#8b3e52;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard:nth-child(6n+6){border-left-color:#8b3e52;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .stat.stat:nth-child(8n+1){border-left-color:#703146}
+:global(:where(html[data-theme="dark"])) .stat.stat:nth-child(8n+2){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .stat.stat:nth-child(8n+3){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .stat.stat:nth-child(8n+4){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .stat.stat:nth-child(8n+5){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .stat.stat:nth-child(8n+6){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .stat.stat:nth-child(8n+7){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .stat.stat:nth-child(8n+8){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard:nth-child(8n+1){border-left-color:#703146}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard:nth-child(8n+2){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard:nth-child(8n+3){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard:nth-child(8n+4){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard:nth-child(8n+5){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard:nth-child(8n+6){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard:nth-child(8n+7){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard:nth-child(8n+8){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .stat.stat.stat:nth-child(8n+1){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .stat.stat.stat:nth-child(8n+2){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .stat.stat.stat:nth-child(8n+3){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .stat.stat.stat:nth-child(8n+4){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .stat.stat.stat:nth-child(8n+5){border-left-color:#703146}
+:global(:where(html[data-theme="dark"])) .stat.stat.stat:nth-child(8n+6){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .stat.stat.stat:nth-child(8n+7){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .stat.stat.stat:nth-child(8n+8){border-left-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard.soalCard:nth-child(8n+1){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard.soalCard:nth-child(8n+2){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard.soalCard:nth-child(8n+3){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard.soalCard:nth-child(8n+4){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard.soalCard:nth-child(8n+5){border-left-color:#703146}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard.soalCard:nth-child(8n+6){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard.soalCard:nth-child(8n+7){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .soalCard.soalCard.soalCard:nth-child(8n+8){border-left-color:#6b4a5c;background:#34202c}
