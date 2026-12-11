@@ -115,7 +115,7 @@ export default function DetailTugasPage() {
       {node}
       <Link href="/guru/tugas" className={ui.back}>
         <Icon name="back" />
-        Kembali ke Tugas
+        Kembali
       </Link>
       <div className={ui.detailHead}>
         <div>
