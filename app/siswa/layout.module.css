@@ -338,3 +338,106 @@
   border-bottom: 1px solid #d8c6cf;
   box-shadow: 0 4px 18px rgba(15, 23, 42, 0.05);
 }
+
+/* desain-baru */
+@media screen and (min-width:1024px){
+.shell{--sisi:#703146;--isi:#fff;background:var(--sisi)}
+:global(html[data-theme="dark"]) .shell{--sisi:#4a2a3c;--isi:#241b22}
+.shell .sidebar :is(.navItem,.subItem){width:calc(100% - 14px);margin:0 14px 4px 0;color:#fff}
+.shell .sidebar :is(.navItem,.subItem):hover{background:rgb(255 255 255/12%)}
+.shell .sidebar :is(.navActive,.subActive),.shell .sidebar :is(.navActive,.subActive):hover{position:relative;width:100%;margin-right:0;border-radius:999px 0 0 999px;background:var(--isi);color:var(--sisi);box-shadow:none}
+.shell .sidebar :is(.navActive,.subActive)::before,.shell .sidebar :is(.navActive,.subActive)::after{content:"";position:absolute;left:auto;right:0;width:20px;height:20px;pointer-events:none}
+.shell .sidebar :is(.navActive,.subActive)::before{top:-20px;bottom:auto;background:radial-gradient(circle at 0 0,transparent 20px,var(--isi) 20.5px)}
+.shell .sidebar :is(.navActive,.subActive)::after{top:auto;bottom:-20px;background:radial-gradient(circle at 0 100%,transparent 20px,var(--isi) 20.5px)}
+.shell .sidebar{border:0;background:var(--sisi);box-shadow:none;padding-right:0}
+.shell .brandRow{margin-right:0;border:0}
+.shell .brandText strong,.shell .brandText small,.shell .dotsBtn{color:#fff}
+.shell .profileRow{margin-right:16px}
+.shell .main{margin:14px 14px 14px 0;min-height:calc(100vh - 28px);border-radius:28px;background:var(--isi)}
+.shell .topbar{border-radius:28px 28px 0 0;background:var(--isi);box-shadow:none}
+.shell .content{background:transparent}
+.shell .nav{margin:0;padding:20px 0}
+.shell .sidebar .logout{margin-right:14px;background:#fff}
+}
+
+/* desain-rapi */
+@media screen and (min-width:1024px){
+.shell{--teks:#703146}
+:global(html[data-theme="dark"]) .shell{--teks:#fff}
+.shell .sidebar :is(.navActive,.subActive),.shell .sidebar :is(.navActive,.subActive):hover{width:100%!important;margin-right:0!important;border:0!important;border-radius:999px 0 0 999px!important;background:var(--isi)!important;color:var(--teks)!important;box-shadow:none!important}
+.shell .sidebar :is(.navActive,.subActive) *{color:var(--teks)!important}
+.shell .main{margin-bottom:0!important;min-height:calc(100vh - 14px)!important;border-radius:28px 28px 0 0!important}
+}
+
+/* seragam-v1 */
+.topDots{display:none;flex:0 0 38px;align-items:center;justify-content:center;width:38px;height:38px;margin:0;padding:0;border:1px solid var(--border,#d8c6cf);border-radius:10px;background:transparent;color:var(--primary,#703146);cursor:pointer;transition:background 160ms ease,transform 160ms ease}
+@media (min-width:1024px){.topDots{display:inline-flex}}
+.topDots:hover{background:var(--primary-soft,#f0e7eb)}
+.topDots:active{transform:scale(.96)}
+.topDots:focus-visible{outline:2px solid #8b3e52;outline-offset:2px}
+:global(html[data-theme="dark"]) .topDots{border-color:#674d60;background:#382833;color:#f4f6ef}
+/* seragam-v2 */
+.topbar{align-items:center}
+.topDots{align-self:center;margin:0 14px 0 6px}
+.topbar .pageTitle{margin:0;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* seragam-v3 */
+.sidebar, .sidebar *{scrollbar-width:none;-ms-overflow-style:none}
+.sidebar::-webkit-scrollbar, .sidebar *::-webkit-scrollbar{display:none;width:0;height:0}
+/* seragam-v4 */
+.sidebar .profileRow .profileCard{border-radius:12px;border:1px solid #d8c6cf !important;background:#f8f2f5 !important;color:#3b2635 !important;box-shadow:none}
+.sidebar .profileRow .profileCard .avatar{width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:linear-gradient(135deg,#e7b5c6,#8b3e52);color:#fff;font-size:12px;font-weight:700}
+.sidebar .profileRow .profileCard .profileRole,.sidebar .profileRow .profileCard .profileInfo small{margin:0;color:inherit !important;font-size:13px;font-weight:600;line-height:1.2}
+:global(html[data-theme="dark"]) .sidebar .profileRow .profileCard{border-color:rgba(255,255,255,.2) !important;background:rgba(255,255,255,.07) !important;color:#f4f6ef !important}
+:global(html[data-theme="dark"]) .sidebar .profileRow .profileCard .profileRole,:global(html[data-theme="dark"]) .sidebar .profileRow .profileCard .profileInfo small{color:#f4f6ef !important}
+/* seragam-v5 */
+.sidebar .profileRow .profileCard{display:flex;align-items:center;gap:0;min-height:56px;padding:10px 12px;border-radius:12px;border:1px solid #d8c6cf !important;background:#f8f2f5 !important;box-shadow:none}
+.sidebar .profileRow .profileCard .avatar{display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:linear-gradient(135deg,#e7b5c6,#8b3e52);color:#fff;font-size:12px;font-weight:700}
+:global(html[data-theme="dark"]) .sidebar .profileRow .profileCard{border-color:rgba(255,255,255,.22) !important;background:rgba(255,255,255,.08) !important}
+/* seragam-v6 */
+.sidebar .profileRow{display:flex !important;align-items:center;justify-content:flex-start;margin-top:0;margin-bottom:18px !important;padding:0 4px}
+.sidebar .profileRow .profileCard{display:flex !important;align-items:center;justify-content:center;flex:0 0 auto !important;width:auto !important;min-height:0 !important;margin:0 !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important}
+.sidebar .profileRow .profileCard .avatar{display:flex !important;align-items:center;justify-content:center;width:44px !important;height:44px !important;flex:0 0 44px !important;border-radius:50% !important;background:linear-gradient(135deg,#e7b5c6,#8b3e52) !important;color:#fff !important;font-size:14px !important;font-weight:700 !important;box-shadow:0 0 0 2px rgba(139,62,82,.25)}
+:global(html[data-theme="dark"]) .sidebar .profileRow .profileCard{border:0 !important;background:transparent !important;box-shadow:none !important}
+:global(html[data-theme="dark"]) .sidebar .profileRow .profileCard .avatar{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+/* seragam-v7 */
+.sidebar .profileRow{display:none !important}
+.sidebar{background:linear-gradient(180deg,#2e1b2a,#3a2233) !important;border-color:rgba(255,255,255,.08) !important}
+/* seragam-v8 */
+.sidebar{--sb-warna:#7a2b4d;background:var(--sb-warna) !important;border-color:rgba(255,255,255,.10) !important}
+:global(html[data-theme="dark"]) .sidebar{background:var(--sb-warna) !important}
+/* seragam-v9 */
+:global(html[data-theme="dark"]) .sidebar{--sb-warna:#3b2838;background:#3b2838 !important;border-color:rgba(255,255,255,.08) !important}
+/* seragam-v10 */
+.sidebar{display:flex !important;flex-direction:column;min-height:100vh;box-sizing:border-box}
+.sidebar .nav{flex:1 1 auto;min-height:0}
+.sidebar .logout{margin-top:auto !important}
+/* samakan-admin-v1 */
+.topbar{height:64px}
+.brandRow{height:64px}
+.brand{height:64px}
+.shellMini .brandRow{height:64px}
+/* gelap-v1 */
+:global(:where(html[data-theme="dark"])) .sidebar{background:#34202c}
+:global(:where(html[data-theme="dark"])) .profileCard{border-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .navItem{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .navItem:hover{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .logout{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .logout:hover{background:#34202c}
+:global(:where(html[data-theme="dark"])) .skeletonShell>aside{background:#34202c}
+:global(:where(html[data-theme="dark"])) .skeletonMain header{background:#34202c}
+:global(:where(html[data-theme="dark"])) .bellButton{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .bellDot{border-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .profileRow .profileCard{background:#34202c}
+:global(:where(html[data-theme="dark"])) .dotsBtn{background:#34202c}
+:global(:where(html[data-theme="dark"])) .userChip{background:#34202c}
+:global(:where(html[data-theme="dark"])) .confirmModal{background:#34202c}
+:global(:where(html[data-theme="dark"])) .btnCancel{background:#34202c}
+:global(:where(html[data-theme="dark"])) .logout{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .logout:hover{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .wrapper{background:#34202c}
+:global(:where(html[data-theme="dark"])) .header{background:#34202c;border-bottom-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .shell .sidebar .logout{background:#34202c}
+:global(:where(html[data-theme="dark"])) .topDots{border-color:#6b4a5c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .topDots:hover{background:#34202c}
+:global(:where(html[data-theme="dark"])) .sidebar .profileRow .profileCard{border-color:#6b4a5c;background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .sidebar .profileRow .profileCard{border-color:#6b4a5c;background:#34202c}
