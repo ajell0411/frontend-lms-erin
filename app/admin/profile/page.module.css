@@ -78,3 +78,16 @@
 }
 .formCard>button,.save{background:#703146;border-color:#703146;box-shadow:none}
 .formCard>button:hover:not(:disabled),.save:hover:not(:disabled){background:#3c2338;transform:translateY(-1px)}
+
+/* dark-fix-v1 */
+:global(html[data-theme="dark"]) .title{color:#f8eef3 !important}
+:global(html[data-theme="dark"]) .subtitle{color:#d8c6cf !important}
+:global(html[data-theme="dark"]) :is(.profileCard,.dataCard,.formCard){background:#30212d !important;border-color:#674d60 !important;color:#f1f5ea !important}
+:global(html[data-theme="dark"]) .profileCard h2{color:#ffffff !important}
+:global(html[data-theme="dark"]) .username{color:#e8d1dc !important}
+:global(html[data-theme="dark"]) :is(.dataCard,.formCard) h2{color:#f8eef3 !important;border-bottom-color:#674d60 !important}
+:global(html[data-theme="dark"]) .fields label>span{color:#d8c6cf !important}
+:global(html[data-theme="dark"]) :is(.fields,.formGrid) input{background:#241b22 !important;border-color:#674d60 !important;color:#f1f5ea !important}
+:global(html[data-theme="dark"]) .fields input:hover{background:#382833 !important}
+:global(html[data-theme="dark"]) .formGrid label{color:#e8d1dc !important}
+:global(html[data-theme="dark"]) .formGrid input:focus{border-color:#e8d1dc !important}
