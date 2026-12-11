@@ -130,7 +130,7 @@ export default function DetailTugasSiswaPage() {
 
     <Card className={styles.submitCard}>
       <h2><span aria-hidden="true">⇧</span>Area Pengumpulan</h2>
-      {isOverdue ? <div className={styles.overdueNotice} role="status"><strong>Tenggat tugas sudah lewat.</strong><span>Pengumpulan tugas ini sudah ditutup.</span><Link href="/siswa/tugas">Kembali ke daftar tugas</Link></div> : hasSubmission && !editing ? <div className={styles.submitted}>
+      {isOverdue ? <div className={styles.overdueNotice} role="status"><strong>Tenggat tugas sudah lewat.</strong><span>Pengumpulan tugas ini sudah ditutup.</span><Link href="/siswa/tugas">Kembali</Link></div> : hasSubmission && !editing ? <div className={styles.submitted}>
         <div className={styles.submittedStatus}><Badge variant="success">SUDAH DIKUMPULKAN</Badge><span>{formatDate(task.pengumpulan?.dikumpulkan_at)}</span></div>
         <p><strong>File:</strong> {(task.pengumpulan?.files?.length ? task.pengumpulan.files.join(", ") : task.pengumpulan?.nama_file) || "File terkumpul"}</p>
         {task.pengumpulan?.nilai !== undefined && <p><strong>Nilai:</strong> {task.pengumpulan.nilai}</p>}
