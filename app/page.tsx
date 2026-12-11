@@ -4,25 +4,41 @@ import { useCallback, useEffect, useRef, useState, type KeyboardEvent } from "re
 import Image from "next/image";
 import Reveal from "./components/Reveal";
 import LoginModal from "./components/LoginModal";
+import KegiatanShowcase from "./components/KegiatanShowcase";
+import FiturShowcase from "./components/FiturShowcase";
+import AlurShowcase from "./components/AlurShowcase";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import styles from "./page.module.css";
 
+const manfaat = [
+  { icon: "\u{1F393}", title: "Untuk Siswa", desc: "Temukan materi, tenggat tugas, asesmen, dan hasil belajar yang tersedia untuk akunmu." },
+  { icon: "\u{1F469}\u{200D}\u{1F3EB}", title: "Untuk Guru", desc: "Bagikan materi, kelola tugas, siapkan asesmen, dan ikuti perkembangan kelas." },
+  { icon: "\u{1F3EB}", title: "Untuk Sekolah", desc: "Dukung kegiatan akademik dengan pengelolaan kelas dan informasi pembelajaran yang terpusat." },
+];
+
 const fitur = [
-  { icon: "\u{1F4DA}", title: "Materi Lengkap", desc: "Akses materi pembelajaran interaktif, slide presentasi, dokumen PDF, dan video pembelajaran kapan pun dibutuhkan." },
-  { icon: "\u{1F4DD}", title: "Tugas & Kuis", desc: "Pengumpulan tugas secara online dengan tenggat waktu jelas dan sistem pengerjaan kuis real-time." },
-  { icon: "\u{1F4CA}", title: "Rekap Nilai", desc: "Perhitungan rata-rata nilai, tugas, dan evaluasi semester secara otomatis dengan visualisasi data yang transparan." },
-  { icon: "\u{1F464}", title: "Manajemen Akun", desc: "Otoritas terpusat untuk profil siswa, wali kelas, guru, hingga kepala sekolah secara terstruktur." },
+  { icon: "\u{1F4DA}", title: "Materi Pembelajaran", desc: "Akses bahan belajar dan referensi yang dibagikan guru di kelas." },
+  { icon: "\u{1F4DD}", title: "Tugas dan Tenggat", desc: "Lihat instruksi, batas pengumpulan, dan kumpulkan tugas secara online." },
+  { icon: "\u{2705}", title: "Kuis dan Asesmen", desc: "Ikuti kuis atau ujian yang disediakan untuk kegiatan belajar." },
+  { icon: "\u{1F4CA}", title: "Rekap Nilai", desc: "Pantau hasil belajar dan nilai yang telah dibagikan oleh guru." },
+  { icon: "\u{1F465}", title: "Manajemen Akun", desc: "Kelola akun sesuai peran dan kewenangan di lingkungan sekolah." },
 ];
 
 const alur = [
-  { step: 1, title: "Login Akun", desc: "Masuk memakai akun yang dibuatkan admin sekolah (email/username dan password)." },
-  { step: 2, title: "Pilih Kelas", desc: "Masuk ke kelas mata pelajaran sesuai jadwal dan bimbingan guru." },
-  { step: 3, title: "Pelajari Materi", desc: "Akses modul, ringkasan, rekaman video, serta forum tanya jawab." },
-  { step: 4, title: "Kerjakan Tugas", desc: "Kirimkan jawaban lewat sistem evaluasi kuis maupun tugas tertulis." },
-  { step: 5, title: "Cek Nilai", desc: "Lihat grafik nilai dan dapatkan feedback akademik langsung dari pengajar." },
+  { step: 1, title: "Login Akun", desc: "Masuk menggunakan akun yang diberikan oleh sekolah." },
+  { step: 2, title: "Pilih Kelas", desc: "Buka kelas dan mata pelajaran yang tersedia untukmu." },
+  { step: 3, title: "Pelajari Materi", desc: "Baca bahan belajar yang dibagikan guru." },
+  { step: 4, title: "Kerjakan Tugas atau Asesmen", desc: "Ikuti instruksi dan tenggat yang tercantum di kelas." },
+  { step: 5, title: "Pantau Hasil", desc: "Lihat hasil belajar yang telah tersedia di akunmu." },
 ];
 
-const fiturDir = ["up", "zoom", "zoom", "up"] as const;
+const kegiatan = [
+  { icon: "\u{1F4DA}", title: "Materi", desc: "Mulai dari bahan belajar yang dibagikan guru.", meta: "01 / PELAJARI" },
+  { icon: "\u{1F4DD}", title: "Tugas", desc: "Pahami instruksi, siapkan jawaban, lalu kumpulkan sebelum tenggat.", meta: "02 / KERJAKAN" },
+  { icon: "\u{2705}", title: "Kuis", desc: "Uji pemahaman melalui asesmen yang tersedia di kelas.", meta: "03 / EVALUASI" },
+  { icon: "\u{1F4C8}", title: "Hasil", desc: "Tinjau nilai dan umpan balik yang telah dibagikan.", meta: "04 / TINJAU" },
+];
+
 const alurDir = ["left", "up", "zoom", "up", "right"] as const;
 
 export default function LandingPage() {
@@ -30,8 +46,14 @@ export default function LandingPage() {
   const [groupPhotoZoomed, setGroupPhotoZoomed] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [loginOpen, setLoginOpen] = useState(false);
+  const [carouselIndex, setCarouselIndex] = useState(0);
+  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const groupPhotoRef = useRef<HTMLDivElement>(null);
+  const heroImageRef = useRef<HTMLDivElement>(null);
   const progressRef = useRef<HTMLDivElement>(null);
+  const journeySectionRef = useRef<HTMLElement>(null);
+  const journeyTrackRef = useRef<HTMLDivElement>(null);
+  const carouselRef = useRef<HTMLDivElement>(null);
   const closeLogin = useCallback(() => setLoginOpen(false), []);
 
   // Scroll halus untuk klik menu (#tentang, #fitur, dst.)
@@ -56,12 +78,35 @@ export default function LandingPage() {
           const p = max > 0 ? Math.min(window.scrollY / max, 1) : 0;
           progressRef.current.style.transform = `scaleX(${p})`;
         }
+        if (heroImageRef.current && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+          heroImageRef.current.style.setProperty("--parallax-y", `${Math.min(window.scrollY * 0.035, 24)}px`);
+        }
+        const journey = journeySectionRef.current;
+        const track = journeyTrackRef.current;
+        if (journey && track) {
+          const isMobile = window.matchMedia("(max-width: 768px)").matches;
+          if (!isMobile) {
+            const travel = Math.max(track.scrollWidth - window.innerWidth, 0);
+            journey.style.height = `${window.innerHeight + travel}px`;
+            const rect = journey.getBoundingClientRect();
+            const scrollRange = Math.max(journey.offsetHeight - window.innerHeight, 1);
+            const progress = Math.max(0, Math.min(-rect.top / scrollRange, 1));
+            track.style.transform = `translate3d(${-travel * progress}px, 0, 0)`;
+          } else {
+            journey.style.height = "auto";
+            track.style.transform = "none";
+          }
+        }
         ticking = false;
       });
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll);
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -117,12 +162,17 @@ export default function LandingPage() {
 
             <Reveal direction="down" delay={150} once>
               <div className={styles.rightGroup}>
-                <nav className={styles.nav}>
-                  <a href="#tentang">Tentang</a>
-                  <a href="#fitur">Fitur</a>
-                  <a href="#alur">Alur</a>
-                  <a href="#kontak">Kontak &amp; Bantuan</a>
+                <nav id="landing-navigation" className={`${styles.nav} ${mobileMenuOpen ? styles.navOpen : ""}`} aria-label="Navigasi utama">
+                  <a href="#tentang" onClick={() => setMobileMenuOpen(false)}>Tentang</a>
+                  <a href="#manfaat" onClick={() => setMobileMenuOpen(false)}>Manfaat</a>
+                  <a href="#fitur" onClick={() => setMobileMenuOpen(false)}>Fitur</a>
+                  <a href="#alur" onClick={() => setMobileMenuOpen(false)}>Cara Kerja</a>
+                  <a href="#faq" onClick={() => setMobileMenuOpen(false)}>FAQ</a>
+                  <a href="#kontak" onClick={() => setMobileMenuOpen(false)}>Kontak</a>
                 </nav>
+                <button type="button" className={styles.mobileMenuBtn} aria-label={mobileMenuOpen ? "Tutup menu" : "Buka menu"} aria-expanded={mobileMenuOpen} aria-controls="landing-navigation" onClick={() => setMobileMenuOpen((open) => !open)}>
+                  <span /><span /><span />
+                </button>
                 <ThemeToggle />
                 <button type="button" className={styles.btnPrimary} onClick={() => setLoginOpen(true)}>Login</button>
               </div>
@@ -140,32 +190,33 @@ export default function LandingPage() {
 
               <Reveal direction="zoom" delay={120}>
                 <h1 className={styles.heroTitle}>
-                  <span>E-CLASS</span>
+                  <span>Belajar dan Kelola</span>
                   <br />
-                  <span className={styles.heroAccent}>Platform Pembelajaran</span>
+                  <span className={styles.heroAccent}>Kelas dalam</span>
                   <br />
-                  <span>Digital Terpadu</span>
+                  <span>Satu Tempat</span>
                 </h1>
               </Reveal>
 
               <Reveal direction="up" delay={280}>
                 <p className={styles.heroDesc}>
-                  Solusi cerdas untuk mengelola materi kursus, tugas harian, ujian
-                  online terintegrasi, dan evaluasi hasil belajar secara
-                  transparan serta real-time dalam satu ekosistem terpadu.
+                  E-CLASS membantu siswa dan guru mengakses materi, mengelola tugas,
+                  mengikuti asesmen, dan melihat informasi pembelajaran melalui satu
+                  platform yang mudah digunakan.
                 </p>
               </Reveal>
 
               <Reveal direction="zoom" delay={440}>
                 <div className={styles.heroActions}>
-                  <button type="button" className={styles.btnPrimary} onClick={() => setLoginOpen(true)}>Mulai Sekarang</button>
-                  <a href="#fitur" className={styles.btnOutline}>Pelajari Lebih Lanjut</a>
+                  <button type="button" className={styles.btnPrimary} onClick={() => setLoginOpen(true)}>Login</button>
+                  <a href="#fitur" className={styles.btnOutline}>Lihat Fitur</a>
                 </div>
               </Reveal>
             </div>
 
             <Reveal direction="right" delay={200} duration={1100}>
               <div
+                ref={heroImageRef}
                 {...clickable("hero", styles.heroImageWrap, styles.popHero)}
                 aria-label="Foto ilustrasi E-CLASS, klik untuk animasi"
               >
@@ -186,52 +237,52 @@ export default function LandingPage() {
           </div>
         </section>
 
-        {/* Fitur Utama */}
-        <section id="fitur" className={`${styles.sectionWrap} ${styles.fiturBg}`}>
+        {/* Manfaat untuk setiap pengguna */}
+        <section id="manfaat" className={`${styles.sectionWrap} ${styles.audienceSection}`}>
           <div className={styles.container}>
-            <Reveal direction="down"><p className={styles.eyebrow}>Solusi Belajar Digital</p></Reveal>
-            <Reveal direction="up" delay={100}><h2 className={styles.sectionTitle}>Fitur Utama E-CLASS</h2></Reveal>
-            <Reveal direction="up" delay={200}>
-              <p className={styles.sectionDesc}>
-                Dirancang khusus untuk mempermudah kegiatan belajar, mengajar, serta
-                pengawasan hasil akademik secara menyeluruh.
-              </p>
-            </Reveal>
-
-            <div className={styles.cardGrid}>
-              {fitur.map((f, index) => (
-                <Reveal key={f.title} direction={fiturDir[index % fiturDir.length]} delay={index * 130} className={styles.cardReveal}>
-                  <div {...clickable(`fitur-${f.title}`, styles.card, styles.cardActive)}>
-                    <div className={styles.cardIcon}>{f.icon}</div>
-                    <h3 className={styles.cardTitle}>{f.title}</h3>
-                    <p className={styles.cardDesc}>{f.desc}</p>
-                  </div>
+            <Reveal direction="down"><p className={styles.eyebrow}>Satu Platform, Banyak Peran</p></Reveal>
+            <Reveal direction="up" delay={100}><h2 className={styles.sectionTitle}>Dirancang untuk Kegiatan Belajar Bersama</h2></Reveal>
+            <Reveal direction="up" delay={180}><p className={styles.sectionDesc}>Setiap pengguna mendapat ruang yang sesuai dengan perannya dalam pembelajaran.</p></Reveal>
+            <div className={styles.audienceGrid}>
+              {manfaat.map((item, index) => (
+                <Reveal key={item.title} direction={index === 0 ? "left" : index === 2 ? "right" : "up"} delay={index * 120} className={styles.cardReveal}>
+                  <article className={styles.audienceCard}>
+                    <span className={styles.audienceIcon} aria-hidden="true">{item.icon}</span>
+                    <h3>{item.title}</h3><p>{item.desc}</p><span className={styles.audienceLine} aria-hidden="true" />
+                  </article>
                 </Reveal>
               ))}
             </div>
           </div>
         </section>
 
-        {/* Alur Penggunaan */}
-        <section id="alur" className={`${styles.sectionWrap} ${styles.alurBg}`}>
-          <div className={styles.container}>
-            <Reveal direction="down"><p className={styles.eyebrow}>Panduan Pengguna</p></Reveal>
-            <Reveal direction="up" delay={100}><h2 className={styles.sectionTitle}>Alur Penggunaan E-CLASS</h2></Reveal>
-            <Reveal direction="up" delay={200}>
-              <p className={styles.sectionDesc}>
-                5 tahapan mudah untuk memulai dan memaksimalkan proses kegiatan
-                belajar mengajar.
-              </p>
-            </Reveal>
+        <FiturShowcase items={fitur} />
+        <AlurShowcase items={alur} />
 
-            <div className={`${styles.cardGrid} ${styles.cardGridAlur}`}>
-              {alur.map((s, index) => (
-                <Reveal key={s.step} direction={alurDir[index % alurDir.length]} delay={index * 120} className={styles.cardReveal}>
-                  <div {...clickable(`alur-${s.step}`, styles.card, styles.cardActive)}>
-                    <div className={styles.stepNumber}>{s.step}</div>
-                    <h3 className={styles.cardTitle}>{s.title}</h3>
-                    <p className={styles.cardDesc}>{s.desc}</p>
-                  </div>
+
+        <KegiatanShowcase items={kegiatan} />
+
+        {/* Persiapan sebelum login */}
+        
+
+        {/* Pertanyaan yang sering diajukan */}
+        <section id="faq" className={`${styles.sectionWrap} ${styles.faqBg}`}>
+          <div className={styles.container}>
+            <Reveal direction="down"><p className={styles.eyebrow}>Pusat Bantuan</p></Reveal>
+            <Reveal direction="up" delay={100}><h2 className={styles.sectionTitle}>Pertanyaan Umum</h2></Reveal>
+            <div className={styles.faqList}>
+              {[
+                { q: "Bagaimana cara masuk ke E-CLASS?", a: "Pilih Login, lalu masukkan username atau email dan kata sandi akun yang diberikan oleh sekolah." },
+                { q: "Bagaimana cara menemukan kelas saya?", a: "Setelah masuk, buka dashboard atau halaman kelas untuk melihat kelas yang tersedia bagi akunmu." },
+                { q: "Di mana saya bisa melihat materi dan tugas?", a: "Pilih kelas, lalu buka bagian materi atau tugas. Ikuti instruksi dan tenggat yang tercantum." },
+                { q: "Apa yang saya perlukan untuk mulai belajar?", a: "Gunakan akun dari sekolah dan perangkat yang terhubung ke internet." },
+                { q: "Saya belum memiliki akun atau lupa kata sandi. Apa yang harus dilakukan?", a: "Hubungi admin sekolah agar akun atau aksesmu dapat dibantu." },
+              ].map((item, index) => (
+                <Reveal key={item.q} direction="up" delay={index * 90}>
+                  <details className={styles.faqItem}>
+                    <summary>{item.q}</summary>
+                    <p>{item.a}</p>
+                  </details>
                 </Reveal>
               ))}
             </div>
@@ -244,14 +295,13 @@ export default function LandingPage() {
             <Reveal direction="left">
               <div>
                 <span className={styles.badge}>Terobosan Edukasi Digital</span>
-                <h3 className={styles.ctaTitle}>Nikmati Kemudahan Belajar Bersama E-CLASS</h3>
+                <h3 className={styles.ctaTitle}>Siap Melanjutkan Kegiatan Belajar?</h3>
                 <p className={styles.ctaText}>
-                  Tingkatkan efektivitas pembelajaran jarak jauh maupun tatap muka
-                  langsung dengan teknologi pendidikan yang ramah pengguna, cepat,
-                  dan aman.
+                  Masuk ke E-CLASS untuk membuka kelas, materi, tugas, dan asesmen
+                  yang tersedia untuk akunmu.
                 </p>
                 <button type="button" className={styles.btnPrimary} style={{ marginTop: 24, display: "inline-block", border: 0, cursor: "pointer", font: "inherit" }} onClick={() => setLoginOpen(true)}>
-                  Masuk ke Kelas
+                  Login ke E-CLASS
                 </button>
               </div>
             </Reveal>
@@ -312,10 +362,10 @@ export default function LandingPage() {
                 <div>
                   <h4 className={styles.footerHeading}>Profil</h4>
                   <ul className={styles.footerList}>
-                    <li>Tentang Kami</li>
-                    <li>Visi &amp; Misi</li>
-                    <li>Dewan Guru &amp; Tim</li>
-                    <li>Karir Pengajar</li>
+                    <li><a href="#tentang">Tentang E-CLASS</a></li>
+                    <li><a href="#manfaat">Untuk siapa</a></li>
+                    <li><a href="#persiapan">Cara memulai</a></li>
+                    <li><a href="#faq">Pusat bantuan</a></li>
                   </ul>
                 </div>
               </Reveal>
@@ -324,10 +374,10 @@ export default function LandingPage() {
                 <div>
                   <h4 className={styles.footerHeading}>Fitur</h4>
                   <ul className={styles.footerList}>
-                    <li>Manajemen Modul</li>
-                    <li>Bank Soal &amp; Kuis</li>
-                    <li>Rekapitulasi Nilai</li>
-                    <li>Panduan Sistem</li>
+                    <li><a href="#fitur">Materi dan modul</a></li>
+                    <li><a href="#fitur">Tugas dan asesmen</a></li>
+                    <li><a href="#fitur">Rekap nilai</a></li>
+                    <li><a href="#alur">Alur penggunaan</a></li>
                   </ul>
                 </div>
               </Reveal>
