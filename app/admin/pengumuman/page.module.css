@@ -103,3 +103,144 @@
 /* garis-biru-admin */
 .heading.heading{position:relative;padding-left:14px}
 .heading.heading::before{content:"";position:absolute;left:0;top:2px;bottom:2px;width:4px;border-radius:4px;background:linear-gradient(180deg,#703146,#703146)}
+
+/* dark-fix-v1 */
+:global(html[data-theme="dark"]) .title{color:#f8eef3 !important}
+:global(html[data-theme="dark"]) .subtitle,:global(html[data-theme="dark"]) .count{color:#d8c6cf !important}
+:global(html[data-theme="dark"]) .searchField input{background:#30212d !important;border-color:#674d60 !important;color:#f1f5ea !important}
+:global(html[data-theme="dark"]) .secondaryButton{background:#30212d !important;border-color:#674d60 !important;color:#f2e8ed !important}
+:global(html[data-theme="dark"]) .card.card.card.card{background:#30212d !important;border-top-color:#674d60 !important;border-right-color:#674d60 !important;border-bottom-color:#674d60 !important;color:#f1f5ea !important}
+:global(html[data-theme="dark"]) .card :is(.cardTop,.cardTools,.cardTitle,.metaRow,.stats){background:transparent !important}
+:global(html[data-theme="dark"]) .card .cardTitle{color:#f8eef3 !important}
+:global(html[data-theme="dark"]) .card .metaRow{border-bottom-color:#674d60 !important;color:#d8c6cf !important}
+:global(html[data-theme="dark"]) .card .metaRow strong,:global(html[data-theme="dark"]) .card .stats strong{color:#ffffff !important}
+:global(html[data-theme="dark"]) .card .stats{color:#d8c6cf !important}
+:global(html[data-theme="dark"]) .card .code{background:#523545 !important;color:#f2e8ed !important}
+:global(html[data-theme="dark"]) .card .cardTools button{background:transparent !important;color:#d8c6cf !important}
+:global(html[data-theme="dark"]) .card .cardTools button:hover{background:#523545 !important;color:#ffffff !important}
+:global(html[data-theme="dark"]) .card .cardLink{background:#523545 !important;color:#f2e8ed !important}
+:global(html[data-theme="dark"]) .card .cardLink:hover{background:#674d60 !important}
+:global(html[data-theme="dark"]) .state{background:#30212d !important;border-color:#674d60 !important;color:#d8c6cf !important}
+:global(html[data-theme="dark"]) .state strong{color:#f8eef3 !important}
+:global(html[data-theme="dark"]) .modal{background:#30212d !important;border-color:#674d60 !important}
+:global(html[data-theme="dark"]) .modalHeader{background:#382833 !important;border-bottom-color:#674d60 !important}
+:global(html[data-theme="dark"]) .modalHeader h2{color:#f8eef3 !important}
+:global(html[data-theme="dark"]) .modalHeader p{color:#d8c6cf !important}
+:global(html[data-theme="dark"]) .close{color:#d8c6cf !important}
+:global(html[data-theme="dark"]) .field{color:#e8d1dc !important}
+:global(html[data-theme="dark"]) .field span{color:#b99aa9 !important}
+:global(html[data-theme="dark"]) .field input{background:#241b22 !important;border-color:#674d60 !important;color:#f1f5ea !important}
+:global(html[data-theme="dark"]) .popover{background:#382833 !important;border-color:#674d60 !important;color:#f1f5ea !important}
+:global(html[data-theme="dark"]) .popover button{background:#30212d !important;border-color:#674d60 !important;color:#f2e8ed !important}
+:global(html[data-theme="dark"]) .popover .popoverDanger{background:#703146 !important;border-color:#703146 !important;color:#ffffff !important}
+
+
+/* gelap-v1 */
+:global(:where(html[data-theme="dark"])) .page{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .backLink{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .backLink span{background:#34202c}
+:global(:where(html[data-theme="dark"])) .title{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .subtitle{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .item{border-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .item:hover{border-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .icon{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .icon_mengubah{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .icon_menghapus{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .itemText strong{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .itemText small{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .state{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .error{border-color:#6b4a5c;background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .loadMore{border-color:#6b4a5c;background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .loadMore:hover{background:#34202c}
+:global(:where(html[data-theme="dark"])) .backLink{border-color:#6b4a5c;background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .filterBtn{border-color:#6b4a5c;background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .filterBtn:hover{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .assessmentCard,:global(:where(html[data-theme="dark"])) .taskCard,:global(:where(html[data-theme="dark"])) .materialCard,:global(:where(html[data-theme="dark"])) .feedCard,:global(:where(html[data-theme="dark"])) .assessmentCard:nth-child(3n+2),:global(:where(html[data-theme="dark"])) .taskCard:nth-child(3n+2),:global(:where(html[data-theme="dark"])) .materialCard:nth-child(3n+2),:global(:where(html[data-theme="dark"])) .assessmentCard:nth-child(3n),:global(:where(html[data-theme="dark"])) .taskCard:nth-child(3n),:global(:where(html[data-theme="dark"])) .materialCard:nth-child(3n){border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard:nth-child(4n+1){background:#34202c}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard:nth-child(4n+2){background:#34202c}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard:nth-child(4n+3){background:#34202c}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard:nth-child(4n+4){background:#34202c}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard:nth-child(4n+1){background:#34202c}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard:nth-child(4n+2){background:#34202c}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard:nth-child(4n+3){background:#34202c}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard:nth-child(4n+4){background:#34202c}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard:nth-child(6n+1){border-left-color:#5b334b;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard:nth-child(6n+2){border-left-color:#5b334b;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard:nth-child(6n+3){border-left-color:#5b334b;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard:nth-child(6n+4){border-left-color:#6b4a5c;border-top-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard:nth-child(6n+5){border-left-color:#8b3e52;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard:nth-child(6n+6){border-left-color:#8b3e52;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard:nth-child(6n+1){border-left-color:#5b334b;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard:nth-child(6n+2){border-left-color:#5b334b;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard:nth-child(6n+3){border-left-color:#5b334b;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard:nth-child(6n+4){border-left-color:#6b4a5c;border-top-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard:nth-child(6n+5){border-left-color:#8b3e52;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard:nth-child(6n+6){border-left-color:#8b3e52;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard:nth-child(8n+1){border-left-color:#703146}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard:nth-child(8n+2){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard:nth-child(8n+3){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard:nth-child(8n+4){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard:nth-child(8n+5){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard:nth-child(8n+6){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard:nth-child(8n+7){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard:nth-child(8n+8){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard:nth-child(8n+1){border-left-color:#703146}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard:nth-child(8n+2){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard:nth-child(8n+3){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard:nth-child(8n+4){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard:nth-child(8n+5){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard:nth-child(8n+6){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard:nth-child(8n+7){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard:nth-child(8n+8){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard.materialCard:nth-child(8n+1){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard.materialCard:nth-child(8n+2){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard.materialCard:nth-child(8n+3){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard.materialCard:nth-child(8n+4){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard.materialCard:nth-child(8n+5){border-left-color:#703146}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard.materialCard:nth-child(8n+6){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard.materialCard:nth-child(8n+7){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .materialCard.materialCard.materialCard:nth-child(8n+8){border-left-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard.feedCard:nth-child(8n+1){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard.feedCard:nth-child(8n+2){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard.feedCard:nth-child(8n+3){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard.feedCard:nth-child(8n+4){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard.feedCard:nth-child(8n+5){border-left-color:#703146}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard.feedCard:nth-child(8n+6){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard.feedCard:nth-child(8n+7){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .feedCard.feedCard.feedCard:nth-child(8n+8){border-left-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .item.item:nth-child(8n+1){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .item.item:nth-child(8n+2){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .item.item:nth-child(8n+3){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .item.item:nth-child(8n+4){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .item.item:nth-child(8n+5){border-left-color:#703146}
+:global(:where(html[data-theme="dark"])) .item.item:nth-child(8n+6){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .item.item:nth-child(8n+7){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .item.item:nth-child(8n+8){border-left-color:#6b4a5c;background:#34202c}
+
+/* feed-guru-v1 */
+.filters.filters{gap:6px}
+.filterBtn.filterBtn{padding:8px 16px; font-size:12px; font-weight:600; border-width:1px}
+.feed.feed{
+  display:block; overflow:hidden; border-radius:12px;
+  border:1px solid #d8c6cf; background:#fff}
+.feed .item.item.item{
+  gap:12px; padding:14px 18px; border:0; border-radius:0;
+  border-bottom:1px solid #eadfe4; background:transparent; box-shadow:none}
+.feed .item.item.item:last-child{border-bottom:0}
+.feed .item.item.item:hover{background:#f8f2f5}
+.feed .icon.icon{
+  flex:0 0 36px; width:36px; height:36px; background:#703146; color:#fff}
+.itemText.itemText{gap:3px}
+.itemText.itemText strong{font-weight:500}
+.feed .state{padding:18px}
+:global(html[data-theme="dark"]) .feed.feed{background:#34202c; border-color:#6b4a5c}
+:global(html[data-theme="dark"]) .feed .item.item.item{
+  background:transparent; border-bottom-color:#4d3442}
+:global(html[data-theme="dark"]) .feed .item.item.item:hover{background:#3c2832}
+:global(html[data-theme="dark"]) .itemText.itemText strong{color:#f8eef3 !important}
+:global(html[data-theme="dark"]) .itemText.itemText small{color:#d8c0cc !important}
+
+/* aktif-v2 */
+.filterActive.filterActive,.filterActive.filterActive:hover{
+  background:#8b2f4a !important; color:#fff !important;
+  border-color:#a8455f !important}
