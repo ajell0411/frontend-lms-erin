@@ -266,7 +266,7 @@ export default function DetailAsesmenPage() {
       {node}
       <Link href="/guru/asesmen" className={ui.back}>
         <Icon name="back" />
-        Kembali ke Asesmen
+        Kembali
       </Link>
       <div className={ui.detailHead}>
         <div>
@@ -299,7 +299,7 @@ export default function DetailAsesmenPage() {
             aria-label="Status publikasi asesmen"
             onChange={(event) => void ubahStatus(event.target.value as "draft" | "published")}
           >
-            <option value="draft">Draft</option>
+            <option value="draft" disabled={data.status_publikasi === "published"}>Draft</option>
             <option value="published" disabled={data.soal.length === 0}>Dipublikasikan</option>
           </select>
         </label>
@@ -320,10 +320,10 @@ export default function DetailAsesmenPage() {
             <span className={ui.muted}>Buat soal pilihan ganda maupun esai.</span>
             <div className={ui.cardActions}>
               <input ref={importWordRef} type="file" accept=".docx" hidden onChange={(event) => { void imporWord(event.target.files?.[0]); event.target.value = ""; }} />
-              <button type="button" className={`${ui.btn} ${ui.btnOutline} ${ui.btnSm}`} disabled={busy} title="Word .docx: pertanyaan langsung, opsi A-D atau A-E, Kunci: B; maksimal 100 soal" onClick={() => importWordRef.current?.click()}>
+              <button type="button" className={`${ui.btn} ${ui.btnOutline} ${ui.btnSm}`} disabled={busy} style={data.status_publikasi === "draft" ? undefined : { display: "none" }} title="Word .docx: pertanyaan langsung, opsi A-D atau A-E, Kunci: B; maksimal 100 soal" onClick={() => importWordRef.current?.click()}>
                 {busy ? "Mengimpor..." : "Impor Word"}
               </button>
-              <button type="button" className={`${ui.btn} ${ui.btnPrimary} ${ui.btnSm}`} onClick={bukaTambahSoal}>
+              <button type="button" className={`${ui.btn} ${ui.btnPrimary} ${ui.btnSm}`} style={data.status_publikasi === "draft" ? undefined : { display: "none" }} onClick={bukaTambahSoal}>
                 <Icon name="plus" />
                 Tambah Soal
               </button>
@@ -338,10 +338,10 @@ export default function DetailAsesmenPage() {
                   <div className={x.soalHead}>
                     <span className={ui.badge}>Soal {s.nomor}</span>
                     <span className={ui.cardActions}>
-                      <button type="button" className={ui.iconBtn} aria-label={`Edit soal ${s.nomor}`} onClick={() => bukaUbahSoal(s)}>
+                      <button type="button" className={ui.iconBtn} style={data.status_publikasi === "draft" ? undefined : { display: "none" }} aria-label={`Edit soal ${s.nomor}`} onClick={() => bukaUbahSoal(s)}>
                         <Icon name="edit" />
                       </button>
-                      <button type="button" className={`${ui.iconBtn} ${ui.iconDanger}`} aria-label={`Hapus soal ${s.nomor}`} onClick={() => setHapusSoal(s)}>
+                      <button type="button" className={`${ui.iconBtn} ${ui.iconDanger}`} style={data.status_publikasi === "draft" ? undefined : { display: "none" }} aria-label={`Hapus soal ${s.nomor}`} onClick={() => setHapusSoal(s)}>
                         <Icon name="trash" />
                       </button>
                     </span>
