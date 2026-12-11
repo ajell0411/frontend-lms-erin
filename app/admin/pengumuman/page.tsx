@@ -113,7 +113,7 @@ export default function PengumumanPage() {
 
   return (
     <div className={styles.page}>
-      <Link href="/admin/dashboard" className={styles.backLink}><span aria-hidden="true">‹</span> Kembali ke Dashboard</Link>
+      <Link href="/admin/dashboard" className={styles.backLink}><span aria-hidden="true">‹</span> Kembali</Link>
       <header className={styles.heading}><h1 className={styles.title}>Pengumuman</h1><p className={styles.subtitle}>Update terbaru dari aktivitas di sistem. Informasi penting dan perubahan terkini untuk staf.</p></header>
       {error && <p className={styles.error} role="alert">{error}</p>}
       <div className={styles.filters} role="group" aria-label="Filter aktivitas">
