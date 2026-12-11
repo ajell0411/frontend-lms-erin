@@ -37,7 +37,7 @@ export default function DetailKelasPage() {
     <div>
       <Link href="/guru/kelas" className={ui.back}>
         <Icon name="back" />
-        Kembali ke Kelas Saya
+        Kembali
       </Link>
       <div className={ui.detailHead}>
         <div>
