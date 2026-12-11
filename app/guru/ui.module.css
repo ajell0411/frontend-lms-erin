@@ -319,3 +319,172 @@
 :global(html[data-theme="dark"]) .skeleton {
   background: linear-gradient(90deg, #382833 25%, #523545 50%, #382833 75%);
 }
+
+/* samakan-v1 */
+.btn.btn{
+  min-height:36px; padding:0 13px; border-radius:5px;
+  font-size:11px; font-weight:650; box-shadow:none; transform:none}
+.btnSm.btnSm{min-height:30px; padding:0 10px}
+.btnPrimary.btnPrimary,.btnDangerSolid.btnDangerSolid{
+  background:#703146 !important; border-color:#703146; color:#fff !important}
+.btnPrimary.btnPrimary:hover:not(:disabled){background:#3c2338 !important}
+:global(html[data-theme="dark"]) .btnPrimary.btnPrimary,
+:global(html[data-theme="dark"]) .btnDangerSolid.btnDangerSolid{
+  background:#7b2d45 !important; border-color:#8b3e52}
+:global(html[data-theme="dark"]) .btnGhost.btnGhost,
+:global(html[data-theme="dark"]) .btnOutline.btnOutline,
+:global(html[data-theme="dark"]) .btnDanger.btnDanger{
+  background:transparent !important; color:#f8eef3 !important;
+  border-color:#6b4a5c !important}
+
+/* gelap-v1 */
+:global(:where(html[data-theme="dark"])) .empty{background:#34202c}
+:global(:where(html[data-theme="dark"])) .btnGhost{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .btnOutline{background:#34202c}
+:global(:where(html[data-theme="dark"])) .btnDanger{border-color:#6b4a5c;background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .btnDanger:hover:not(:disabled){background:#34202c}
+:global(:where(html[data-theme="dark"])) .iconBtn{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .iconDanger{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .iconDanger:hover{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .badgeGreen{background:#143a2e;color:#6ee7b7 !important}
+:global(:where(html[data-theme="dark"])) .badgeRed{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .badgeYellow{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .badgeGray{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .card{background:#34202c}
+:global(:where(html[data-theme="dark"])) .toolbar{background:#34202c}
+:global(:where(html[data-theme="dark"])) .searchBox{background:#34202c}
+:global(:where(html[data-theme="dark"])) .toolbar select{background:#34202c}
+:global(:where(html[data-theme="dark"])) .avatarStack .avatar{border-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .classCard{background:#34202c}
+:global(:where(html[data-theme="dark"])) .detailHead{background:#34202c}
+:global(:where(html[data-theme="dark"])) .tableWrap{background:#34202c}
+:global(:where(html[data-theme="dark"])) .table th{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .table td{border-bottom-color:#6b4a5c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .chip{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .chipGreen{background:#143a2e;color:#6ee7b7 !important}
+:global(:where(html[data-theme="dark"])) .chipYellow{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .chipRed{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .chipBlue{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .modal{background:#34202c}
+:global(:where(html[data-theme="dark"])) .modalHead{border-bottom-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .closeBtn{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .closeBtn:hover{background:#34202c}
+:global(:where(html[data-theme="dark"])) .modalFoot{border-top-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .confirmText{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .field label{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .input,:global(:where(html[data-theme="dark"])) .select,:global(:where(html[data-theme="dark"])) .textarea{background:#34202c}
+:global(:where(html[data-theme="dark"])) .drop{border-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .fileNow{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .materiCard{background:#34202c}
+:global(:where(html[data-theme="dark"])) .materiFile{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .statusControl{background:#34202c}
+:global(:where(html[data-theme="dark"])) .tonePDF{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .toneDOC{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .tonePPT{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .toneXLS{background:#143a2e;color:#6ee7b7 !important}
+:global(:where(html[data-theme="dark"])) .toneFILE{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .previewBody{background:#34202c}
+:global(:where(html[data-theme="dark"])) .previewBody iframe{background:#34202c}
+:global(:where(html[data-theme="dark"])) .hariCard{background:#34202c}
+:global(:where(html[data-theme="dark"])) .jadwalItem{background:#34202c}
+:global(:where(html[data-theme="dark"])) .tab{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .feed{background:#34202c}
+:global(:where(html[data-theme="dark"])) .feedItem{border-bottom-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .feedItem:hover{background:#34202c}
+:global(:where(html[data-theme="dark"])) .feedText p{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .btnOutline{color:#f2e6ec !important;background:#34202c}
+:global(:where(html[data-theme="dark"])) .btnGhost{border-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .btnExport{background:#34202c;color:#6ee7b7 !important}
+:global(:where(html[data-theme="dark"])) .btnExport:hover:not(:disabled){background:#143a2e;color:#6ee7b7 !important}
+:global(:where(html[data-theme="dark"])) .back{border-color:#6b4a5c;background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .materiCard{border-top-color:#703146}
+:global(:where(html[data-theme="dark"])) .materiCard:nth-child(3n+2),:global(:where(html[data-theme="dark"])) .classCard:nth-child(3n+2){border-top-color:#703146}
+:global(:where(html[data-theme="dark"])) .materiCard:nth-child(3n),:global(:where(html[data-theme="dark"])) .classCard:nth-child(3n){border-top-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .detailHead{border-left-color:#703146;background:#34202c}
+:global(:where(html[data-theme="dark"])) .table th{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .table tbody tr:hover td{background:#34202c}
+:global(:where(html[data-theme="dark"])) .jadwalItem{border-left-color:#703146;background:#34202c}
+:global(:where(html[data-theme="dark"])) .empty{background:#34202c}
+:global(:where(html[data-theme="dark"])) .modalHead{background:#34202c}
+:global(:where(html[data-theme="dark"])) .classCard,:global(:where(html[data-theme="dark"])) .materiCard,:global(:where(html[data-theme="dark"])) .classCard:nth-child(3n+2),:global(:where(html[data-theme="dark"])) .materiCard:nth-child(3n+2),:global(:where(html[data-theme="dark"])) .classCard:nth-child(3n),:global(:where(html[data-theme="dark"])) .materiCard:nth-child(3n){border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .classCard.classCard:nth-child(4n+1){background:#34202c}
+:global(:where(html[data-theme="dark"])) .classCard.classCard:nth-child(4n+2){background:#34202c}
+:global(:where(html[data-theme="dark"])) .classCard.classCard:nth-child(4n+3){background:#34202c}
+:global(:where(html[data-theme="dark"])) .classCard.classCard:nth-child(4n+4){background:#34202c}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard:nth-child(4n+1){background:#34202c}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard:nth-child(4n+2){background:#34202c}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard:nth-child(4n+3){background:#34202c}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard:nth-child(4n+4){background:#34202c}
+:global(:where(html[data-theme="dark"])) .classCard.classCard:nth-child(6n+1){border-left-color:#5b334b;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .classCard.classCard:nth-child(6n+2){border-left-color:#5b334b;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .classCard.classCard:nth-child(6n+3){border-left-color:#5b334b;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .classCard.classCard:nth-child(6n+4){border-left-color:#6b4a5c;border-top-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .classCard.classCard:nth-child(6n+5){border-left-color:#8b3e52;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .classCard.classCard:nth-child(6n+6){border-left-color:#8b3e52;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard:nth-child(6n+1){border-left-color:#5b334b;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard:nth-child(6n+2){border-left-color:#5b334b;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard:nth-child(6n+3){border-left-color:#5b334b;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard:nth-child(6n+4){border-left-color:#6b4a5c;border-top-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard:nth-child(6n+5){border-left-color:#8b3e52;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard:nth-child(6n+6){border-left-color:#8b3e52;border-top-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .classCard.classCard:nth-child(8n+1){border-left-color:#703146}
+:global(:where(html[data-theme="dark"])) .classCard.classCard:nth-child(8n+2){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .classCard.classCard:nth-child(8n+3){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .classCard.classCard:nth-child(8n+4){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .classCard.classCard:nth-child(8n+5){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .classCard.classCard:nth-child(8n+6){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .classCard.classCard:nth-child(8n+7){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .classCard.classCard:nth-child(8n+8){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard:nth-child(8n+1){border-left-color:#703146}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard:nth-child(8n+2){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard:nth-child(8n+3){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard:nth-child(8n+4){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard:nth-child(8n+5){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard:nth-child(8n+6){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard:nth-child(8n+7){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard:nth-child(8n+8){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .jadwalItem.jadwalItem:nth-child(8n+1){border-left-color:#703146}
+:global(:where(html[data-theme="dark"])) .jadwalItem.jadwalItem:nth-child(8n+2){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .jadwalItem.jadwalItem:nth-child(8n+3){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .jadwalItem.jadwalItem:nth-child(8n+4){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .jadwalItem.jadwalItem:nth-child(8n+5){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .jadwalItem.jadwalItem:nth-child(8n+6){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .jadwalItem.jadwalItem:nth-child(8n+7){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .jadwalItem.jadwalItem:nth-child(8n+8){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .classCard.classCard.classCard:nth-child(8n+1){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .classCard.classCard.classCard:nth-child(8n+2){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .classCard.classCard.classCard:nth-child(8n+3){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .classCard.classCard.classCard:nth-child(8n+4){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .classCard.classCard.classCard:nth-child(8n+5){border-left-color:#703146}
+:global(:where(html[data-theme="dark"])) .classCard.classCard.classCard:nth-child(8n+6){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .classCard.classCard.classCard:nth-child(8n+7){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .classCard.classCard.classCard:nth-child(8n+8){border-left-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard.materiCard:nth-child(8n+1){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard.materiCard:nth-child(8n+2){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard.materiCard:nth-child(8n+3){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard.materiCard:nth-child(8n+4){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard.materiCard:nth-child(8n+5){border-left-color:#703146}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard.materiCard:nth-child(8n+6){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard.materiCard:nth-child(8n+7){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .materiCard.materiCard.materiCard:nth-child(8n+8){border-left-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .jadwalItem.jadwalItem.jadwalItem:nth-child(8n+1){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .jadwalItem.jadwalItem.jadwalItem:nth-child(8n+2){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .jadwalItem.jadwalItem.jadwalItem:nth-child(8n+3){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .jadwalItem.jadwalItem.jadwalItem:nth-child(8n+4){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .jadwalItem.jadwalItem.jadwalItem:nth-child(8n+5){border-left-color:#703146}
+:global(:where(html[data-theme="dark"])) .jadwalItem.jadwalItem.jadwalItem:nth-child(8n+6){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .jadwalItem.jadwalItem.jadwalItem:nth-child(8n+7){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .jadwalItem.jadwalItem.jadwalItem:nth-child(8n+8){border-left-color:#6b4a5c;background:#34202c}
+:global(:where(html[data-theme="dark"])) .feedItem.feedItem.feedItem:nth-child(8n+1){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .feedItem.feedItem.feedItem:nth-child(8n+2){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .feedItem.feedItem.feedItem:nth-child(8n+3){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .feedItem.feedItem.feedItem:nth-child(8n+4){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .feedItem.feedItem.feedItem:nth-child(8n+5){border-left-color:#703146}
+:global(:where(html[data-theme="dark"])) .feedItem.feedItem.feedItem:nth-child(8n+6){border-left-color:#8b3e52}
+:global(:where(html[data-theme="dark"])) .feedItem.feedItem.feedItem:nth-child(8n+7){border-left-color:#5b334b}
+:global(:where(html[data-theme="dark"])) .feedItem.feedItem.feedItem:nth-child(8n+8){border-left-color:#6b4a5c;background:#34202c}
+
+/* aktif-v2 */
+.tabActive.tabActive,.tabActive.tabActive:hover{
+  background:#8b2f4a !important; color:#fff !important;
+  border-color:#a8455f !important}
