@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { getUser } from "@/lib/api";
 import { downloadMateriSiswa, getDashboardSiswa, getProfilSiswa, type DashboardSiswa, type MateriSiswa } from "@/lib/siswa";
-import { Badge, Card, EmptyState, ErrorState, PageHeader, Skeleton, useToast } from "../components";
+import { Badge, Card, EmptyState, ErrorState, Skeleton, useToast } from "../components";
 import { WAVE } from "@/lib/role";
 import styles from "./page.module.css";
 
@@ -137,8 +137,9 @@ export default function DashboardSiswaPage() {
   }
 
   return <div className={styles.page}>
-    <PageHeader title="Dashboard" subtitle="Ringkasan materi, tugas, dan asesmen pembelajaran Anda."/>
+    
     <section className={styles.welcome}><div><h2>Selamat datang, {name}! {WAVE}</h2><p>{semester} sedang berjalan. Terus semangat belajarnya!</p></div><div className={styles.bannerDate} aria-hidden="true"><small>{new Date().toLocaleDateString("id-ID", { weekday: "long" })}</small><strong>{new Date().getDate()}</strong><span>{new Date().toLocaleDateString("id-ID", { month: "long", year: "numeric" })}</span></div></section>
+    <div className={styles.summaryHead}><h2>Ringkasan Data</h2><p>Ringkasan materi, tugas, dan asesmen pembelajaran Anda.</p></div>
     {error ? <Card><ErrorState message={error} onRetry={() => void load()}/></Card> : loading || !data ? <div className={styles.loading}><Skeleton/><Skeleton/><Skeleton className={styles.loadingPanel}/></div> : <>
       <div className={styles.splitRow}>
       <section className={styles.section}>
