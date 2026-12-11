@@ -39,3 +39,27 @@
 }
 .formCard>button,.save{background:#703146;border-color:#703146;box-shadow:none}
 .formCard>button:hover:not(:disabled),.save:hover:not(:disabled){background:#3c2338;transform:translateY(-1px)}
+/* gelap-v1 */
+:global(:where(html[data-theme="dark"])) .profileCover{background:#34202c}
+:global(:where(html[data-theme="dark"])) .avatar{border-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .profileCard h2{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .username{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .editButton{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .editButton:hover{background:#34202c}
+:global(:where(html[data-theme="dark"])) .dataCard h2{border-bottom-color:#6b4a5c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .dataCard h2 span{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .fields label>span{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .fields input{border-color:#6b4a5c;background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .cancel,:global(:where(html[data-theme="dark"])) .save{border-color:#6b4a5c;background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .photoEdit{border-bottom-color:#6b4a5c}
+:global(:where(html[data-theme="dark"])) .preview{background:#34202c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .choosePhoto{border-color:#6b4a5c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .photoEdit small{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .formField{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .formField input{border-color:#6b4a5c;color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .passwordTitle{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .passwordTitle small{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .formError{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .passwordHint{color:#f2e6ec !important}
+:global(:where(html[data-theme="dark"])) .formSuccess{color:#6ee7b7 !important}
+:global(:where(html[data-theme="dark"])) .fields input:hover{border-color:#6b4a5c;background:#34202c}
