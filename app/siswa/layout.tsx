@@ -12,7 +12,7 @@ import { Skeleton, ToastProvider } from "./components";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { MenuSearch } from "@/components/MenuSearch";
 import styles from "./layout.module.css";
-import menuStyles from "./account-menu.module.css";
+import adm from "../admin/layout.module.css";
 
 type MenuIcon = "dashboard" | "materi" | "asesmen" | "tugas" | "pengumuman" | "profile" | "logout" | "menu" | "dots";
 
@@ -176,8 +176,6 @@ export default function SiswaLayout({ children }: { children: ReactNode }) {
     return () => { active = false; };
   }, [router]);
 
-  const closeDrawer = useCallback(() => setDrawerOpen(false), []);
-
   useEffect(() => {
     if (!drawerOpen && !confirmOut) return;
     const escape = (event: KeyboardEvent) => {
@@ -230,8 +228,7 @@ export default function SiswaLayout({ children }: { children: ReactNode }) {
   const pageTitle = `${menus.find((menu) => isActive(menu.href))?.label ?? "Dashboard"} bagian Siswa`;
 
   function toggleSide() {
-    if (window.matchMedia("(max-width: 1023px)").matches) setDrawerOpen(false);
-    else setMini((value) => !value);
+    setMini((value) => !value);
   }
 
   function logout() {
@@ -243,132 +240,95 @@ export default function SiswaLayout({ children }: { children: ReactNode }) {
 
   return (
     <ToastProvider>
-      <div className={[styles.shell, mini ? styles.shellMini : ""].join(" ")}>
-        <aside className={[styles.sidebar, drawerOpen ? styles.sidebarOpen : ""].join(" ")}>
-          <div className={styles.brandRow}>
-            <Link className={styles.brand} href="/siswa/dashboard" aria-label="E-CLASS dashboard siswa">
-              <Image src="/lo.png" alt="" width={48} height={48} className={styles.brandLogo} priority />
-              <span className={styles.brandText}>
-                <strong>E-CLASS</strong>
-                <small>Learning Management System</small>
-              </span>
-            </Link>
+      <div className={adm.wrapper}>
+        <header className={adm.header}>
+          <div className={adm.headerLeft}>
+            <button type="button" className={adm.headerToggle} aria-label="Perkecil atau perbesar sidebar" aria-expanded={!mini} onClick={toggleSide}><svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5" r="2" /><circle cx="12" cy="12" r="2" /><circle cx="12" cy="19" r="2" /></svg></button><h1 className={adm.pageTitle}>{pageTitle}</h1>
           </div>
-
-          <div className={styles.profileRow}>
-            <button
-              type="button"
-              className={styles.dotsBtn}
-              aria-label="Perkecil atau perbesar sidebar"
-              aria-expanded={!mini}
-              onClick={toggleSide}
-            >
-              <Icon name="dots" />
-            </button>
-            <div className={styles.profileCard}>
-              <span className={styles.avatar}>
-                {photo ? <Image src={photo} alt="" width={40} height={40} unoptimized /> : initials(name)}
-              </span>
-              <span className={styles.profileInfo}>
-                <strong title={name}>{name}</strong>
-                <small>Siswa{kelas ? " Kelas " + kelas : ""}</small>
-              </span>
+          <MenuSearch items={searchItems} value={menuSearch} onChange={setMenuSearch} />
+          <div className={adm.headerRight}>
+            <ThemeToggle />
+            <NotifPopup />
+            <div className={adm.accountMenuWrap} ref={accountMenuRef}>
+              <button type="button" className={adm.topProfile} title="Menu akun" aria-label="Menu akun" aria-haspopup="menu" aria-expanded={accountMenuOpen} onClick={() => setAccountMenuOpen((open) => !open)}>
+                <span className={adm.topProfileText}><strong>{name}</strong><small>{profile ? kelas || "Belum ada kelas" : "\u00A0"}</small></span>
+                <span className={adm.topAvatar}>{photo ? <Image src={photo} alt="" width={36} height={36} unoptimized /> : initials(name)}</span>
+              </button>
+              <div className={adm.accountMenu} role="menu" aria-hidden={!accountMenuOpen} data-open={accountMenuOpen}>
+                <span className={adm.accountMenuArrow} aria-hidden="true" />
+                <Link role="menuitem" href="/siswa/profile" onClick={() => setAccountMenuOpen(false)}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"/><path d="M4.5 20a7.5 7.5 0 0 1 15 0"/></svg>Profil
+                </Link>
+                <button type="button" role="menuitem" style={{ color: "#dc2626" }} onClick={() => { setAccountMenuOpen(false); setConfirmOut(true); }}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5"/><path d="m16 17 5-5-5-5M21 12H9"/></svg>Keluar
+                </button>
+              </div>
             </div>
           </div>
+        </header>
 
-          <nav className={styles.nav} aria-label="Navigasi siswa">
-            {filteredMenus.length === 0 && <p className={styles.searchEmpty}>Menu tidak ditemukan.</p>}
-            {filteredMenus.map((menu) => (
-              <Link
-                key={menu.href}
-                href={menu.href}
-                title={menu.label}
-                className={[styles.navItem, isActive(menu.href) ? styles.navActive : ""].join(" ")}
-                aria-current={isActive(menu.href) ? "page" : undefined}
-              >
-                <Icon name={menu.icon} />
-                <span>{menu.label}</span>
+        <div className={adm.body}>
+          <aside className={`${adm.sidebar} ${mini ? adm.sidebarMini : ""}`}>
+            <div className={adm.sidebarTop}>
+              <Link className={adm.brand} href="/siswa/dashboard" aria-label="E-CLASS dashboard siswa">
+                <Image src="/lo.png" alt="E-CLASS" width={48} height={48} className={adm.brandLogo} priority />
+                <div className={adm.brandText}>
+                  <span className={adm.brandTitle}>E-CLASS</span>
+                  <span className={adm.brandSub}>Learning Management System</span>
+                </div>
               </Link>
-            ))}
-          </nav>
+            </div>
 
-          <button type="button" className={styles.logout} onClick={() => setConfirmOut(true)}>
-            <Icon name="logout" />
-            <span>Keluar</span>
-          </button>
-        </aside>
+            <div className={adm.profileRow}>
+              <div className={adm.profileCard}>
+                <div className={adm.avatar}>{photo ? <Image src={photo} alt="" width={42} height={42} unoptimized /> : initials(name)}</div>
+              </div>
+            </div>
 
-        {drawerOpen && (
-          <button type="button" className={styles.overlay} aria-label="Tutup menu" onClick={closeDrawer} />
-        )}
+            <nav className={adm.nav} aria-label="Navigasi siswa">
+              {filteredMenus.length === 0 && <p className={adm.searchEmpty}>Menu tidak ditemukan.</p>}
+              {filteredMenus.map((menu) => (
+                <Link
+                  key={menu.href}
+                  href={menu.href}
+                  title={menu.label}
+                  className={`${adm.navItem} ${isActive(menu.href) ? adm.navActive : ""}`}
+                  aria-current={isActive(menu.href) ? "page" : undefined}
+                >
+                  <span className={adm.navIcon}><Icon name={menu.icon} /></span>
+                  <span className={adm.navLabel}>{menu.label}</span>
+                </Link>
+              ))}
+            </nav>
 
-        <div className={styles.main}>
-          <header className={styles.topbar}>
-            <button
-              type="button"
-              className={styles.hamburger}
-              aria-label="Buka menu navigasi"
-              aria-expanded={drawerOpen}
-              onClick={() => setDrawerOpen((value) => !value)}
-            >
-              <Icon name="menu" />
+            <button type="button" className={adm.logout} onClick={() => setConfirmOut(true)}>
+              <Icon name="logout" />
+              <span>Keluar</span>
             </button>
-            <h1 className={styles.pageTitle}>{pageTitle}</h1>
-            <MenuSearch items={searchItems} value={menuSearch} onChange={setMenuSearch} />
-            <div className={styles.topbarRight}>
-              <ThemeToggle />
-              <NotifPopup />
-              <div className={menuStyles.wrap} ref={accountMenuRef}>
-                <button type="button" className={styles.userChip + " " + menuStyles.chipBtn} aria-label="Menu akun" aria-haspopup="menu" aria-expanded={accountMenuOpen} onClick={() => setAccountMenuOpen((open) => !open)}>
-                <span className={styles.userText}>
-                  <strong>{name}</strong>
-                  <small>{profile ? kelas || "Belum ada kelas" : "\u00A0"}</small>
-                </span>
-                <span className={styles.topAvatar}>
-                  {photo ? <Image src={photo} alt="" width={36} height={36} unoptimized /> : initials(name)}
-                </span>
-              </button>
-                <div className={menuStyles.menu} role="menu" aria-hidden={!accountMenuOpen} data-open={accountMenuOpen}>
-                  <span className={menuStyles.arrow} aria-hidden="true" />
-                  <Link role="menuitem" href="/siswa/profile" onClick={() => setAccountMenuOpen(false)}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5" /><path d="M4.5 20a7.5 7.5 0 0 1 15 0" /></svg>
-                    Profil
-                  </Link>
-                  <button type="button" role="menuitem" className={menuStyles.danger} onClick={() => { setAccountMenuOpen(false); setConfirmOut(true); }}>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5" /><path d="m16 17 5-5-5-5M21 12H9" /></svg>
-                    Keluar
-                  </button>
+          </aside>
+
+          <main className={adm.content}>{children}</main>
+
+          {confirmOut && (
+            <div className={adm.overlay} onClick={() => setConfirmOut(false)}>
+              <div className={adm.logoutModal} role="dialog" aria-modal="true" onClick={(event) => event.stopPropagation()}>
+                <div className={adm.logoutIcon}>
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <polyline points="16 17 21 12 16 7" />
+                    <line x1="21" y1="12" x2="9" y2="12" />
+                  </svg>
+                </div>
+                <h3 className={adm.logoutTitle}>Konfirmasi Logout</h3>
+                <p className={adm.logoutText}>Yakin ingin keluar dari E-CLASS?</p>
+                <div className={adm.logoutActions}>
+                  <button type="button" className={adm.btnBatal} onClick={() => setConfirmOut(false)}>Batal</button>
+                  <button type="button" className={adm.btnKeluar} onClick={logout}>Keluar</button>
                 </div>
               </div>
             </div>
-          </header>
-          <main className={styles.content}>{children}</main>
+          )}
         </div>
-
-        {confirmOut && (
-          <div className={styles.confirmOverlay} onClick={() => setConfirmOut(false)}>
-            <div
-              className={menuStyles.logoutModal}
-              role="dialog"
-              aria-modal="true"
-              onClick={(event) => event.stopPropagation()}
-            >
-              <div className={menuStyles.logoutIcon}>
-                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                  <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
-                  <polyline points="16 17 21 12 16 7" />
-                  <line x1="21" y1="12" x2="9" y2="12" />
-                </svg>
-              </div>
-              <h3 className={menuStyles.logoutTitle}>Konfirmasi Logout</h3>
-              <p className={menuStyles.logoutText}>Yakin ingin keluar dari E-CLASS?</p>
-              <div className={menuStyles.logoutActions}>
-                <button type="button" className={menuStyles.btnBatal} onClick={() => setConfirmOut(false)}>Batal</button>
-                <button type="button" className={menuStyles.btnKeluar} onClick={logout}>Keluar</button>
-              </div>
-            </div>
-          </div>
-        )}
       </div>
     </ToastProvider>
   );
