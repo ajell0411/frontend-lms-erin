@@ -45,3 +45,7 @@
     font-size: 10px;
   }
 }
+
+/* gelap-v1 */
+:global(:where(html[data-theme="dark"])) .filters{background:#34202c}
+:global(:where(html[data-theme="dark"])) .filters select{background:#34202c}
