@@ -1296,3 +1296,116 @@
 /* garis-biru-semua: judul halaman + subjudul di /admin dan /pemantau */
 .content :is(header, div):has(> h1 + p){position:relative;padding-left:14px}
 .content :is(header, div):has(> h1 + p)::before{content:"";position:absolute;left:0;top:3px;bottom:3px;width:4px;border-radius:4px;background:linear-gradient(180deg,#703146,#703146)}
+
+/* desain-baru */
+@media screen and (min-width:1024px){
+.wrapper{--sisi:#703146;--isi:#fff;background:var(--sisi)}
+:global(html[data-theme="dark"]) .wrapper{--sisi:#4a2a3c;--isi:#241b22}
+.wrapper .sidebar :is(.navItem,.subItem){width:calc(100% - 14px);margin:0 14px 4px 0;color:#fff}
+.wrapper .sidebar :is(.navItem,.subItem):hover{background:rgb(255 255 255/12%)}
+.wrapper .sidebar :is(.navActive,.subActive),.wrapper .sidebar :is(.navActive,.subActive):hover{position:relative;width:100%;margin-right:0;border-radius:999px 0 0 999px;background:var(--isi);color:var(--sisi);box-shadow:none}
+.wrapper .sidebar :is(.navActive,.subActive)::before,.wrapper .sidebar :is(.navActive,.subActive)::after{content:"";position:absolute;left:auto;right:0;width:20px;height:20px;pointer-events:none}
+.wrapper .sidebar :is(.navActive,.subActive)::before{top:-20px;bottom:auto;background:radial-gradient(circle at 0 0,transparent 20px,var(--isi) 20.5px)}
+.wrapper .sidebar :is(.navActive,.subActive)::after{top:auto;bottom:-20px;background:radial-gradient(circle at 0 100%,transparent 20px,var(--isi) 20.5px)}
+.wrapper{display:grid;grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100vh;min-height:0;overflow:hidden;padding:14px 14px 14px 0}
+.wrapper .body{display:contents}
+.wrapper .header{grid-area:1/2;position:static;margin:0;border:0;border-radius:28px 28px 0 0;background:var(--isi);box-shadow:none}
+.wrapper .body .content{grid-area:2/2;min-height:0;margin:0;overflow:auto;border-radius:0 0 28px 28px;background:var(--isi)}
+.wrapper .body .sidebar{grid-area:1/1/3/2;position:static;display:flex;flex-direction:column;width:260px;height:auto;min-height:0;margin:0;padding:0 0 0 14px;border:0;background:var(--sisi);box-shadow:none}
+.wrapper .body .sidebarMini{width:84px}
+.wrapper .sidebar .sidebarTop,.wrapper .sidebar .profileRow{margin-right:14px}
+.wrapper .sidebar .brandTitle,.wrapper .sidebar .brandSub,.wrapper .sidebar .sideToggle{color:#fff}
+.wrapper .sidebar .nav{flex:1;min-height:0;overflow-y:auto;margin:0;padding:20px 0}
+.wrapper .sidebar .navParentActive{background:rgb(255 255 255/12%)}
+.wrapper .navActive span{color:inherit}
+.wrapper .sidebar .logout{width:calc(100% - 14px);margin:0 14px 0 0;background:#fff}
+}
+
+/* desain-rapi */
+@media screen and (min-width:1024px){
+.wrapper{--teks:#703146}
+:global(html[data-theme="dark"]) .wrapper{--teks:#fff}
+.wrapper .sidebar :is(.navActive,.subActive),.wrapper .sidebar :is(.navActive,.subActive):hover{width:100%!important;margin-right:0!important;border:0!important;border-radius:999px 0 0 999px!important;background:var(--isi)!important;color:var(--teks)!important;box-shadow:none!important}
+.wrapper .sidebar :is(.navActive,.subActive) *{color:var(--teks)!important}
+.wrapper{box-sizing:border-box;padding:14px 14px 0 0!important}
+.wrapper .body .content{border-radius:0!important;margin-bottom:0!important}
+}
+
+/* seragam-v1 */
+.headerToggle{display:inline-flex;flex:0 0 38px;align-items:center;justify-content:center;width:38px;height:38px;margin:0;padding:0;border:1px solid var(--border);border-radius:10px;background:transparent;color:var(--primary);cursor:pointer;transition:background 160ms ease,color 160ms ease,border-color 160ms ease,transform 160ms ease}
+.headerToggle:hover{background:var(--primary-soft)}
+.headerToggle:active{transform:scale(.96)}
+.headerToggle:focus-visible{outline:2px solid #8b3e52;outline-offset:2px}
+:global(html[data-theme="dark"]) .headerToggle{background:#382833;color:var(--text)}
+/* seragam-v2 */
+.headerLeft{display:flex;align-items:center;gap:14px;min-width:0;padding-left:20px}
+.headerToggle{align-self:center;margin:0}
+.pageTitle{margin:0;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+/* seragam-v3 */
+.sidebar, .sidebar *{scrollbar-width:none;-ms-overflow-style:none}
+.sidebar::-webkit-scrollbar, .sidebar *::-webkit-scrollbar{display:none;width:0;height:0}
+/* seragam-v4 */
+.sidebar .profileRow .profileCard{border-radius:12px;border:1px solid #d8c6cf !important;background:#f8f2f5 !important;color:#3b2635 !important;box-shadow:none}
+.sidebar .profileRow .profileCard .avatar{width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:linear-gradient(135deg,#e7b5c6,#8b3e52);color:#fff;font-size:12px;font-weight:700}
+.sidebar .profileRow .profileCard .profileRole,.sidebar .profileRow .profileCard .profileInfo small{margin:0;color:inherit !important;font-size:13px;font-weight:600;line-height:1.2}
+:global(html[data-theme="dark"]) .sidebar .profileRow .profileCard{border-color:rgba(255,255,255,.2) !important;background:rgba(255,255,255,.07) !important;color:#f4f6ef !important}
+:global(html[data-theme="dark"]) .sidebar .profileRow .profileCard .profileRole,:global(html[data-theme="dark"]) .sidebar .profileRow .profileCard .profileInfo small{color:#f4f6ef !important}
+/* seragam-v5 */
+.sidebar .profileRow .profileCard{display:flex;align-items:center;gap:0;min-height:56px;padding:10px 12px;border-radius:12px;border:1px solid #d8c6cf !important;background:#f8f2f5 !important;box-shadow:none}
+.sidebar .profileRow .profileCard .avatar{display:flex;align-items:center;justify-content:center;width:36px;height:36px;flex:0 0 36px;border-radius:50%;background:linear-gradient(135deg,#e7b5c6,#8b3e52);color:#fff;font-size:12px;font-weight:700}
+:global(html[data-theme="dark"]) .sidebar .profileRow .profileCard{border-color:rgba(255,255,255,.22) !important;background:rgba(255,255,255,.08) !important}
+/* seragam-v6 */
+.sidebar .profileRow{display:flex !important;align-items:center;justify-content:flex-start;margin-top:0;margin-bottom:18px !important;padding:0 4px}
+.sidebar .profileRow .profileCard{display:flex !important;align-items:center;justify-content:center;flex:0 0 auto !important;width:auto !important;min-height:0 !important;margin:0 !important;padding:0 !important;border:0 !important;border-radius:0 !important;background:transparent !important;box-shadow:none !important}
+.sidebar .profileRow .profileCard .avatar{display:flex !important;align-items:center;justify-content:center;width:44px !important;height:44px !important;flex:0 0 44px !important;border-radius:50% !important;background:linear-gradient(135deg,#e7b5c6,#8b3e52) !important;color:#fff !important;font-size:14px !important;font-weight:700 !important;box-shadow:0 0 0 2px rgba(139,62,82,.25)}
+:global(html[data-theme="dark"]) .sidebar .profileRow .profileCard{border:0 !important;background:transparent !important;box-shadow:none !important}
+:global(html[data-theme="dark"]) .sidebar .profileRow .profileCard .avatar{box-shadow:0 0 0 2px rgba(255,255,255,.35)}
+/* seragam-v7 */
+.sidebar .profileRow{display:none !important}
+.sidebar{background:linear-gradient(180deg,#2e1b2a,#3a2233) !important;border-color:rgba(255,255,255,.08) !important}
+/* seragam-v8 */
+.sidebar{--sb-warna:#7a2b4d;background:var(--sb-warna) !important;border-color:rgba(255,255,255,.10) !important}
+:global(html[data-theme="dark"]) .sidebar{background:var(--sb-warna) !important}
+/* seragam-v9 */
+:global(html[data-theme="dark"]) .sidebar{--sb-warna:#3b2838;background:#3b2838 !important;border-color:rgba(255,255,255,.08) !important}
+/* seragam-v10 */
+.sidebar{display:flex !important;flex-direction:column;min-height:100vh;box-sizing:border-box}
+.sidebar .nav{flex:1 1 auto;min-height:0}
+.sidebar .logout{margin-top:auto !important}
+/* dua-warna-v1 */
+@media screen and (min-width:1024px){
+.wrapper{--sisi:#703146;--isi:#ffffff;background:var(--sisi) !important}
+:global(html[data-theme="dark"]) .wrapper{--sisi:#3b2838;--isi:#241b22}
+
+/* sidebar = warna yang sama dengan bingkai luar */
+.wrapper .body .sidebar,
+:global(html[data-theme="dark"]) .wrapper .body .sidebar{background:var(--sisi) !important;border:0 !important;box-shadow:none !important}
+
+/* hapus garis di bawah logo, logo tidak terpotong */
+.wrapper .sidebar .sidebarTop{margin:14px 14px 12px 0 !important;padding:0 8px 0 20px !important;height:76px;border:0 !important;overflow:visible}
+.wrapper .sidebar .sidebarTop .brand,.wrapper .sidebar .brand{border:0 !important}
+.wrapper .sidebar .brandLogo{flex:0 0 44px;width:44px;height:44px;object-fit:contain}
+.wrapper .body .sidebarMini .sidebarTop{margin:14px 14px 12px 0 !important;padding:0 4px !important}
+
+/* tombol Keluar di paling bawah */
+.wrapper .body .sidebar{height:0;min-height:100%;overflow:hidden}
+.wrapper .sidebar .logout{margin-top:auto !important;margin-bottom:16px}
+}
+
+/* garis-navbar-v1: pembatas navbar seperti awal */
+.wrapper .header{border-bottom:1px solid var(--border) !important}
+:global(html[data-theme="dark"]) .wrapper .header{border-bottom:1px solid rgba(255,255,255,.18) !important}
+
+/* logo-sejajar-v1: sejajar navbar, ada garis bawah, logo besar */
+@media screen and (min-width:1024px){
+.wrapper .body .sidebar .sidebarTop{box-sizing:border-box;height:76px !important;flex:0 0 76px !important;margin:0 14px 12px 0 !important;padding:0 0 0 6px !important;align-items:center;border:0 !important;border-bottom:1px solid rgba(255,255,255,.28) !important;overflow:visible}
+.wrapper .body .sidebar .sidebarTop .brand{border:0 !important;margin:0 !important;padding:0 !important;gap:12px}
+.wrapper .body .sidebar .brandLogo{flex:0 0 56px;width:56px;height:56px;object-fit:contain}
+.wrapper .body .sidebarMini .sidebarTop{margin:0 14px 12px 0 !important;padding:0 !important}
+.wrapper .body .sidebarMini .sidebarTop .brandLogo{width:44px;height:44px;flex-basis:44px}
+}
+
+/* navbar-warna-v1: navbar semua role (mode gelap) */
+:global(html[data-theme="dark"]) .wrapper .header{background:#271d23 !important;border-bottom-color:rgba(255,255,255,.18) !important}
+/* banner-gelap-v1: banner sambutan semua role (mode gelap) */
+:global(html[data-theme="dark"]) .content :is([class$="banner"],[class*="__banner "],[class*="_banner "]){background:linear-gradient(110deg,#523f47 0%,#584d50 15%,#455545 45%,#445d47 58%,#4a5f49 75%,#56644c 100%) !important;color:#ffffff}
