@@ -239,10 +239,10 @@ export default function AsesmenGuruPage() {
                   {a.status_publikasi === "draft" ? "Draft" : "Dipublikasikan"}
                 </span>
                 <span className={ui.cardActions}>
-                  <button type="button" className={ui.iconBtn} aria-label={`Edit ${a.judul}`} onClick={() => bukaUbah(a)}>
+                  <button type="button" className={ui.iconBtn} style={a.status_publikasi === "draft" ? undefined : { display: "none" }} aria-label={`Edit ${a.judul}`} onClick={() => bukaUbah(a)}>
                     <Icon name="edit" />
                   </button>
-                  <button type="button" className={`${ui.iconBtn} ${ui.iconDanger}`} aria-label={`Hapus ${a.judul}`} onClick={() => setHapus(a)}>
+                  <button type="button" className={`${ui.iconBtn} ${ui.iconDanger}`} style={a.status_publikasi === "draft" ? undefined : { display: "none" }} aria-label={`Hapus ${a.judul}`} onClick={() => setHapus(a)}>
                     <Icon name="trash" />
                   </button>
                 </span>
@@ -275,7 +275,7 @@ export default function AsesmenGuruPage() {
                     aria-label={`Status publikasi ${a.judul}`}
                     onChange={(event) => void ubahStatus(a, event.target.value as "draft" | "published")}
                   >
-                    <option value="draft">Draft</option>
+                    <option value="draft" disabled={a.status_publikasi === "published"}>Draft</option>
                     <option value="published" disabled={a.jumlah_soal === 0}>Dipublikasikan</option>
                   </select>
                 </label>
