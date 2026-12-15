@@ -140,3 +140,21 @@
 :global(html[data-theme="dark"]) .popover button{background:#30212d !important;border-color:#674d60 !important;color:#f2e8ed !important}
 :global(html[data-theme="dark"]) .popover .popoverDanger{background:#703146 !important;border-color:#703146 !important;color:#ffffff !important}
 
+
+
+.field select {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 11px 12px;
+  border: 1px solid #d5d9e0;
+  border-radius: 8px;
+  background: #fff;
+  font: inherit;
+  font-size: 14px;
+  font-weight: 400;
+  color: inherit;
+  cursor: pointer;
+}
+.field select:invalid { color: #9ca3af; }
+.field select option { color: #111827; }
+.field select:focus { outline: none; border-color: #8b1d3d; }
