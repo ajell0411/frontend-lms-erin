@@ -11,6 +11,16 @@ import styles from "./page.module.css";
 
 const FORM_EMPTY: JurusanInput = { nama: "", kode: "", kepala_jurusan: "" };
 
+const LAINNYA = "__lainnya__";
+const JURUSAN_OPTIONS = [
+  { nama: "Pengembangan Perangkat Lunak dan Gim", kode: "PPLG" },
+  { nama: "Desain Komunikasi Visual", kode: "DKV" },
+  { nama: "Bisnis Digital dan Ritel", kode: "BDR" },
+  { nama: "Teknik Komputer dan Jaringan", kode: "TKJ" },
+  { nama: "Perhotelan", kode: "PH" },
+  { nama: "Manajemen Perkantoran dan Layanan Bisnis", kode: "MPLB" },
+];
+
 function errorMessage(error: unknown): string {
   return error instanceof Error ? error.message : "Terjadi kesalahan. Silakan coba lagi.";
 }
@@ -29,6 +39,7 @@ export default function JurusanPage() {
   const [form, setForm] = useState<JurusanInput>(FORM_EMPTY);
   const [formError, setFormError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [pilihNama, setPilihNama] = useState("");
   const filteredItems = items.filter((item) =>
     `${item.nama} ${item.kode} ${item.kepala_jurusan ?? ""}`.toLocaleLowerCase("id-ID").includes(search.trim().toLocaleLowerCase("id-ID")),
   );
@@ -61,6 +72,7 @@ export default function JurusanPage() {
     if (!canWrite) return;
     setEditing(null);
     setForm(FORM_EMPTY);
+    setPilihNama("");
     setFormError("");
     setSuccess("");
     setModalOpen(true);
@@ -70,9 +82,22 @@ export default function JurusanPage() {
     if (!canWrite) return;
     setEditing(item);
     setForm({ nama: item.nama, kode: item.kode, kepala_jurusan: item.kepala_jurusan ?? "" });
+    setPilihNama(JURUSAN_OPTIONS.some((o) => o.nama === item.nama) ? item.nama : LAINNYA);
     setFormError("");
     setSuccess("");
     setModalOpen(true);
+  }
+
+  function handlePilihNama(value: string) {
+    setPilihNama(value);
+    if (value === LAINNYA) {
+      setForm((current) => ({ ...current, nama: "" }));
+      return;
+    }
+    const option = JURUSAN_OPTIONS.find((o) => o.nama === value);
+    if (option) {
+      setForm((current) => ({ ...current, nama: option.nama, kode: editing && current.kode ? current.kode : option.kode }));
+    }
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -186,7 +211,14 @@ export default function JurusanPage() {
           <section className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="jurusan-modal-title">
             <header className={`${styles.modalHeader} form-modal-header form-modal-header-inset`}><div><h2 id="jurusan-modal-title">{editing ? "Edit Jurusan" : "Tambah Jurusan"}</h2><p>Lengkapi informasi program keahlian.</p></div><button type="button" className={styles.close} aria-label="Tutup" onClick={() => setModalOpen(false)}>×</button></header>
             <form onSubmit={submit}>
-              <label className={styles.field}>Nama Jurusan<input autoFocus value={form.nama} onChange={(event) => setForm({ ...form, nama: event.target.value })} required placeholder="Pengembangan Perangkat Lunak dan Gim" /></label>
+              <label className={styles.field}>Nama Jurusan
+                <select autoFocus value={pilihNama} onChange={(event) => handlePilihNama(event.target.value)} required>
+                  <option value="" disabled>Pilih jurusan...</option>
+                  {JURUSAN_OPTIONS.map((option) => <option key={option.kode} value={option.nama}>{option.nama}</option>)}
+                  <option value={LAINNYA}>Lainnya (ketik sendiri)</option>
+                </select>
+              </label>
+              {pilihNama === LAINNYA && <label className={styles.field}>Nama Jurusan Lainnya<input autoFocus value={form.nama} onChange={(event) => setForm({ ...form, nama: event.target.value })} required placeholder="Ketik nama jurusan" /></label>}
               <label className={styles.field}>Kode<input value={form.kode} onChange={(event) => setForm({ ...form, kode: event.target.value })} required maxLength={12} placeholder="PPLG" /></label>
               <label className={styles.field}>Kepala Jurusan <span>(opsional)</span><input value={form.kepala_jurusan} onChange={(event) => setForm({ ...form, kepala_jurusan: event.target.value })} placeholder="Nama kepala jurusan" /></label>
               {formError && <p className={styles.formError} role="alert">{formError}</p>}
