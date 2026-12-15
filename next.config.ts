@@ -4,6 +4,7 @@ import type { NextConfig } from "next";
 const GO_API_URL = process.env.GO_API_URL ?? "http://localhost:8080";
 
 const nextConfig: NextConfig = {
+  devIndicators: false,
   async rewrites() {
     return [
       {

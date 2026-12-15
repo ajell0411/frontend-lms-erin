@@ -58,6 +58,14 @@ export function EmptyState({ icon = "◇", title, description }: { icon?: ReactN
 
 export function ErrorState({ message, onRetry }: { message: string; onRetry: () => void }) {
   const path = usePathname() ?? "";
+  if (/belum terdaftar/i.test(message)) {
+    return (
+      <div className={styles.state} role="status">
+        <strong>Belum terdaftar di kelas</strong>
+        <p>Akunmu belum dimasukkan ke kelas mana pun. Hubungi admin atau wali kelas untuk didaftarkan.</p>
+      </div>
+    );
+  }
   const title = path.includes("/tugas") ? "Tugas gagal dimuat"
     : path.includes("/asesmen") ? "Asesmen gagal dimuat"
     : path.includes("/materi") ? "Materi gagal dimuat"

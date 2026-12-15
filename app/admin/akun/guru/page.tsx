@@ -8,6 +8,7 @@ import type { GuruAccount, GuruInput, JenisKelamin, PelajaranRecord } from "@/li
 import { useRole } from "@/lib/role";
 import { printDataList } from "@/lib/print";
 import SearchableSelect from "@/components/SearchableSelect";
+import ImporExcelButton from "@/components/ImporExcelButton";
 import styles from "./page.module.css";
 
 type FormData = Omit<GuruInput, "password" | "pelajaran_id" | "pelajaran_ids"> & { password: string; pelajaran_ids: number[] };
@@ -188,7 +189,7 @@ export default function GuruPage() {
             <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true"><path d="M7 8V3h10v5M7 17H5a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2M7 14h10v7H7z"/><path d="M17 11h.01"/></svg>
             Cetak
           </button>
-          {canWrite && <button type="button" className={styles.addButton} onClick={openCreate}><span aria-hidden="true">+</span>Tambah Guru</button>}
+          {canWrite && <ImporExcelButton jenis="guru" onDone={() => void reload()} />}{canWrite && <button type="button" className={styles.addButton} onClick={openCreate}><span aria-hidden="true">+</span>Tambah Guru</button>}
         </div>
       </header>
       {success && <p className={styles.successMessage} role="status">{success}</p>}
