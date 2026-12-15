@@ -10,6 +10,28 @@ import { useViewMode } from "@/lib/view-mode";
 import styles from "./page.module.css";
 
 const EMPTY: PelajaranInput = { nama: "", kode: "", guru_ids: [] };
+
+const LAINNYA = "__lainnya__";
+const PELAJARAN_OPTIONS = [
+  { nama: "Matematika", kode: "MTK" },
+  { nama: "Bahasa Indonesia", kode: "BIND" },
+  { nama: "Bahasa Inggris", kode: "BING" },
+  { nama: "Pendidikan Agama dan Budi Pekerti", kode: "PABP" },
+  { nama: "Pendidikan Pancasila", kode: "PPKN" },
+  { nama: "Pendidikan Jasmani, Olahraga, dan Kesehatan", kode: "PJOK" },
+  { nama: "Sejarah", kode: "SEJ" },
+  { nama: "Seni Budaya", kode: "SBK" },
+  { nama: "Informatika", kode: "INF" },
+  { nama: "Ilmu Pengetahuan Alam dan Sosial", kode: "IPAS" },
+  { nama: "Fisika", kode: "FIS" },
+  { nama: "Kimia", kode: "KIM" },
+  { nama: "Biologi", kode: "BIO" },
+  { nama: "Ekonomi", kode: "EKO" },
+  { nama: "Geografi", kode: "GEO" },
+  { nama: "Sosiologi", kode: "SOS" },
+  { nama: "Dasar-Dasar Program Keahlian", kode: "DDPK" },
+  { nama: "Projek Kreatif dan Kewirausahaan", kode: "PKK" },
+];
 function message(error: unknown) { return error instanceof Error ? error.message : "Terjadi kesalahan. Silakan coba lagi."; }
 
 export default function PelajaranPage() {
@@ -28,6 +50,7 @@ export default function PelajaranPage() {
   const [form, setForm] = useState<PelajaranInput>(EMPTY);
   const [formError, setFormError] = useState("");
   const [saving, setSaving] = useState(false);
+  const [pilihNama, setPilihNama] = useState("");
   const [teacherSearch, setTeacherSearch] = useState("");
   const filteredItems = items.filter((item) =>
     `${item.nama} ${item.kode}`.toLocaleLowerCase("id-ID").includes(search.trim().toLocaleLowerCase("id-ID")),
@@ -65,6 +88,7 @@ export default function PelajaranPage() {
     if (!canWrite) return;
     setEditing(null);
     setForm(EMPTY);
+    setPilihNama("");
     setFormError("");
     setSuccess("");
     setTeacherSearch("");
@@ -75,6 +99,7 @@ export default function PelajaranPage() {
     if (!canWrite) return;
     setEditing(item);
     setForm({ nama: item.nama, kode: item.kode, guru_ids: item.guru_ids ?? item.guru.map((teacher) => teacher.id) });
+    setPilihNama(PELAJARAN_OPTIONS.some((o) => o.nama === item.nama) ? item.nama : LAINNYA);
     setFormError("");
     setSuccess("");
     setTeacherSearch("");
@@ -83,6 +108,18 @@ export default function PelajaranPage() {
 
   function toggleTeacher(id: number) {
     setForm((current) => ({ ...current, guru_ids: current.guru_ids.includes(id) ? current.guru_ids.filter((teacherId) => teacherId !== id) : [...current.guru_ids, id] }));
+  }
+
+  function handlePilihNama(value: string) {
+    setPilihNama(value);
+    if (value === LAINNYA) {
+      setForm((current) => ({ ...current, nama: "" }));
+      return;
+    }
+    const option = PELAJARAN_OPTIONS.find((o) => o.nama === value);
+    if (option) {
+      setForm((current) => ({ ...current, nama: option.nama, kode: editing && current.kode ? current.kode : option.kode }));
+    }
   }
 
   async function submit(event: FormEvent<HTMLFormElement>) {
@@ -153,7 +190,14 @@ export default function PelajaranPage() {
       {canWrite && modalOpen && <div className={styles.overlay} onMouseDown={(event) => { if (event.target === event.currentTarget && !saving) setModalOpen(false); }}><section className={styles.modal} role="dialog" aria-modal="true" aria-labelledby="pelajaran-modal-title">
         <header className={`${styles.modalHeader} form-modal-header form-modal-header-inset`}><div><h2 id="pelajaran-modal-title">{editing ? "Edit Pelajaran" : "Tambah Pelajaran"}</h2><p>{editing ? "Atur mata pelajaran dan guru pengampu." : "Lengkapi nama dan kode mata pelajaran."}</p></div><button type="button" className={styles.close} aria-label="Tutup" onClick={() => setModalOpen(false)}>×</button></header>
         <form onSubmit={submit}>
-          <label className={styles.field}>Nama Pelajaran<input autoFocus value={form.nama} onChange={(event) => setForm({ ...form, nama: event.target.value })} required placeholder="Matematika" /></label>
+          <label className={styles.field}>Nama Pelajaran
+            <select autoFocus value={pilihNama} onChange={(event) => handlePilihNama(event.target.value)} required>
+              <option value="" disabled>Pilih pelajaran...</option>
+              {PELAJARAN_OPTIONS.filter((option) => !items.some((i) => i.nama === option.nama && i.id !== editing?.id)).map((option) => <option key={option.kode} value={option.nama}>{option.nama}</option>)}
+              <option value={LAINNYA}>Lainnya (ketik sendiri)</option>
+            </select>
+          </label>
+          {pilihNama === LAINNYA && <label className={styles.field}>Nama Pelajaran Lainnya<input autoFocus value={form.nama} onChange={(event) => setForm({ ...form, nama: event.target.value })} required placeholder="Ketik nama pelajaran" /></label>}
           <label className={styles.field}>Kode<input value={form.kode} onChange={(event) => setForm({ ...form, kode: event.target.value })} required maxLength={12} placeholder="MTK" /></label>
           {editing && <fieldset className={styles.teacherPicker}><legend>Guru Pengampu</legend>{teacherError ? <p className={styles.formError}>{teacherError}</p> : teachers.length === 0 ? <p className={styles.hint}>Belum ada data guru.</p> : <><label className={styles.teacherSearch}><span className={styles.visuallyHidden}>Cari guru berdasarkan nama</span><input type="search" value={teacherSearch} onChange={(event) => setTeacherSearch(event.target.value)} placeholder="Cari nama guru..." /></label><div className={styles.teacherOptions}>{filteredTeachers.length ? filteredTeachers.map((teacher) => <label key={teacher.id}><input type="checkbox" checked={form.guru_ids.includes(teacher.id)} onChange={() => toggleTeacher(teacher.id)} /><span><strong>{teacher.nama}</strong><small>{teacher.email}</small></span></label>) : <p className={styles.hint}>Guru tidak ditemukan.</p>}</div></>}</fieldset>}
           {formError && <p className={styles.formError} role="alert">{formError}</p>}
